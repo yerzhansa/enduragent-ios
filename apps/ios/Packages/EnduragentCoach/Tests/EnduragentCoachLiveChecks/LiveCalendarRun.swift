@@ -10,6 +10,7 @@ struct LiveCalendarRun {
 	let sendRefused: @Sendable (CalendarWrite) async -> IntervalsWriteAnswer
 	let dropNextAnswer: @Sendable () -> Void
 	let drain: @Sendable () -> [TappedResponse]
+	let clock: any Clock
 	var failures: [String] = []
 	private(set) var log: [String] = []
 	private(set) var responses: [(step: String, response: TappedResponse)] = []
@@ -20,7 +21,8 @@ struct LiveCalendarRun {
 		ledger: LiveSeedLedger,
 		sendRefused: @escaping @Sendable (CalendarWrite) async -> IntervalsWriteAnswer,
 		dropNextAnswer: @escaping @Sendable () -> Void,
-		drain: @escaping @Sendable () -> [TappedResponse]
+		drain: @escaping @Sendable () -> [TappedResponse],
+		clock: any Clock
 	) {
 		self.account = account
 		self.plan = plan
@@ -29,6 +31,7 @@ struct LiveCalendarRun {
 		self.sendRefused = sendRefused
 		self.dropNextAnswer = dropNextAnswer
 		self.drain = drain
+		self.clock = clock
 	}
 
 	var client: any IntervalsClient { account.calendar }
