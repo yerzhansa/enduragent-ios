@@ -1,3 +1,5 @@
+import EnduragentCoach
+import EnduragentCoachFixtures
 import XCTest
 
 @MainActor
@@ -16,10 +18,8 @@ enum TrainingStorageProofScreen {
 	static let locked = "Unlock your iPhone to read your intervals.icu connection. Then try again."
 	static let unavailable =
 		"Your intervals.icu connection is temporarily unavailable because secure storage couldn't be read. Try again."
-	static let malformed =
-		"The saved intervals.icu connection couldn't be read. Replace the key to connect again."
 	static let secrets = [
-		"fixture-malformed-secret", "fixture-credits-key", "synthetic-correction-key",
+		"fixture-malformed-secret", "fixture-credits-key", FixtureTrainingPeer.Key.athleteA.secret,
 	]
 
 	static func unavailable(_ test: XCTestCase) {
@@ -33,7 +33,7 @@ enum TrainingStorageProofScreen {
 		assertConversation(app)
 		openTraining(app)
 		TutorialHarness.waitForIdentifier(app, "training.notice", reading: unavailable)
-		XCTAssertFalse(TutorialHarness.named(app, "training.edit").exists)
+		XCTAssertFalse(TutorialHarness.named(app, "training.signIn").exists)
 		XCTAssertEqual(TutorialHarness.named(app, "training.displayAction").label, "Try again")
 		capture(test, app, name: "training-storage-unavailable")
 		TutorialHarness.returnToChat(app)
@@ -54,37 +54,28 @@ enum TrainingStorageProofScreen {
 		let app = connectedConversation()
 		TutorialHarness.relaunchKeepingStore(app, keychain: .malformedIntervals)
 		assertConversation(app)
+		let malformed = say(Catalog.connectErrorStorageMalformed)
 		openTraining(app)
 		TutorialHarness.waitForIdentifier(app, "training.notice", reading: malformed)
-		XCTAssertEqual(TutorialHarness.named(app, "training.edit").label, "Replace key")
+		let signIn = TutorialHarness.named(app, "training.signIn")
+		XCTAssertEqual(signIn.label, say(Catalog.connectSignIn))
 		capture(test, app, name: "training-storage-malformed")
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app)
-		TutorialHarness.named(app, "training.cancel").tap()
-		TutorialHarness.wait(TutorialHarness.named(app, "training.edit"))
-		TutorialHarness.waitForIdentifier(app, "training.notice", reading: malformed)
-		TutorialHarness.named(app, "training.edit").tap()
-		TutorialHarness.named(app, "training.save").tap()
-		TutorialHarness.waitForIdentifier(
-			app, "training.saved", reading: "Enter an intervals.icu API key.")
-		TutorialHarness.waitForIdentifier(app, "training.notice", reading: malformed)
-		TutorialHarness.named(app, "training.cancel").tap()
 		TutorialHarness.returnToChat(app)
 		TutorialHarness.fixtureControl(app, "fixture.failCredentialWrite")
 		openTraining(app)
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app)
-		TutorialHarness.type(app, "synthetic-correction-key", into: "training.apiKey")
-		TutorialHarness.named(app, "training.save").tap()
+		TutorialHarness.scroll(app, to: signIn)
+		signIn.tap()
 		TutorialHarness.waitForIdentifier(
-			app, "training.saved", reading: "The connection wasn't saved. Try again.")
+			app, "training.saved", reading: say(Catalog.connectErrorConnectionNotSaved))
 		TutorialHarness.waitForIdentifier(app, "training.notice", reading: malformed)
 		capture(test, app, name: "training-correction-not-saved")
-		TutorialHarness.named(app, "training.save").tap()
-		TutorialHarness.waitForIdentifier(app, "training.saved", reading: "Saved")
+		TutorialHarness.scroll(app, to: signIn)
+		signIn.tap()
+		TutorialHarness.waitForIdentifier(
+			app, "training.saved", reading: say(Catalog.planViewEndedSaved))
 		TutorialHarness.waitForIdentifier(app, "training.athlete", reading: "Ada Kovač")
 		TutorialHarness.waitForIdentifier(app, "training.form", reading: "Form -7")
-		XCTAssertFalse(TutorialHarness.named(app, "training.apiKey").exists)
+		XCTAssertFalse(signIn.exists)
 		capture(test, app, name: "training-correction-saved")
 		TutorialHarness.returnToChat(app)
 		assertConversation(app)
@@ -121,11 +112,8 @@ enum TrainingStorageProofScreen {
 		assertNoSecrets(app)
 	}
 
-	private static func assertEmptyKey(_ app: XCUIApplication) {
-		let field = app.secureTextFields["training.apiKey"]
-		TutorialHarness.wait(field, until: .hittable)
-		XCTAssertEqual(field.value as? String, field.placeholderValue)
-		XCTAssertEqual(field.placeholderValue, "intervals.icu API key")
+	private static func say(_ key: CatalogKey) -> String {
+		CatalogPhrasebook(tag: .en).say(key)
 	}
 
 	private static func assertRecordsContainNoSecrets(_ app: XCUIApplication) {

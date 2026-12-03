@@ -99,6 +99,7 @@ package enum PackageErrorType: String, Sendable, CaseIterable {
 	case headMoved = "HeadMoved"
 	case historyUnavailable = "HistoryUnavailable"
 	case intervalsError = "IntervalsError"
+	case intervalsSignInFailure = "IntervalsSignInFailure"
 	case invalidWorkout = "InvalidWorkout"
 	case memoryQueryFailure = "MemoryQueryFailure"
 	case modelCatalogIssue = "ModelCatalogIssue"

@@ -10,9 +10,7 @@ extension FixtureLaunchTests {
 		let services = try fixtureServices(configured, defaults: defaults)
 		let model = await model(services)
 		await model.agreeAndStartChatting()
-		model.trainingSettings.edit()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try #require(model.didConnect)
 		model.draft.text = TutorialCopy.rideRequest
 		await model.send()

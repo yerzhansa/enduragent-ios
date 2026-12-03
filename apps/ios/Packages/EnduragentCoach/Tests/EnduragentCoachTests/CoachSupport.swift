@@ -35,14 +35,15 @@ func projectBuiltInModel() throws -> ModelID {
 func testVault(
 	_ store: any SecretStore,
 	training: TrainingService = .fake { _, _ in FakeIntervalsClient(athleteName: "Ada", ftp: 250) },
-	clock: any Clock = FixedClock(now: "1998-06-13T08:00:00+02:00", timeZone: "Europe/Amsterdam")
+	clock: any Clock = FixedClock(now: "1998-06-13T08:00:00+02:00", timeZone: "Europe/Amsterdam"),
+	signIn: FakeIntervalsSignIn = FakeIntervalsSignIn()
 ) -> CredentialVault {
 	CredentialVault(
 		store: store, training: training, clock: clock,
 		ledger: Ledger(
 			log: InMemoryRecordLog(), clock: clock, diagnostics: DiagnosticsLog(clock: clock)),
 		diagnostics: DiagnosticsLog(clock: clock),
-		catalogs: ModelCatalogOwner(bundled: .fixture))
+		catalogs: ModelCatalogOwner(bundled: .fixture), signIn: signIn.service())
 }
 
 func makeCoach(
@@ -57,12 +58,13 @@ func makeCoach(
 	watchdogClock: HeldClock = HeldClock(),
 	coalescingClock: HeldClock? = nil,
 	consent: Bool = true,
-	support: SupportService = .inMemory(app: .fixture)
+	support: SupportService = .inMemory(app: .fixture),
+	signIn: FakeIntervalsSignIn = FakeIntervalsSignIn()
 ) async -> Coach {
 	var ports = CoachPorts(
 		records: RecordStore(log: store), secrets: secrets, models: .scripted(transport),
 		training: TrainingService { _, _ in intervals }, credits: .fake(FakeCreditsClient()),
-		host: host, clock: clock, support: support)
+		host: host, clock: clock, support: support, intervalsSignIn: signIn.service())
 	ports.watchdogSleep = watchdogClock.sleep
 	if let coalescingClock { ports.coalescingSleep = coalescingClock.sleep }
 	let coach = Coach(
@@ -89,6 +91,13 @@ func consentingCoach(_ coach: Coach) async -> Coach {
 }
 
 extension Coach {
+	func signIn(as access: String, through fake: FakeIntervalsSignIn) async
+		-> CredentialOutcome<IntervalsSummary>
+	{
+		fake.next = .grants(access: access)
+		return await changeTraining(.signIn)
+	}
+
 	func sendAndSettle(
 		_ text: String, in chat: ChatID = .main, within limit: TestWaitLimit = .hangGuard
 	) async throws -> TurnState {

@@ -59,7 +59,7 @@ struct M2Seed {
 		let secrets = keyedSecrets()
 		try secrets.storeIntervalsConnection(
 			IntervalsConnection(
-				id: connection, credential: .apiKey("icu-test-key"), selection: .keyOwner,
+				id: connection, credential: .oauth(access: "icu-test-key"), selection: .keyOwner,
 				resolvedAthlete: athlete))
 		return await makeCoach(
 			transport: transport, intervals: calendar, store: log, clock: clock, secrets: secrets)

@@ -4,8 +4,6 @@
 	import Foundation
 
 	enum FirstWeekFixture {
-		static let otherAthleteKey = FixtureTrainingPeer.Key.athleteB.secret
-		static let otherAthleteName = "Bo Lind"
 		static let today: CivilDate = "1998-06-15"
 		static let creditsKey = "fixture-credits-key"
 		static let tomorrow: CivilDate = "1998-06-16"
@@ -53,7 +51,22 @@
 			try secrets.storeIntervalsConnection(
 				IntervalsConnection(
 					id: ConnectionID(rawValue: FixtureStorePolicy.reviewSeedConnection),
-					credential: .apiKey("fixture"), selection: .keyOwner, resolvedAthlete: athlete))
+					credential: .oauth(access: FixtureTrainingPeer.Key.athleteA.secret),
+					selection: .keyOwner, resolvedAthlete: athlete))
+		}
+
+		static let oldIntervalsKey = "fixture-old-intervals-api-key"
+
+		static func installOldIntervalsKey(on secrets: ICloudKeychainStore) throws {
+			guard let athlete = IntervalsAthleteID(rawValue: FixtureStorePolicy.reviewSeedAthlete)
+			else {
+				throw FixtureLaunchError.unknownArgument(
+					key: "oldIntervalsKey", value: FixtureStorePolicy.reviewSeedAthlete)
+			}
+			try secrets.storeIntervalsConnection(
+				IntervalsConnection(
+					id: ConnectionID(), credential: .apiKey(oldIntervalsKey), selection: .keyOwner,
+					resolvedAthlete: athlete))
 		}
 
 		static let packs = [

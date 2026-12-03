@@ -8,6 +8,7 @@ import Testing
 	let rig = DeskRig()
 	let ada = FakeIntervalsClient(athlete: .cyclist(id: "i1001", name: "Ada Kovač", ftp: 250))
 	let bo = FakeIntervalsClient(athlete: .cyclist(id: "i2002", name: "Bo Lind", ftp: 240))
+	let signIn = FakeIntervalsSignIn()
 
 	@Test(arguments: BoundHead.allCases)
 	func theAthleteSwitchWaitsForAReviewThatIsNotCompletedOrCanceled(_ bound: BoundHead)
@@ -17,8 +18,7 @@ import Testing
 		let coach = await coach(secrets)
 		try await bound.save(in: rig, desk: coach.desk)
 
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "other-athlete", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "other-athlete", through: signIn)
 
 		let current = try #require(testConnection.resolvedAthlete)
 		let new = try #require(IntervalsAthleteID(rawValue: "i2002"))
@@ -44,9 +44,9 @@ import Testing
 					records: RecordStore(log: rig.store), secrets: secrets,
 					models: .scripted(FakeModelTransport()),
 					training: .fake { credential, _ in
-						credential == .apiKey("other-athlete") ? bo : ada
+						credential == .oauth(access: "other-athlete") ? bo : ada
 					}, credits: .fake(FakeCreditsClient()), host: rig.host, clock: rig.clock,
-					support: .inMemory(app: .fixture)),
+					support: .inMemory(app: .fixture), intervalsSignIn: signIn.service()),
 				builtInModel: testModel, displayLocale: testDisplayLocale, coalescing: quickWindow))
 	}
 }

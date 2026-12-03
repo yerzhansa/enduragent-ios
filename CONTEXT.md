@@ -45,12 +45,20 @@ _Avoid_: Vendor, backend
 ### Training data
 
 **Athlete**:
-The person the coach works for, who is the owner of the connected intervals.icu key.
+The person the coach works for, who signed in with intervals.icu.
 _Avoid_: User, customer, account
 
 **intervals.icu connection**:
-The saved intervals.icu key and the athlete it belongs to. It lets the coach read training data and add workouts to the calendar.
-_Avoid_: Integration, link, intervals account
+The access Enduragent gets when the athlete signs in with intervals.icu, and the athlete it belongs to. It lets the coach read activities, wellness and athlete settings and add workouts to the calendar. Disconnect revokes it on intervals.icu and deletes it from the iPhone.
+_Avoid_: Integration, link, intervals account, API key
+
+**Sign in with intervals.icu**:
+How the athlete connects intervals.icu: intervals.icu asks them to allow Enduragent's access, and the app saves only that access. The screen above it says what is read, that training numbers go to an AI model provider, and how to revoke it.
+_Avoid_: Connect key, paste key, OAuth (in athlete text)
+
+**Old API key**:
+A personal intervals.icu API key saved by an earlier TestFlight build. The app never sends it again and asks the athlete to sign in. The conversation, History and memory stay.
+_Avoid_: Legacy key (in athlete text)
 
 **Training snapshot**:
 The athlete's profile and latest wellness, read from intervals.icu for each turn and given to the coach. It is never saved, so no file the athlete shares holds one.

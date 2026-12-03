@@ -100,8 +100,7 @@ import Testing
 		let profile = IntervalsProfile(
 			athleteID: athlete, name: sentence, wellness: .available(.day(day)))
 		let summary = IntervalsSummary(
-			connectionID: ConnectionID(), keySuffix: String(intervalsKey.suffix(4)),
-			profile: .available(profile))
+			connectionID: ConnectionID(), profile: .available(profile))
 		let body =
 			#"{"error":{"code":"x","message":"\#(sentence) with key \#(openRouterKey) for \#(athleteID) "#
 			+ #"and \#(intervalsKey): FTP 287 W, weight 72.4 kg, Sweet Spot Seventeen"}}"#

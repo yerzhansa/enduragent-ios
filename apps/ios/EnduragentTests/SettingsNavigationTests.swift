@@ -11,8 +11,7 @@ extension FixtureLaunchTests {
 			let first = await model(try services())
 			first.continueNotice()
 			if connected {
-				first.connectKey = "fixture"
-				await first.connect()
+				await first.trainingSettings.signIn()
 				try #require(first.didConnect)
 				first.continueConnect()
 			} else {
@@ -49,8 +48,7 @@ extension FixtureLaunchTests {
 			let first = await model(services)
 			first.continueNotice()
 			if connected {
-				first.connectKey = "fixture"
-				await first.connect()
+				await first.trainingSettings.signIn()
 				try #require(first.didConnect)
 				first.continueConnect()
 			} else {

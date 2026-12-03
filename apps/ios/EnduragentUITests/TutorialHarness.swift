@@ -329,7 +329,11 @@ enum TutorialHarness {
 		let connection = named(app, "settings.training")
 		wait(connection, until: .hittable)
 		connection.tap()
-		wait(named(app, "training.edit"))
+		let signIn = named(app, "training.signIn")
+		let disconnect = named(app, "training.disconnect")
+		wait(
+			until: { signIn.exists || disconnect.exists },
+			message: "intervals.icu settings offered neither sign-in nor disconnect")
 	}
 
 	static func waitForIdentifier(

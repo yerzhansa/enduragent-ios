@@ -527,15 +527,18 @@
     "training": {
       "section": "훈련 연결",
       "title": "intervals.icu",
-      "replace": "키 교체",
-      "keep": "현재 연결 유지",
       "disconnect": "연결 해제",
       "disconnectTitle": "intervals.icu 연결을 해제할까요?",
-      "disconnectDetail": "대화와 기록은 계속 볼 수 있습니다.",
+      "disconnectDetail": "intervals.icu에서 Enduragent의 접근 권한이 취소됩니다. 대화와 기록은 계속 볼 수 있습니다.",
       "switchTitle": "다른 선수를 사용할까요?",
-      "switchDetail": "이 키는 선수 {{new}}의 것입니다. 대화, 기록, 기억은 선수 {{current}}의 것으로 저장되어 있으며 선수 {{new}}에게는 사용되지 않습니다. 이 키를 사용하도록 전환할까요?",
+      "switchDetail": "선수 {{new}} 계정으로 로그인했습니다. 대화, 기록, 기억은 선수 {{current}}의 것으로 저장되어 있으며 선수 {{new}}에게는 사용되지 않습니다. 선수를 전환할까요?",
       "switch": "선수 전환",
-      "athlete": "선수 {{id}}"
+      "athlete": "선수 {{id}}",
+      "disconnected": {
+        "revoked": "연결이 해제되었습니다. intervals.icu에서 Enduragent의 접근 권한이 취소되었습니다.",
+        "notRevoked": "이 iPhone에서 연결이 해제되었지만 Enduragent가 intervals.icu에 연결하지 못해 접근 권한을 취소하지 못했습니다. intervals.icu에서 접근 권한을 직접 취소할 수 있습니다.",
+        "keyRemoved": "연결이 해제되었습니다. 이 iPhone에서 이전 API 키가 삭제되었습니다. intervals.icu에서 삭제하기 전까지는 계속 작동합니다."
+      }
     },
     "support": {
       "title": "지원"
@@ -2648,7 +2651,7 @@
       "refused": "아무것도 변경하지 않았습니다. {{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}}에서 요청을 거부했습니다. {{service}} 연결이나 API 키를 확인해 주세요.",
+      "intervalsCredentials": "{{service}}에서 요청을 거부했습니다. 설정에서 {{service}}(으)로 다시 로그인하세요.",
       "intervalsTransient": "지금은 {{service}}에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.",
       "noConnection": "연결되어 있지 않습니다. 메시지는 보관됩니다. 온라인 상태가 되면 다시 시도하세요.",
       "providerCredentials": "모델 제공업체가 API 키를 거부했습니다. 제공업체 인증 정보를 확인해 주세요.",
@@ -2995,7 +2998,6 @@
   "onboarding": {
     "connect": {
       "action": "연결",
-      "apiKey": "intervals.icu API 키",
       "fatigue": "피로도 {{value}}",
       "fitness": "체력 {{value}}",
       "form": "컨디션 {{value}}",
@@ -3034,27 +3036,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icu에서 해당 키를 거부했습니다.",
-      "blank": "intervals.icu API 키를 입력하세요. 현재 연결은 변경되지 않았습니다.",
-      "notSaved": "새 연결이 저장되지 않았습니다. 이전 연결은 변경되지 않았습니다. 다시 시도하세요.",
+      "rejected": "intervals.icu에서 로그인을 더 이상 허용하지 않습니다. 계속 동기화하려면 다시 로그인하세요.",
+      "notSaved": "로그인이 이 iPhone에 저장되지 않았습니다. 다시 시도하세요.",
       "profileUnavailable": "선수 프로필을 일시적으로 불러올 수 없습니다. 다시 시도하세요.",
-      "wellnessRejected": "intervals.icu가 오늘의 웰니스 데이터 읽기를 허용하지 않았습니다. 연결을 확인하세요.",
+      "wellnessRejected": "intervals.icu가 오늘의 웰니스 데이터 읽기를 허용하지 않았습니다. 허용하려면 다시 로그인하세요.",
       "wellnessUnavailable": "오늘의 웰니스 데이터를 일시적으로 불러올 수 없습니다. 다시 시도하세요.",
-      "blankConnection": "intervals.icu API 키를 입력하세요.",
       "connectionNotSaved": "연결이 저장되지 않았습니다. 다시 시도하세요.",
       "storageLocked": "intervals.icu 연결을 읽으려면 iPhone의 잠금을 해제하세요. 그런 다음 다시 시도하세요.",
       "storageUnavailable": "보안 저장소를 읽을 수 없어 intervals.icu 연결을 일시적으로 사용할 수 없습니다. 다시 시도하세요.",
-      "storageMalformed": "저장된 intervals.icu 연결을 읽을 수 없습니다. 키를 교체하여 다시 연결하세요."
+      "storageMalformed": "저장된 intervals.icu 연결을 읽을 수 없습니다. 연결하려면 다시 로그인하세요.",
+      "signInRequired": "이제 intervals.icu에 로그인해야 합니다. 이전 API 키는 더 이상 사용되지 않습니다. 대화, 기록, 기억은 그대로 저장되어 있습니다.",
+      "signInDenied": "intervals.icu에서 액세스가 허용되지 않았습니다. 아무것도 저장되지 않았습니다.",
+      "signInFailed": "intervals.icu로 로그인을 완료하지 못했습니다. 아무것도 저장되지 않았습니다. 다시 시도하세요.",
+      "signInUnreachable": "Enduragent에서 로그인을 완료하기 위해 intervals.icu에 연결하지 못했습니다. 연결을 확인한 후 다시 시도하세요."
     },
     "wellness": {
       "empty": "오늘의 웰니스 데이터가 없습니다.",
       "waiting": "오늘의 웰니스 데이터 읽는 중…"
     },
-    "review": "연결 확인",
     "profile": {
       "waiting": "선수 프로필 읽는 중…"
     },
-    "missing": "intervals.icu가 연결되지 않았습니다. 운동을 캘린더에 추가하려면 연결하세요."
+    "missing": "intervals.icu가 연결되지 않았습니다. 운동을 캘린더에 추가하려면 연결하세요.",
+    "signIn": "intervals.icu로 로그인",
+    "disclosure": {
+      "data": "Enduragent는 intervals.icu에서 활동, 웰니스, 선수 설정을 읽어 옵니다. 캘린더의 운동은 사용자가 승인한 경우에만 추가하거나 변경합니다.",
+      "ai": "코치의 답변을 작성하기 위해 각 답변에 필요한 훈련 데이터가 AI 모델 제공업체로 전송됩니다. Enduragent는 사용자의 데이터로 AI 모델을 절대 학습시키지 않습니다.",
+      "revoke": "언제든지 설정에서 연결을 해제하면 Enduragent의 접근 권한이 취소됩니다."
+    }
   },
   "workouts": {
     "blocked": {

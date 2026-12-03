@@ -121,7 +121,7 @@ extension FixtureLaunchTests {
 				credits: .fake(FakeCreditsClient()),
 				host: host,
 				clock: clock,
-				support: .inMemory(app: .fixture)
+				support: .inMemory(app: .fixture), intervalsSignIn: FakeIntervalsSignIn().service()
 			),
 			builtInModel: AppServices.builtInModel,
 			displayLocale: testLocaleResolver(),

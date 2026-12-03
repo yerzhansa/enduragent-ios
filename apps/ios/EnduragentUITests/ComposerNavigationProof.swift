@@ -18,7 +18,7 @@ final class ComposerNavigationProof: XCTestCase {
 		returnToDraft(app, name: "settings")
 		let settingsChildren = [
 			("settings.credits", TutorialHarness.named(app, "credits.balance")),
-			("settings.training", TutorialHarness.named(app, "training.edit")),
+			("settings.training", TutorialHarness.named(app, "training.disconnect")),
 			("settings.session", TutorialHarness.named(app, "session.historyBudgetRatio.input")),
 		]
 		for (identifier, content) in settingsChildren {

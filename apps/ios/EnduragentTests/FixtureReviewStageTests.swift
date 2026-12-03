@@ -71,9 +71,7 @@ extension FixtureLaunchTests {
 	@Test func theNotPreparedDirectiveLeavesTheCouldNotBePreparedNoticeOnItsTurn() async throws {
 		let model = await model(try services())
 		await model.agreeAndStartChatting()
-		model.trainingSettings.edit()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try #require(model.didConnect)
 		model.draft.text = FirstWeekFixture.reviewNotPreparedDirective
 

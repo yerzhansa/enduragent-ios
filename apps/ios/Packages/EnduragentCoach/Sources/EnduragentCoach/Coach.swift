@@ -67,7 +67,8 @@ public actor Coach {
 			diagnostics: diagnostics)
 		let vault = CredentialVault(
 			store: ports.secrets, training: ports.training, clock: clock, ledger: ledger,
-			diagnostics: diagnostics, catalogs: ports.models.catalogs)
+			diagnostics: diagnostics, catalogs: ports.models.catalogs,
+			signIn: ports.intervalsSignIn)
 		self.sport = sport
 		self.transport = transport
 		self.vault = vault

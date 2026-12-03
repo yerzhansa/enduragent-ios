@@ -78,14 +78,14 @@ package struct StoredIntervalsConnection: Codable, Equatable, Sendable {
 
 package enum StoredIntervalsCredential: Codable, Equatable, Sendable {
 	case apiKey(String)
-	case oauth(access: String, refresh: String)
+	case oauth(access: String)
 
 	package init(_ credential: IntervalsCredential) {
 		switch credential {
 		case .apiKey(let key):
 			self = .apiKey(key)
-		case .oauth(let access, let refresh):
-			self = .oauth(access: access, refresh: refresh)
+		case .oauth(let access):
+			self = .oauth(access: access)
 		}
 	}
 
@@ -93,8 +93,8 @@ package enum StoredIntervalsCredential: Codable, Equatable, Sendable {
 		switch self {
 		case .apiKey(let key):
 			return .apiKey(key)
-		case .oauth(let access, let refresh):
-			return .oauth(access: access, refresh: refresh)
+		case .oauth(let access):
+			return .oauth(access: access)
 		}
 	}
 }

@@ -2,7 +2,6 @@ import Foundation
 
 public struct IntervalsSummary: Sendable, Equatable {
 	public let connectionID: ConnectionID
-	public let keySuffix: String
 	public let profile: IntervalsProfileState
 
 	var needsDisplayRead: Bool {
@@ -58,16 +57,10 @@ public enum IntervalsWellnessFailure: Sendable, Equatable {
 }
 
 public enum TrainingDisplayAction: Sendable, Equatable {
-	case reviewConnection
 	case retry(ConnectionID)
 	case retryStorage
 
-	public var title: CatalogKey {
-		switch self {
-		case .reviewConnection: Catalog.connectReview
-		case .retry, .retryStorage: Catalog.chatTranscriptRetry
-		}
-	}
+	public var title: CatalogKey { Catalog.chatTranscriptRetry }
 }
 
 struct TrainingDisplayReadID: Sendable, Equatable {

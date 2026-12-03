@@ -2,22 +2,26 @@ import XCTest
 
 @MainActor
 final class DifferentAthleteProof: XCTestCase {
-	func testSettingsFlow() {
-		TrainingSettingsProofScreen.differentAthlete(self)
+	func testSettingsFlow() throws {
+		try TrainingSettingsProofScreen.differentAthlete(self)
 	}
 }
 
 @MainActor
 final class SameAthleteRotationProof: XCTestCase {
 	func testSettingsFlow() {
-		TrainingSettingsProofScreen.rotation(self)
+		TrainingSettingsProofScreen.sameAthlete(self)
 	}
 }
 
 @MainActor
 final class DisconnectProof: XCTestCase {
-	func testSettingsFlow() {
-		TrainingSettingsProofScreen.disconnect(self)
+	func testSettingsFlow() throws {
+		try TrainingSettingsProofScreen.disconnect(self)
+	}
+
+	func testOfflineDisconnectSaysAccessWasNotRevoked() throws {
+		try TrainingSettingsProofScreen.disconnectOffline(self)
 	}
 }
 
@@ -29,21 +33,22 @@ final class ConnectAfterLaunchProof: XCTestCase {
 }
 
 @MainActor
-final class FailedWriteRecordsProof: XCTestCase {
-	func testSettingsFlow() {
-		TrainingSettingsProofScreen.failedWrite(self)
+final class LegacyKeySignInProof: XCTestCase {
+	func testOldKeyAsksToSignInAndKeepsTheConversation() throws {
+		try TrainingSettingsProofScreen.legacyKey(self)
 	}
 }
 
 @MainActor
 final class CredentialTransactionProof: XCTestCase {
-	func testSettingsFlow() {
-		TrainingSettingsProofScreen.transaction(self)
+	func testSettingsFlow() throws {
+		try TrainingSettingsProofScreen.deniedSignIn(self)
 	}
 }
 
+@MainActor
 final class UpgradeConnectionProof: XCTestCase {
-	func testConnectionFromBeforeTheVaultReachesTheNextTurn() throws {
+	func testKeyFromBeforeTheVaultAsksToSignInThenReachesTheNextTurn() {
 		let app = XCUIApplication()
 		TutorialHarness.launchUpgrade(app, store: .preVault)
 		TutorialHarness.wait(TutorialHarness.named(app, "chat.settings"))
@@ -53,10 +58,12 @@ final class UpgradeConnectionProof: XCTestCase {
 		XCTAssertEqual(claims.count, 1)
 		XCTAssertTrue(claims.allSatisfy { $0.hasSuffix(" unconnected") })
 		TutorialHarness.openCredentials(app)
-		XCTAssertNotEqual(TutorialHarness.connectedAccount(app), "unconnected")
+		TrainingSettingsProofScreen.assertSignInRequired(app)
+		TutorialHarness.attach(self, name: "upgrade-item-sign-in-required", app: app)
+		TrainingSettingsProofScreen.signIn(app)
 		TutorialHarness.waitForIdentifier(app, "training.athlete", reading: "Ada Kovač")
 		let account = TutorialHarness.connectedAccount(app)
-		XCTAssertTrue(account.hasSuffix(":i1001"), "the upgraded connection reads \(account)")
+		XCTAssertTrue(account.hasSuffix(":i1001"), "the signed-in connection reads \(account)")
 		TutorialHarness.attach(self, name: "upgrade-item", app: app)
 		TutorialHarness.returnToChat(app)
 		TutorialHarness.exchange(app, TutorialHarness.remember)
@@ -84,7 +91,7 @@ final class LockedKeychainProof: XCTestCase {
 		TutorialHarness.waitForIdentifier(
 			app, "training.notice", reading: TrainingStorageProofScreen.locked)
 		XCTAssertEqual(TutorialHarness.named(app, "training.displayAction").label, "Try again")
-		XCTAssertFalse(TutorialHarness.named(app, "training.edit").exists)
+		XCTAssertFalse(TutorialHarness.named(app, "training.signIn").exists)
 		TrainingStorageProofScreen.assertNoSecrets(app)
 		TutorialHarness.attach(self, name: "locked-training-storage", app: app)
 		TutorialHarness.returnToChat(app)
@@ -112,13 +119,6 @@ final class StorageUnavailableProof: XCTestCase {
 }
 
 extension TutorialHarness {
-	static func type(_ app: XCUIApplication, _ text: String, into identifier: String) {
-		let field = named(app, identifier)
-		wait(field, until: .hittable)
-		field.tap()
-		field.typeText(text)
-	}
-
 	static func connectedAccount(_ app: XCUIApplication) -> String {
 		returnToChat(app)
 		openDebug(app)
@@ -133,5 +133,25 @@ extension TutorialHarness {
 		openRecords(app)
 		let claim = recordRowLabels(app).last { $0.hasPrefix("turnClaim ") }
 		return claim?.split(separator: " ").last.map(String.init)
+	}
+
+	struct TrainingReceipt: Decodable {
+		let key: String
+		let athleteBWrites: Int
+		let athleteBCalendarCalls: Int
+		let signIns: Int
+		let revoked: [String]
+	}
+
+	static func trainingReceipt(_ app: XCUIApplication) throws -> TrainingReceipt {
+		returnToChat(app)
+		openDebug(app)
+		let row = debugRow(app, "fixture.peerReceipt")
+		wait(
+			until: { (row.value as? String ?? "waiting") != "waiting" },
+			message: "the training receipt did not load")
+		let raw = try XCTUnwrap(row.value as? String)
+		returnToChat(app)
+		return try JSONDecoder().decode(TrainingReceipt.self, from: Data(raw.utf8))
 	}
 }

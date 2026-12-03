@@ -132,7 +132,7 @@ extension FixtureLaunchTests {
 				models: .scripted(transport),
 				training: .fake { credential, _ in fixture.trainingPeer.client(for: credential) },
 				credits: .fake(fixture.credits), host: host, clock: clock,
-				support: .inMemory(app: .fixture)),
+				support: .inMemory(app: .fixture), intervalsSignIn: FakeIntervalsSignIn().service()),
 			builtInModel: AppServices.builtInModel, displayLocale: testLocaleResolver(),
 			coalescing: CoalescingPolicy(window: .milliseconds(200)))
 		let services = AppServices(

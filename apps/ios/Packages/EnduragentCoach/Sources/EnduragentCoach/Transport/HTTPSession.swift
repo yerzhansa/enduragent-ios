@@ -2,10 +2,11 @@ import Foundation
 
 package func ephemeralSession(
 	requestTimeout: TimeInterval, resourceTimeout: TimeInterval? = nil,
-	protocolClasses: [AnyClass]? = nil
+	protocolClasses: [AnyClass]? = nil, headers: [String: String] = [:]
 ) -> URLSession {
 	let configuration = URLSessionConfiguration.ephemeral
 	configuration.protocolClasses = protocolClasses
+	configuration.httpAdditionalHeaders = headers
 	configuration.urlCache = nil
 	configuration.httpCookieStorage = nil
 	configuration.httpShouldSetCookies = false

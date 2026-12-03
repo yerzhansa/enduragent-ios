@@ -51,7 +51,7 @@ struct TrainingDisplayReader: Sendable {
 		-> IntervalsSummary
 	{
 		IntervalsSummary(
-			connectionID: connection.id, keySuffix: connection.credential.keySuffix,
+			connectionID: connection.id,
 			profile: profile)
 	}
 }

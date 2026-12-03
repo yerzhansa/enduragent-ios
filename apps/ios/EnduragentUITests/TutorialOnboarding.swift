@@ -9,13 +9,12 @@ extension TutorialHarness {
 		let notice = text(app, containing: phrasebook.say(Catalog.onboardingNoticeHealth))
 		guard wait(notice) else { return }
 		named(app, "notice.continue").tap()
-		let key = named(app, "connect.apiKey")
-		guard waitForProgress(app, to: "the connect step opening", until: { key.exists }) else {
+		let signIn = named(app, "connect.signIn")
+		guard waitForProgress(app, to: "the connect step opening", until: { signIn.exists }) else {
 			return
 		}
-		key.tap()
-		key.typeText("fixture")
-		named(app, "connect.connect").tap()
+		scroll(app, to: signIn)
+		signIn.tap()
 		wait(named(app, "connect.athleteName"))
 		XCTAssertEqual(named(app, "connect.athleteName").label, "Ada Kovač")
 		wait(named(app, "connect.fitness"))

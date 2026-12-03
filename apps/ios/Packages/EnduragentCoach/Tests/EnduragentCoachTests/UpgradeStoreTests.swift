@@ -6,7 +6,7 @@ import Testing
 
 extension SwiftDataSuites {
 	@Suite struct UpgradeStoreTests {
-		@Test func preVaultClaimsStayUnconnectedAndTheNextTurnUsesTheLegacyKey() async throws {
+		@Test func preVaultClaimsStayUnconnectedAndTheTurnAfterSignInIsTheAthletes() async throws {
 			let log = try open("pre-vault-5de5c782", folder: "Fixtures")
 			let claims = try await log.fetch(RecordQuery(scope: .deviceLocal([.turnClaim])))
 			#expect(claims.skipped.isEmpty)
@@ -21,13 +21,20 @@ extension SwiftDataSuites {
 			try secrets.storeCreditsAccount(CreditsAccount(appAccountToken: UUID(), key: testKey))
 			let transport = FakeModelTransport(
 				respond: ScriptedReply.sequence([.text("Connected reply"), .finish(reason: .stop)]))
-			let coach = await makeCoach(transport: transport, store: log, secrets: secrets)
+			let signIn = FakeIntervalsSignIn()
+			let coach = await makeCoach(
+				transport: transport, store: log, secrets: secrets, signIn: signIn)
 			#expect(
 				try secrets.intervalsConnection()?.credential == .apiKey("fixture-pre-vault-key"))
 			#expect(try await coach.history().isEmpty)
 			#expect(
 				await coach.currentSnapshot(.main)?.turns.first?.athleteText
 					== "What did my training look like this week?")
+			guard case .replaced = await coach.signIn(as: "fixture-signed-in", through: signIn)
+			else {
+				Issue.record("Signing in did not replace the pre-vault key")
+				return
+			}
 			_ = try await coach.sendAndSettle("Remember that I ride with a group on Saturdays")
 			let account = try #require(try secrets.intervalsConnection()?.account)
 			#expect(account != .unconnected)

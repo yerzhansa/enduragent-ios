@@ -13,11 +13,14 @@ package actor CredentialVault {
 	private let display: TrainingDisplayReader
 	private let diagnostics: DiagnosticsLog
 	private let changes = Turnstile()
+	private let signIn: IntervalsSignInService
 	private var trainingIdentity: TrainingIdentityRead?
+	private var pendingSwitch: IntervalsCredential?
 
 	package init(
 		store: any SecretStore, training: TrainingService, clock: any Clock, ledger: Ledger,
-		diagnostics: DiagnosticsLog, catalogs: ModelCatalogOwner = ModelCatalogOwner()
+		diagnostics: DiagnosticsLog, catalogs: ModelCatalogOwner = ModelCatalogOwner(),
+		signIn: IntervalsSignInService
 	) {
 		(accessUpdates, accessUpdate) = AsyncStream.makeStream(bufferingPolicy: .bufferingNewest(1))
 		self.store = store
@@ -26,6 +29,7 @@ package actor CredentialVault {
 		self.catalogs = catalogs
 		self.display = TrainingDisplayReader(training: training, clock: clock)
 		self.diagnostics = diagnostics
+		self.signIn = signIn
 	}
 
 	package func trainingConnection(recheck: Bool = false) async throws(AccessUnavailable)
@@ -54,14 +58,14 @@ package actor CredentialVault {
 	package func storedTrainingStatus() -> TrainingStatus {
 		do {
 			guard let active = try activeConnection() else { return .unconnected }
+			guard !active.requiresSignIn else { return .unavailable(.intervalsSignInRequired) }
 			let profile =
 				trainingIdentity.flatMap {
 					$0.connection.matches(active) ? $0.profile : nil
 				} ?? .waiting
 			return .connected(
 				IntervalsSummary(
-					connectionID: active.id, keySuffix: active.credential.keySuffix,
-					profile: profile),
+					connectionID: active.id, profile: profile),
 				account: active.account(verifiedBy: profile))
 		} catch {
 			return .unavailable(error)
@@ -104,6 +108,10 @@ package actor CredentialVault {
 		-> (IntervalsConnection, IntervalsProfileState)?
 	{
 		while let active = try activeConnection() {
+			guard !active.requiresSignIn else {
+				trainingIdentity = nil
+				throw .intervalsSignInRequired
+			}
 			let read: TrainingIdentityRead
 			if let current = trainingIdentity, current.connection.matches(active), current.reusable
 			{
@@ -152,9 +160,10 @@ package actor CredentialVault {
 			current = try activeConnection()
 		} catch .malformedStoredCredential(.intervalsConnection) {
 			switch change {
-			case .replace, .replaceConfirmingAthleteSwitch:
+			case .signIn, .confirmAthleteSwitch:
 				current = nil
 			case .keep:
+				await discardPendingSwitch()
 				return .kept(nil)
 			case .disconnect:
 				return .failedPreviousKept(
@@ -165,91 +174,80 @@ package actor CredentialVault {
 		}
 		switch change {
 		case .keep:
+			await discardPendingSwitch()
 			return .kept(await summary(ofCurrent: current))
 		case .disconnect:
+			await discardPendingSwitch()
 			do {
 				try keychain(.intervalsConnection) { try store.delete(.intervalsConnection) }
 			} catch {
 				return .failedPreviousKept(
 					.secureStorage(error), previous: await summary(ofCurrent: current))
 			}
-			return .disconnected
-		case .replace(let apiKey, let athlete):
-			return await replace(apiKey, athlete, over: current, switching: false, boundWork)
-		case .replaceConfirmingAthleteSwitch(let apiKey, let athlete):
-			return await replace(apiKey, athlete, over: current, switching: true, boundWork)
-		}
-	}
-
-	package func storeCreditsKey(_ key: NonEmptySecret, mintedFor token: UUID) throws {
-		let stored = try keychain(.creditsAccount) {
-			guard var account = try store.creditsAccount(), account.appAccountToken == token else {
-				return false
+			guard let current else { return .disconnected(nil) }
+			return .disconnected(await revoke(current.credential))
+		case .signIn:
+			await discardPendingSwitch()
+			return await signingIn(over: current, boundWork)
+		case .confirmAthleteSwitch:
+			guard let pending = pendingSwitch else {
+				return .kept(await summary(ofCurrent: current))
 			}
-			account.key = key.value
-			try store.storeCreditsAccount(account)
-			return true
+			pendingSwitch = nil
+			return await replace(pending, over: current, switching: true, boundWork)
 		}
-		guard stored else { throw CreditsFailure.accountChanged }
-		accessUpdate.yield()
 	}
 
-	package func storeRecovery(key: NonEmptySecret, appAccountToken: UUID)
-		throws(AccessUnavailable)
-	{
-		try keychain(.creditsAccount) {
-			try store.storeCreditsAccount(
-				CreditsAccount(appAccountToken: appAccountToken, key: key.value))
+	private func signingIn(
+		over current: IntervalsConnection?, _ boundWork: @Sendable () async -> Bool
+	) async -> CredentialOutcome<IntervalsSummary> {
+		let authorization = IntervalsAuthorization()
+		let access: String
+		do {
+			let callback = try await signIn.authorizer.authorize(authorization.request)
+			let code = try authorization.code(from: callback)
+			access = try await signIn.tokens.accessToken(
+				code: code, verifier: authorization.verifier)
+		} catch .canceled {
+			return .kept(nil)
+		} catch {
+			return .failedPreviousKept(.signIn(error), previous: nil)
 		}
-		accessUpdate.yield()
+		return await replace(.oauth(access: access), over: current, switching: false, boundWork)
 	}
 
-	package func creditsKey() throws(AccessUnavailable) -> NonEmptySecret? {
-		try keychain(.creditsAccount) { try store.creditsAccount()?.key }.flatMap(
-			NonEmptySecret.init)
+	private func discardPendingSwitch() async {
+		guard let pending = pendingSwitch else { return }
+		pendingSwitch = nil
+		_ = await revoke(pending)
 	}
 
-	package func creditsIdentity() throws(AccessUnavailable) -> CreditsIdentity {
-		let account = try keychain(.creditsAccount) { try store.creditsAccount() }
-		return CreditsIdentity(
-			appAccountToken: account?.appAccountToken,
-			hasCreditsKey: account?.key.flatMap(NonEmptySecret.init) != nil)
-	}
-
-	package func eraseSecrets() throws {
-		try store.deleteEverything()
-	}
-
-	package func forgetCreditsAccount() throws(AccessUnavailable) {
-		try keychain(.creditsAccount) { try store.delete(.creditsAccount) }
-		accessUpdate.yield()
-	}
-
-	package func prepareCreditsAccount() throws(AccessUnavailable) -> UUID {
-		try keychain(.creditsAccount) { try store.prepareCreditsAccount().appAccountToken }
-	}
-
-	#if DEBUG
-		package func replaceAppAccountToken() throws(AccessUnavailable) {
-			try keychain(.creditsAccount) {
-				let account = CreditsAccount(
-					appAccountToken: UUID(), key: try store.creditsAccount()?.key)
-				try store.storeCreditsAccount(account)
-			}
+	private func revokeUnsaved(
+		_ credential: IntervalsCredential, of athlete: IntervalsAthleteID?,
+		keeping kept: IntervalsConnection?
+	) async {
+		if let kept, case .oauth = kept.credential,
+			athlete == nil || kept.resolvedAthlete == nil || athlete == kept.resolvedAthlete
+		{
+			return
 		}
-	#endif
+		_ = await revoke(credential)
+	}
+
+	private func revoke(_ credential: IntervalsCredential) async -> IntervalsRevocation {
+		switch credential {
+		case .apiKey: return .keyRemoved
+		case .oauth(let access): return await signIn.tokens.revoke(access: access)
+		}
+	}
 
 	private func replace(
-		_ apiKey: String, _ athlete: AthleteSelection, over current: IntervalsConnection?,
+		_ credential: IntervalsCredential, over current: IntervalsConnection?,
 		switching: Bool, _ boundWork: @Sendable () async -> Bool
 	) async -> CredentialOutcome<IntervalsSummary> {
-		guard let secret = NonEmptySecret(apiKey) else {
-			return .refused(current == nil ? .blankConnection : .blankReplacementKeepsCurrent)
-		}
 		let id = ConnectionID()
-		let credential = IntervalsCredential.apiKey(secret.value)
 		let candidate = IntervalsConnection(
-			id: id, credential: credential, selection: athlete, resolvedAthlete: nil)
+			id: id, credential: credential, selection: .keyOwner, resolvedAthlete: nil)
 		let profile = await display.profile(for: candidate)
 		let resolved: IntervalsAthleteID?
 		if case .available(let athlete) = profile {
@@ -260,10 +258,11 @@ package actor CredentialVault {
 		if !switching, let now = current?.resolvedAthlete, let new = resolved,
 			now != new, await boundWork()
 		{
+			pendingSwitch = credential
 			return .refused(.differentAthlete(current: now, new: new))
 		}
 		let replacement = IntervalsConnection(
-			id: id, credential: credential, selection: athlete, resolvedAthlete: resolved)
+			id: id, credential: credential, selection: .keyOwner, resolvedAthlete: resolved)
 		do {
 			let saved: IntervalsConnection?
 			do {
@@ -274,16 +273,22 @@ package actor CredentialVault {
 			switch (current, saved) {
 			case (nil, nil): break
 			case (let previous?, let latest?) where previous.matches(latest): break
-			default: return .kept(await summary(ofCurrent: saved))
+			default:
+				await revokeUnsaved(credential, of: resolved, keeping: saved)
+				return .kept(await summary(ofCurrent: saved))
 			}
 			try keychain(.intervalsConnection) {
 				try store.storeIntervalsConnection(replacement)
 			}
 		} catch {
+			await revokeUnsaved(credential, of: resolved, keeping: current)
 			return .failedPreviousKept(
 				.secureStorage(error), previous: await summary(ofCurrent: current))
 		}
 		trainingIdentity = TrainingIdentityRead(connection: replacement, state: .checked(profile))
+		if let current, let previous = current.resolvedAthlete, let resolved, previous != resolved {
+			_ = await revoke(current.credential)
+		}
 		return .replaced(
 			display.summary(for: replacement, profile: profile),
 			authority: current.map { $0.account.authority(under: replacement.account) })
@@ -294,7 +299,7 @@ package actor CredentialVault {
 	}
 
 	private func summary(ofCurrent current: IntervalsConnection?) async -> IntervalsSummary? {
-		guard let current else { return nil }
+		guard let current, !current.requiresSignIn else { return nil }
 		return await display.summary(for: current)
 	}
 

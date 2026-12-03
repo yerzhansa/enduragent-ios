@@ -44,7 +44,8 @@ enum CalendarWriterLine {
 		configuration.protocolClasses = [CalendarWriterURLStub.self]
 		let result = await perform(
 			IntervalsRESTClient(
-				credential: .apiKey(key), session: URLSession(configuration: configuration)))
+				credential: .apiKey(key), session: URLSession(configuration: configuration),
+				clock: FixedClock(now: "1998-06-13T08:00:00+02:00", timeZone: "UTC")))
 		let sent = lines.withLock { $0.removeValue(forKey: line)?.sent ?? [] }
 		return (result, sent)
 	}

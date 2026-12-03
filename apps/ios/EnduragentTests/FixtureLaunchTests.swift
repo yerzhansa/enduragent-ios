@@ -105,10 +105,9 @@ final class FixtureLaunchTests {
 		#expect(replyText(try await settledTurn(model).state) == FirstWeekFixture.weekSummary)
 		#expect(fakes.transport.requestCount == 1)
 		guard
-			case .replaced(let connected, _) = await services.coach.changeTraining(
-				.replace(apiKey: "fixture", athlete: .keyOwner))
+			case .replaced(let connected, _) = await services.coach.changeTraining(.signIn)
 		else {
-			Issue.record("The Coach did not save the fixture training key")
+			Issue.record("The Coach did not sign in as the fixture athlete")
 			return
 		}
 		#expect(connected.athleteName == "Ada Kovač")
@@ -157,9 +156,7 @@ final class FixtureLaunchTests {
 	@Test func skippingConnectMovesToStarterWithoutAthlete() async throws {
 		let model = await model(try services())
 		model.continueNotice()
-		model.connectKey = "abandoned-key"
 		model.skipConnect()
-		#expect(model.connectKey.isEmpty)
 		#expect(model.route == .onboarding(.starter))
 		#expect(model.connected == nil)
 	}

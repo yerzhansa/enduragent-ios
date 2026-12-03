@@ -18,14 +18,13 @@ extension CredentialVaultTests {
 			try await coach.creditsIdentity()
 		}
 
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "icu-rotated-key", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "icu-rotated-key", through: signIn)
 
 		guard case .replaced = outcome else {
 			Issue.record("expected replacement during blocked migration, got \(outcome)")
 			return
 		}
-		#expect(try store.intervalsConnection()?.credential == .apiKey("icu-rotated-key"))
+		#expect(try store.intervalsConnection()?.credential == .oauth(access: "icu-rotated-key"))
 		#expect(try memory.copy(account: "openRouterKey") == Data("test-old-credits-key".utf8))
 		#expect(memory.writes(to: "openRouterKey") == 0)
 		memory.failWrites(CredentialSlot.creditsAccount.rawValue, with: nil)
@@ -90,8 +89,7 @@ extension CreditsClientTests {
 		memory.failWrites(CredentialSlot.creditsAccount.rawValue, with: nil)
 		let fixture = try CredentialVaultTests()
 		let coach = await fixture.coach(secrets)
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "icu-rotated-key", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "icu-rotated-key", through: fixture.signIn)
 		guard case .replaced = outcome else {
 			Issue.record("expected replacement after failed recovery, got \(outcome)")
 			return
@@ -100,6 +98,6 @@ extension CreditsClientTests {
 			try await coach.creditsIdentity()
 				== CreditsIdentity(appAccountToken: token, hasCreditsKey: true))
 		#expect(try secrets.creditsAccount() == previous)
-		#expect(try secrets.intervalsConnection()?.credential == .apiKey("icu-rotated-key"))
+		#expect(try secrets.intervalsConnection()?.credential == .oauth(access: "icu-rotated-key"))
 	}
 }

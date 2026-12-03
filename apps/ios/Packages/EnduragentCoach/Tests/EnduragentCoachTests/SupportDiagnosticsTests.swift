@@ -173,16 +173,17 @@ import Testing
 	@Test func aFileFromASeededCoachHoldsNoSecretOrAthleteText() async throws {
 		let openRouterKey = "sk-or-v1-" + String(repeating: "7f3a", count: 16)
 		let athlete = try #require(IntervalsAthleteID(rawValue: "i1234567"))
-		let intervalsKey = "intervals-test-key-7f3a"
+		let intervalsToken = "intervals-test-token-7f3a"
 		let sentence = "My threshold is 287 watts and the Sweet Spot Seventeen session hurt"
 		let secrets = ICloudKeychainStore(backing: FixtureSecretStoreBacking())
 		try secrets.storeCreditsAccount(CreditsAccount(appAccountToken: UUID(), key: openRouterKey))
 		try secrets.storeIntervalsConnection(
 			IntervalsConnection(
-				id: ConnectionID(), credential: .apiKey(intervalsKey), selection: .keyOwner,
+				id: ConnectionID(), credential: .oauth(access: intervalsToken),
+				selection: .keyOwner,
 				resolvedAthlete: athlete))
 		let quoted = """
-			{"error":{"code":502,"message":"\(sentence) for \(athlete.rawValue) with \(openRouterKey) and \(intervalsKey)"}}
+			{"error":{"code":502,"message":"\(sentence) for \(athlete.rawValue) with \(openRouterKey) and \(intervalsToken)"}}
 			"""
 		let requests = Mutex(0)
 		let models = try OpenRouterStub.models { _ in
@@ -209,7 +210,7 @@ import Testing
 				FakeIntervalsClient(athlete: .cyclist(id: athlete.rawValue, name: "Ada", ftp: 287))
 			},
 			credits: .fake(FakeCreditsClient()), host: ImmediateExecutionHost(), clock: clock,
-			support: rig.service)
+			support: rig.service, intervalsSignIn: FakeIntervalsSignIn().service())
 		let coach = await consentingCoach(
 			Coach(
 				sport: .cycling, ports: ports, builtInModel: testModel,
@@ -222,7 +223,7 @@ import Testing
 		let bytes = try Data(contentsOf: handle.url)
 		let text = String(decoding: bytes, as: UTF8.self)
 		for secret in [
-			openRouterKey, athlete.rawValue, intervalsKey, sentence, "Sweet Spot Seventeen",
+			openRouterKey, athlete.rawValue, intervalsToken, sentence, "Sweet Spot Seventeen",
 			"287 watts",
 		] {
 			#expect(!text.contains(secret), "The diagnostics file holds \(secret)")

@@ -138,7 +138,7 @@ import Testing
 			try await beforeDeadline(within: .hangGuard) {
 				await gate.waitUntilEntered()
 			} != nil)
-		#expect(await coach.changeTraining(.disconnect) == .disconnected)
+		#expect(await coach.changeTraining(.disconnect) == .disconnected(.revoked))
 		await gate.release()
 		try #require(
 			try await beforeDeadline(within: .hangGuard, onTimeout: { refreshing.cancel() }) {

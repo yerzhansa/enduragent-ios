@@ -71,7 +71,8 @@ struct AppServices: Sendable {
 				credits: .worker(creditsWorkerBase),
 				host: host,
 				clock: clock,
-				support: try .onDevice(app: identity)
+				support: try .onDevice(app: identity),
+				intervalsSignIn: IntervalsSignInService(authorizer: IntervalsSignInSession())
 			),
 			builtInModel: builtInModel,
 			displayLocale: displayLocale

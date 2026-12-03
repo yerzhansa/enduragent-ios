@@ -25,7 +25,7 @@ import Testing
 		(#"{"intervalsApiKey":"test"}"#, IntervalsCredential.apiKey("test")),
 		(
 			#"{"intervalsOAuthAccess":"test","intervalsOAuthRefresh":"data"}"#,
-			IntervalsCredential.oauth(access: "test", refresh: "data")
+			IntervalsCredential.oauth(access: "test")
 		),
 		(
 			#"{"intervalsApiKey":"test","intervalsOAuthAccess":"other","intervalsOAuthRefresh":"other"}"#,

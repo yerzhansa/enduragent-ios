@@ -278,7 +278,7 @@ private final class ErasureRig: Sendable {
 			training: TrainingService { _, _ in FakeIntervalsClient(athleteName: "Ada", ftp: 250) },
 			credits: .fake(credits), host: ImmediateExecutionHost(),
 			clock: FixedClock(now: Self.now, timeZone: "Europe/Amsterdam"),
-			support: support)
+			support: support, intervalsSignIn: FakeIntervalsSignIn().service())
 		ports.watchdogSleep = HeldClock().sleep
 		if let coalescingClock { ports.coalescingSleep = coalescingClock.sleep }
 		return Coach(

@@ -144,21 +144,19 @@ extension CredentialVaultTests {
 	}
 
 	private func expectAthleteSwitch(on coach: Coach, secrets: any SecretStore) async throws {
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "other-athlete", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "other-athlete", through: signIn)
 		#expect(
 			outcome
 				== .replaced(
 					IntervalsSummary(
 						connectionID: try #require(try secrets.intervalsConnection()).id,
-						keySuffix: "lete",
 						profile: .available(
 							IntervalsProfile(
 								athleteID: try #require(IntervalsAthleteID(rawValue: "i2002")),
 								name: "Bo Lind", wellness: .waiting))),
 					authority: .changed))
 		let active = try #require(try secrets.intervalsConnection())
-		#expect(active.credential == .apiKey("other-athlete"))
+		#expect(active.credential == .oauth(access: "other-athlete"))
 		#expect(active.resolvedAthlete?.rawValue == "i2002")
 		#expect(active.id != testConnection.id)
 	}
@@ -167,7 +165,7 @@ extension CredentialVaultTests {
 		let current = try #require(IntervalsAthleteID(rawValue: "i1001"))
 		let new = try #require(IntervalsAthleteID(rawValue: "i2002"))
 		#expect(
-			await coach.changeTraining(.replace(apiKey: "other-athlete", athlete: .keyOwner))
+			await coach.signIn(as: "other-athlete", through: signIn)
 				== .refused(.differentAthlete(current: current, new: new)))
 		#expect(try secrets.intervalsConnection() == testConnection)
 	}

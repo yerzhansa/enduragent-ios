@@ -71,6 +71,7 @@ import Testing
 		let note: String
 
 		var testDescription: String { "\(written) answered \(note) is \(expected)" }
+		var sends: Int { expected == .refused(429) ? 3 : 1 }
 	}
 
 	struct SettleRow: Sendable, CustomTestStringConvertible {
@@ -340,7 +341,7 @@ import Testing
 		}
 
 		#expect(Classified(answer) == row.expected)
-		#expect(sent.count == 1, "sent \(sent)")
+		#expect(sent.count == row.sends, "sent \(sent)")
 		#expect(sent.allSatisfy { $0.method != "GET" })
 		if case .saved(let receipt) = answer {
 			#expect(receipt.answeredAt == later)

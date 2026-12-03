@@ -38,8 +38,7 @@ struct AccessSettingsTests {
 		let services = try fixtureServices(launch, defaults: harness.defaults)
 		let model = await harness.model(services)
 		model.continueNotice()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try #require(model.didConnect)
 		await model.agreeAndStartChatting()
 		try await harness.observed(model)

@@ -78,11 +78,6 @@ final class ShellModel {
 
 	static let onboardingCompletedKey = OnboardingModel.completedKey
 
-	var connectKey: String {
-		get { trainingSettings.key }
-		set { trainingSettings.key = newValue }
-	}
-
 	var didConnect: Bool {
 		if connected != nil { return true }
 		if case .replaced? = trainingSettings.receipt { return true }
@@ -153,12 +148,7 @@ final class ShellModel {
 	}
 
 	func continueNotice() {
-		trainingSettings.edit()
 		route = .onboarding(.connect)
-	}
-
-	func connect() async {
-		await trainingSettings.replace()
 	}
 
 	func continueConnect() {

@@ -42,8 +42,10 @@ extension CreditsClientTests {
 		let deviceB = ICloudKeychainStore(backing: memory)
 		try deviceB.storeCreditsAccount(CreditsAccount(appAccountToken: oldToken, key: oldKey))
 		try deviceB.storeIntervalsConnection(testConnection)
+		let signIn = FakeIntervalsSignIn()
 		let coachB = await makeCoach(
-			transport: FakeModelTransport(), store: InMemoryRecordLog(), secrets: deviceB)
+			transport: FakeModelTransport(), store: InMemoryRecordLog(), secrets: deviceB,
+			signIn: signIn)
 		#expect(try await coachB.observedStatus().setup == .ready)
 		let interrupted = InterruptedSecretStoreBacking(base: memory)
 		let deviceA = ICloudKeychainStore(backing: interrupted)
@@ -70,8 +72,7 @@ extension CreditsClientTests {
 			#expect(error == .secureStorageUnavailable)
 		}
 		guard
-			case .replaced = await coachB.changeTraining(
-				.replace(apiKey: "icu-rotated-key", athlete: .keyOwner))
+			case .replaced = await coachB.signIn(as: "icu-rotated-key", through: signIn)
 		else {
 			Issue.record("expected the peer intervals replacement to succeed")
 			return

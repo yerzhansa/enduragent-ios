@@ -8,6 +8,7 @@ package class IntervalsURLProtocolStub: URLProtocol, @unchecked Sendable {
 		var lastRequest: URLRequest?
 		var lastBody: Data?
 		var handler: Handler?
+		var responseHeaders: [String: String] = [:]
 	}
 
 	private static let recordings = Mutex<[ObjectIdentifier: Recording]>([:])
@@ -26,6 +27,14 @@ package class IntervalsURLProtocolStub: URLProtocol, @unchecked Sendable {
 		}
 	}
 
+	package class var responseHeaders: [String: String] {
+		get { recording.responseHeaders }
+		set {
+			let scope = ObjectIdentifier(self)
+			recordings.withLock { $0[scope, default: Recording()].responseHeaders = newValue }
+		}
+	}
+
 	package class func reset() {
 		let scope = ObjectIdentifier(self)
 		recordings.withLock { $0[scope] = nil }
@@ -40,17 +49,19 @@ package class IntervalsURLProtocolStub: URLProtocol, @unchecked Sendable {
 		let scope = ObjectIdentifier(type(of: self))
 		let seen = request
 		let body = httpBody(from: seen)
-		let handler = Self.recordings.withLock { recordings in
+		let (handler, headers) = Self.recordings.withLock { recordings in
 			recordings[scope, default: Recording()].lastRequest = seen
 			recordings[scope, default: Recording()].lastBody = body
-			return recordings[scope]?.handler
+			return (recordings[scope]?.handler, recordings[scope]?.responseHeaders ?? [:])
 		}
 		do {
 			let (status, data) = try handler?(seen) ?? (500, Data())
 			guard let url = seen.url,
 				let response = HTTPURLResponse(
 					url: url, statusCode: status, httpVersion: "HTTP/1.1",
-					headerFields: ["Content-Type": "application/json"])
+					headerFields: headers.merging(["Content-Type": "application/json"]) { own, _ in
+						own
+					})
 			else {
 				throw URLError(.badURL)
 			}
@@ -66,6 +77,8 @@ package class IntervalsURLProtocolStub: URLProtocol, @unchecked Sendable {
 }
 
 package final class SeedAccountURLProtocolStub: IntervalsURLProtocolStub, @unchecked Sendable {}
+package final class IntervalsTokenStub: IntervalsURLProtocolStub, @unchecked Sendable {}
+package final class IntervalsRateLimitStub: IntervalsURLProtocolStub, @unchecked Sendable {}
 
 package func httpBody(from request: URLRequest) -> Data? {
 	if let body = request.httpBody {

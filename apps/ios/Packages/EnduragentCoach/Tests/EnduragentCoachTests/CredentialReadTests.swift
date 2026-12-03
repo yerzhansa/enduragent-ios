@@ -66,7 +66,7 @@ extension CredentialVaultTests {
 		let vault = CredentialVault(
 			store: ICloudKeychainStore(backing: memory), training: training, clock: clock,
 			ledger: Ledger(log: InMemoryRecordLog(), clock: clock, diagnostics: diagnostics),
-			diagnostics: diagnostics)
+			diagnostics: diagnostics, signIn: FakeIntervalsSignIn().service())
 		await #expect(throws: AccessUnavailable.malformedStoredCredential(.creditsAccount)) {
 			try await vault.modelAccess(builtInModel: testModel)
 		}
@@ -102,36 +102,60 @@ extension CredentialVaultTests {
 		#expect(transport.requests.isEmpty)
 	}
 
-	@Test func v1ConnectionResolvesItsAthleteOnTheFirstRead() async throws {
+	@Test func oldAPIKeyIsNeverSentAndSigningInReplacesItKeepingTheConversation() async throws {
+		let legacy = ConnectionID()
 		let memory = FixtureSecretStoreBacking(items: [
-			"openRouterKey": Data(testKey.utf8),
 			CredentialSlot.intervalsConnection.rawValue: Data(
-				#"{"apiKey":{"_0":"icu-v1-key"}}"#.utf8),
+				#"{"id":"\#(legacy.rawValue.uuidString)","credential":{"apiKey":{"_0":"icu-old-key"}},"resolvedAthlete":"i1001"}"#
+					.utf8)
 		])
 		let keychain = ICloudKeychainStore(backing: memory)
+		try keychain.storeCreditsAccount(CreditsAccount(appAccountToken: UUID(), key: testKey))
 		let coach = await coach(keychain)
-		_ = try await coach.refreshedStatus()
-		let resolved = try #require(try keychain.intervalsConnection())
-		#expect(resolved.resolvedAthlete?.rawValue == "i1001")
-		_ = try await coach.refreshedStatus()
-		#expect(try keychain.intervalsConnection() == resolved)
-		#expect(memory.writes(to: CredentialSlot.intervalsConnection.rawValue) == 1)
-	}
+		let status = try await coach.refreshedStatus()
+		#expect(status.training == .unavailable(.intervalsSignInRequired))
+		#expect(status.training.notice?.key == Catalog.connectErrorSignInRequired)
+		#expect(status.training.offersSignIn)
+		let failed = try await coach.sendAndSettle("Is Thursday on?")
+		#expect(failure(failed) == .model(.accessUnavailable(.intervalsSignInRequired)))
+		#expect(turnNotice(of: failed)?.key == Catalog.connectErrorSignInRequired)
+		#expect(turnNotice(of: failed)?.actions == [.connectTraining])
+		#expect(built.credentials.isEmpty)
+		#expect(transport.requests.isEmpty)
 
-	@Test func athleteSelectionReachesEveryTrainingClient() async throws {
-		let secrets = keyedSecrets()
-		let coach = await coach(secrets)
-		let coached = try #require(IntervalsAthleteID(rawValue: "i2002"))
-		guard
-			case .replaced = await coach.changeTraining(
-				.replace(apiKey: "icu-coach-key", athlete: .athlete(coached)))
-		else {
-			Issue.record("expected the coach key to be stored")
+		guard case .replaced = await coach.signIn(as: "icu-new-access", through: signIn) else {
+			Issue.record("expected signing in to replace the old API key")
 			return
 		}
-		#expect(try secrets.intervalsConnection()?.selection == .athlete(coached))
-		_ = try await claimAccount(after: "How is my athlete doing?", on: coach)
-		#expect(built.athletes == [.athlete(coached), .athlete(coached)])
+		let saved = try #require(try keychain.intervalsConnection())
+		#expect(saved.credential == .oauth(access: "icu-new-access"))
+		#expect(saved.resolvedAthlete == adaAthlete)
+		let item = try #require(
+			try memory.copy(account: CredentialSlot.intervalsConnection.rawValue))
+		#expect(!String(decoding: item, as: UTF8.self).contains("icu-old-key"))
+		#expect(signIn.revoked.isEmpty)
+		#expect(built.credentials.allSatisfy { $0 == .oauth(access: "icu-new-access") })
+		transport.respond = ScriptedReply.sequence(
+			[.text("Thursday is on."), .finish(reason: .stop)], for: .chat,
+			otherwise: transport.respond)
+		#expect(replyText(try await coach.sendAndSettle("And Friday?")) == "Thursday is on.")
+		#expect(await coach.transcript(.main).first == "Is Thursday on?")
 	}
 
+	@Test func disconnectingAnOldAPIKeyRemovesItWithoutCallingIntervals() async throws {
+		let secrets = ICloudKeychainStore(backing: FixtureSecretStoreBacking())
+		try secrets.storeIntervalsConnection(
+			IntervalsConnection(
+				id: ConnectionID(), credential: .apiKey("icu-old-key"), selection: .keyOwner,
+				resolvedAthlete: adaAthlete))
+		let coach = await coach(secrets)
+		#expect(try await coach.refreshedStatus().training.canDisconnect)
+		let outcome = await coach.changeTraining(.disconnect)
+		#expect(outcome == .disconnected(.keyRemoved))
+		#expect(outcome.saveNotice?.key == Catalog.settingsTrainingDisconnectedKeyRemoved)
+		#expect(try secrets.intervalsConnection() == nil)
+		#expect(signIn.revoked.isEmpty)
+		#expect(built.credentials.isEmpty)
+		#expect(try await coach.refreshedStatus().training == .unconnected)
+	}
 }

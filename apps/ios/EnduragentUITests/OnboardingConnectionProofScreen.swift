@@ -7,26 +7,20 @@ enum OnboardingConnectionProofScreen {
 		let app = XCUIApplication()
 		TutorialHarness.launch(app)
 		enterConnect(app)
-		TutorialHarness.named(app, "connect.connect").tap()
-		TutorialHarness.waitForIdentifier(
-			app, "connect.saved", reading: "Enter an intervals.icu API key.")
-		XCTAssertFalse(TutorialHarness.named(app, "connect.continue").exists)
-		capture(test, app, name: "onboarding-blank")
-		save(app)
+		signIn(app)
 		assertAda(app)
 		capture(test, app, name: "onboarding-saved")
 		finishOnboarding(app)
 
 		TutorialHarness.launch(app, arguments: FixtureArguments(credentialWriteFault: .failOnce))
 		enterConnect(app)
-		TutorialHarness.type(app, "fixture", into: "connect.apiKey")
-		TutorialHarness.named(app, "connect.connect").tap()
+		TutorialHarness.named(app, "connect.signIn").tap()
 		TutorialHarness.waitForIdentifier(
 			app, "connect.saved", reading: "The connection wasn't saved. Try again.")
 		XCTAssertFalse(TutorialHarness.named(app, "connect.continue").exists)
 		XCTAssertTrue(TutorialHarness.named(app, "connect.skip").exists)
 		capture(test, app, name: "onboarding-not-saved")
-		TutorialHarness.named(app, "connect.connect").tap()
+		TutorialHarness.named(app, "connect.signIn").tap()
 		TutorialHarness.waitForIdentifier(app, "connect.saved", reading: "Saved")
 		assertAda(app)
 		capture(test, app, name: "onboarding-save-recovered")
@@ -35,18 +29,17 @@ enum OnboardingConnectionProofScreen {
 		for display in FixtureTrainingDisplay.allCases {
 			TutorialHarness.launch(app, arguments: FixtureArguments(trainingDisplay: display))
 			enterConnect(app)
-			save(app)
+			signIn(app)
 			assertDisplay(app, display)
 			capture(test, app, name: "onboarding-\(display.rawValue)")
 			switch display {
 			case .profileRejected, .profileRequestRejected, .wellnessRejected:
-				let correction = TutorialHarness.named(app, "connect.displayAction")
-				TutorialHarness.wait(correction, until: .hittable)
-				XCTAssertEqual(correction.label, "Review connection")
-				correction.tap()
-				assertEmptyKey(app, identifier: "connect.apiKey", language: .en)
-				save(app, key: "fixture-corrected")
+				XCTAssertFalse(TutorialHarness.named(app, "connect.displayAction").exists)
+				let again = TutorialHarness.named(app, "connect.signIn")
+				TutorialHarness.scroll(app, to: again)
+				again.tap()
 				assertAda(app)
+				TutorialHarness.wait(again, until: .absent)
 				capture(test, app, name: "onboarding-\(display.rawValue)-corrected")
 			case .profileUnavailable, .wellnessUnavailable:
 				let retry = TutorialHarness.named(app, "connect.displayAction")
@@ -54,7 +47,7 @@ enum OnboardingConnectionProofScreen {
 				XCTAssertEqual(retry.label, "Try again")
 				retry.tap()
 				assertAda(app)
-				XCTAssertFalse(TutorialHarness.named(app, "connect.apiKey").exists)
+				XCTAssertFalse(TutorialHarness.named(app, "connect.signIn").exists)
 				XCTAssertEqual(TutorialHarness.named(app, "connect.saved").label, "Saved")
 				capture(test, app, name: "onboarding-\(display.rawValue)-recovered")
 			case .profileOffline:
@@ -71,12 +64,11 @@ enum OnboardingConnectionProofScreen {
 		}
 	}
 
-	static func connectLater(_ test: XCTestCase) {
+	static func signInLater(_ test: XCTestCase) {
 		let app = XCUIApplication()
 		let phrasebook = CatalogPhrasebook(tag: .fr)
-		TutorialHarness.launch(app, language: "ru,fr,en", locale: "fr_FR")
+		TutorialHarness.launch(app, language: "fr", locale: "fr_FR")
 		enterConnect(app, language: .fr)
-		TutorialHarness.type(app, "ab", into: "connect.apiKey")
 		let skip = TutorialHarness.named(app, "connect.skip")
 		TutorialHarness.scroll(app, to: skip)
 		skip.tap()
@@ -85,21 +77,17 @@ enum OnboardingConnectionProofScreen {
 		TutorialHarness.waitForLabel(app, "I can discuss general training. Connect in Settings")
 		capture(test, app, name: "skipped-training-data-unavailable")
 		TutorialHarness.openCredentials(app)
-		XCTAssertEqual(
-			TutorialHarness.named(app, "training.edit").label,
-			phrasebook.say(Catalog.onboardingConnectAction))
-		XCTAssertFalse(TutorialHarness.named(app, "training.apiKey").exists)
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app, identifier: "training.apiKey", language: .fr)
-		TutorialHarness.type(app, "fixture", into: "training.apiKey")
-		TutorialHarness.named(app, "training.save").tap()
+		let signIn = TutorialHarness.named(app, "training.signIn")
+		XCTAssertEqual(signIn.label, phrasebook.say(Catalog.connectSignIn))
+		TutorialHarness.scroll(app, to: signIn)
+		signIn.tap()
 		TutorialHarness.waitForIdentifier(
 			app, "training.saved", reading: phrasebook.say(Catalog.planViewEndedSaved))
 		TutorialHarness.waitForIdentifier(app, "training.athlete", reading: "Ada Kovač")
 		TutorialHarness.waitForIdentifier(
 			app, "training.fitness",
 			reading: phrasebook.say(Catalog.onboardingConnectFitness, ["value": "42"]))
-		capture(test, app, name: "settings-latin-key-saved")
+		capture(test, app, name: "settings-signed-in-later")
 		TutorialHarness.returnToChat(app)
 		TutorialHarness.exchange(app, "fixture:training-data")
 		TutorialHarness.waitForLabel(app, "I can read Ada Kovač's training profile and calendar.")
@@ -109,18 +97,39 @@ enum OnboardingConnectionProofScreen {
 		TutorialHarness.waitForLabel(app, "I can read Ada Kovač's training profile and calendar.")
 	}
 
+	static func assertDisclosure(_ app: XCUIApplication, prefix: String) {
+		let phrasebook = CatalogPhrasebook(tag: .en)
+		let signIn = TutorialHarness.named(app, "\(prefix).signIn")
+		TutorialHarness.wait(signIn, until: .hittable)
+		XCTAssertEqual(signIn.label, phrasebook.say(Catalog.connectSignIn))
+		let disclosure = [
+			("disclosure.data", Catalog.connectDisclosureData),
+			("disclosure.ai", Catalog.connectDisclosureAi),
+			("disclosure.revoke", Catalog.connectDisclosureRevoke),
+			("privacy", Catalog.aboutPrivacyPolicy),
+		]
+		for (name, key) in disclosure {
+			let element = TutorialHarness.named(app, "\(prefix).\(name)")
+			TutorialHarness.wait(element, until: .hittable)
+			XCTAssertEqual(element.label, phrasebook.say(key), name)
+			XCTAssertLessThanOrEqual(element.frame.maxY, signIn.frame.minY, name)
+		}
+	}
+
 	private static func enterConnect(_ app: XCUIApplication, language: LanguageTag = .en) {
 		let phrasebook = CatalogPhrasebook(tag: language)
 		TutorialHarness.waitForLabel(app, phrasebook.say(Catalog.onboardingNoticeHealth))
 		TutorialHarness.named(app, "notice.continue").tap()
-		assertEmptyKey(app, identifier: "connect.apiKey", language: language)
+		let signIn = TutorialHarness.named(app, "connect.signIn")
+		TutorialHarness.wait(signIn)
+		XCTAssertEqual(signIn.label, phrasebook.say(Catalog.connectSignIn))
 	}
 
-	private static func save(_ app: XCUIApplication, key: String = "fixture") {
-		TutorialHarness.type(app, key, into: "connect.apiKey")
-		TutorialHarness.named(app, "connect.connect").tap()
+	private static func signIn(_ app: XCUIApplication) {
+		let signIn = TutorialHarness.named(app, "connect.signIn")
+		TutorialHarness.scroll(app, to: signIn)
+		signIn.tap()
 		TutorialHarness.waitForIdentifier(app, "connect.saved", reading: "Saved")
-		TutorialHarness.wait(TutorialHarness.named(app, "connect.continue"))
 	}
 
 	private static func assertDisplay(_ app: XCUIApplication, _ display: FixtureTrainingDisplay) {
@@ -161,17 +170,6 @@ enum OnboardingConnectionProofScreen {
 		TutorialHarness.waitForIdentifier(app, "connect.fitness", reading: "Fitness 42")
 		TutorialHarness.waitForIdentifier(app, "connect.fatigue", reading: "Fatigue 49")
 		TutorialHarness.waitForIdentifier(app, "connect.form", reading: "Form -7")
-	}
-
-	private static func assertEmptyKey(
-		_ app: XCUIApplication, identifier: String, language: LanguageTag
-	) {
-		let key = app.secureTextFields[identifier]
-		TutorialHarness.wait(key, until: .hittable)
-		XCTAssertEqual(key.value as? String, key.placeholderValue)
-		XCTAssertEqual(
-			key.placeholderValue,
-			CatalogPhrasebook(tag: language).say(Catalog.onboardingConnectApiKey))
 	}
 
 	private static func finishOnboarding(_ app: XCUIApplication) {

@@ -2,14 +2,15 @@ import Foundation
 
 package struct IntervalsRESTClient: IntervalsClient, Sendable {
 	private let credential: IntervalsCredential
-	private let session: URLSession
+	private let transport: IntervalsTransport
 	private let baseURL: URL
 	let athletePath: String
 
 	package init(
 		credential: IntervalsCredential, athlete: AthleteSelection = .keyOwner,
 		session: URLSession? = nil,
-		baseURL: URL = IntervalsPolicy.baseURL
+		baseURL: URL = IntervalsPolicy.baseURL,
+		clock: any Clock = SystemClock()
 	) {
 		self.credential = credential
 		self.baseURL = baseURL
@@ -19,11 +20,12 @@ package struct IntervalsRESTClient: IntervalsClient, Sendable {
 		case .athlete(let id):
 			self.athletePath = id.rawValue
 		}
-		self.session =
-			session
-			?? ephemeralSession(
-				requestTimeout: IntervalsPolicy.requestTimeout,
-				resourceTimeout: IntervalsPolicy.requestTimeout)
+		self.transport = IntervalsTransport(
+			session: session
+				?? ephemeralSession(
+					requestTimeout: IntervalsPolicy.requestTimeout,
+					resourceTimeout: IntervalsPolicy.requestTimeout),
+			clock: clock)
 	}
 
 	package func listEvents(in range: ReadRange) async throws -> [CalendarEvent] {
@@ -63,6 +65,8 @@ package struct IntervalsRESTClient: IntervalsClient, Sendable {
 			}
 		} catch let error as URLError where error.code == .cancelled {
 			return .lost(.canceled)
+		} catch is CancellationError {
+			return .lost(.canceled)
 		} catch {
 			return .lost(.transport)
 		}
@@ -89,8 +93,21 @@ package struct IntervalsRESTClient: IntervalsClient, Sendable {
 		case .apiKey(let key):
 			let encoded = Data("API_KEY:\(key)".utf8).base64EncodedString()
 			return "Basic \(encoded)"
-		case .oauth(let access, _):
+		case .oauth(let access):
 			return "Bearer \(access)"
+		}
+	}
+
+	package func disconnectApp() async -> IntervalsRevocation {
+		let answer: IntervalsAnswer
+		do {
+			answer = try await exchange(method: "DELETE", path: ["disconnect-app"])
+		} catch {
+			return .notConfirmed
+		}
+		switch answer.status {
+		case 200..<300, 401, 403: return .revoked
+		default: return .notConfirmed
 		}
 	}
 
@@ -141,16 +158,12 @@ package struct IntervalsRESTClient: IntervalsClient, Sendable {
 			request.setValue(body.contentType, forHTTPHeaderField: "Content-Type")
 			request.httpBody = body.data
 		}
-		let (data, response): (Data, URLResponse)
 		do {
-			(data, response) = try await session.data(for: request)
+			let (data, http) = try await transport.send(request)
+			return IntervalsAnswer(status: http.statusCode, body: data)
 		} catch let error as URLError where error.code != .cancelled {
 			throw IntervalsError.unreachable(error)
 		}
-		guard let http = response as? HTTPURLResponse else {
-			throw IntervalsError(code: "network", details: "missing http response")
-		}
-		return IntervalsAnswer(status: http.statusCode, body: data)
 	}
 
 	func parseJSON(_ data: Data) throws -> JSONValue {

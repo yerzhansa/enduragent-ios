@@ -80,6 +80,7 @@ struct PlanTurns {
 	let clock: HeldClock
 	let transport: FakeModelTransport
 	let intervals = FakeIntervalsClient(athleteName: "Ada", ftp: 250)
+	let signIn = FakeIntervalsSignIn()
 	let store: InMemoryRecordLog
 
 	init(clock: HeldClock = HeldClock(), store: InMemoryRecordLog = InMemoryRecordLog()) {
@@ -93,7 +94,7 @@ struct PlanTurns {
 	{
 		await makeCoach(
 			transport: transport, intervals: intervals, store: log ?? store, clock: clock,
-			secrets: secrets)
+			secrets: secrets, signIn: signIn)
 	}
 
 	func script(_ events: [ScriptedEvent]) {

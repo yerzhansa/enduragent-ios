@@ -25,33 +25,38 @@ extension IntervalsSummary {
 	public var action: TrainingDisplayAction? {
 		switch profile {
 		case .failed(.temporarilyUnavailable), .failed(.noConnection): .retry(connectionID)
-		case .failed(.credentialRejected), .failed(.requestRejected): .reviewConnection
-		case .available(let athlete):
-			switch athlete.wellness {
-			case .failed(.temporarilyUnavailable): .retry(connectionID)
-			case .failed(.requestRejected): .reviewConnection
-			case .waiting, .available: nil
-			}
-		case .waiting: nil
+		case .available(let athlete) where athlete.wellness == .failed(.temporarilyUnavailable):
+			.retry(connectionID)
+		case .failed, .available, .waiting: nil
+		}
+	}
+
+	var needsSignIn: Bool {
+		switch profile {
+		case .failed(.credentialRejected), .failed(.requestRejected): true
+		case .available(let athlete): athlete.wellness == .failed(.requestRejected)
+		case .failed, .waiting: false
 		}
 	}
 }
 
 extension CredentialOutcome where Summary == IntervalsSummary {
 	public var saveNotice: AthleteNotice? {
+		let key: CatalogKey
 		switch self {
-		case .replaced: AthleteNotice(key: Catalog.planViewEndedSaved, actions: [])
-		case .refused(.blankReplacementKeepsCurrent):
-			AthleteNotice(key: Catalog.connectErrorBlank, actions: [])
-		case .refused(.blankConnection):
-			AthleteNotice(key: Catalog.connectErrorBlankConnection, actions: [])
-		case .failedPreviousKept(_, let previous):
-			AthleteNotice(
-				key: previous == nil
-					? Catalog.connectErrorConnectionNotSaved : Catalog.connectErrorNotSaved,
-				actions: [])
-		case .kept, .disconnected, .refused: nil
+		case .replaced: key = Catalog.planViewEndedSaved
+		case .disconnected(.revoked?): key = Catalog.settingsTrainingDisconnectedRevoked
+		case .disconnected(.notConfirmed?): key = Catalog.settingsTrainingDisconnectedNotRevoked
+		case .disconnected(.keyRemoved?): key = Catalog.settingsTrainingDisconnectedKeyRemoved
+		case .failedPreviousKept(.signIn(.denied), _): key = Catalog.connectErrorSignInDenied
+		case .failedPreviousKept(.signIn(.unreachable), _):
+			key = Catalog.connectErrorSignInUnreachable
+		case .failedPreviousKept(.signIn, _): key = Catalog.connectErrorSignInFailed
+		case .failedPreviousKept(.secureStorage, nil): key = Catalog.connectErrorConnectionNotSaved
+		case .failedPreviousKept(.secureStorage, _?): key = Catalog.connectErrorNotSaved
+		case .kept, .disconnected(nil), .refused: return nil
 		}
+		return AthleteNotice(key: key, actions: [])
 	}
 }
 
@@ -74,11 +79,18 @@ extension TrainingStatus {
 		}
 	}
 
-	public var connectionActionTitle: CatalogKey? {
+	public var offersSignIn: Bool {
 		switch self {
-		case .connected, .unavailable(.malformedStoredCredential): Catalog.settingsTrainingReplace
-		case .unavailable(.secureStorageLocked), .unavailable(.secureStorageUnavailable): nil
-		case .unconnected, .unavailable: Catalog.onboardingConnectAction
+		case .connected(let summary, _): summary.needsSignIn
+		case .unavailable(.secureStorageLocked), .unavailable(.secureStorageUnavailable): false
+		case .unconnected, .unavailable: true
+		}
+	}
+
+	public var canDisconnect: Bool {
+		switch self {
+		case .connected, .unavailable(.intervalsSignInRequired): true
+		case .unconnected, .unavailable: false
 		}
 	}
 }
@@ -90,6 +102,7 @@ extension AccessUnavailable {
 		case .secureStorageLocked: Catalog.connectErrorStorageLocked
 		case .secureStorageUnavailable: Catalog.connectErrorStorageUnavailable
 		case .malformedStoredCredential: Catalog.connectErrorStorageMalformed
+		case .intervalsSignInRequired: Catalog.connectErrorSignInRequired
 		case .notConfigured: Catalog.connectMissing
 		case .openRouterKeyRejected: Catalog.creditsErrorAccessRejected
 		case .providerConsentRequired: Catalog.accessErrorProviderConsentRequired

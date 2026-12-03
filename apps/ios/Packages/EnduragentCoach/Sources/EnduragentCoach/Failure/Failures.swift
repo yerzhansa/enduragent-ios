@@ -14,6 +14,7 @@ public enum AccessUnavailable: Error, Sendable, Equatable {
 	case secureStorageLocked
 	case secureStorageUnavailable
 	case malformedStoredCredential(CredentialSlot)
+	case intervalsSignInRequired
 }
 
 public enum TrainingFailure: String, Sendable, Equatable {
@@ -244,6 +245,9 @@ package enum AthleteNotices {
 		case .model(.accessUnavailable(.malformedStoredCredential(.intervalsConnection))):
 			return AthleteNotice(
 				key: Catalog.connectErrorStorageMalformed, actions: [.connectTraining])
+		case .model(.accessUnavailable(.intervalsSignInRequired)):
+			return AthleteNotice(
+				key: Catalog.connectErrorSignInRequired, actions: [.connectTraining])
 		case .model(.accessUnavailable(.malformedStoredCredential)):
 			return AthleteNotice(key: Catalog.creditsErrorAccessRejected, actions: [])
 		case .local(.recordStorage), .model(.accessUnavailable(.recordStorageUnavailable)):

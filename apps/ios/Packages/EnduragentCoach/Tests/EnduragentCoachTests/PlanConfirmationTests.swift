@@ -146,10 +146,11 @@ import Testing
 		let token = try await turns.prepareAndArm(PlanTurns.baseBuild, on: coach)
 		turns.intervals.athlete = .cyclist(id: "i2002", name: "Bo", ftp: 200)
 
-		guard
-			case .replaced = await coach.changeTraining(
-				.replaceConfirmingAthleteSwitch(apiKey: "icu-other-key", athlete: .keyOwner))
-		else {
+		var outcome = await coach.signIn(as: "icu-other-key", through: turns.signIn)
+		if case .refused(.differentAthlete) = outcome {
+			outcome = await coach.changeTraining(.confirmAthleteSwitch)
+		}
+		guard case .replaced = outcome else {
 			Issue.record("the athlete switch did not replace the connection")
 			return
 		}

@@ -2,7 +2,7 @@ import EnduragentCoach
 import SwiftUI
 
 struct ConnectView: View {
-	@Bindable var model: ShellModel
+	var model: ShellModel
 
 	var body: some View {
 		NavigationStack {
@@ -10,13 +10,8 @@ struct ConnectView: View {
 				TrainingConnectionResultView(
 					model: model, identifierPrefix: "connect",
 					athleteIdentifier: "connect.athleteName")
-				if model.trainingSettings.isEditing || !model.didConnect {
-					IntervalsKeyField(phrasebook: model.phrasebook, text: $model.connectKey)
-						.accessibilityIdentifier("connect.apiKey")
-					Button(model.phrasebook.say(Catalog.onboardingConnectAction)) {
-						Task { await model.connect() }
-					}
-					.accessibilityIdentifier("connect.connect")
+				if !model.didConnect || model.status.training.offersSignIn {
+					IntervalsSignInSection(model: model, identifierPrefix: "connect")
 				}
 				if model.didConnect {
 					Button(model.phrasebook.say(Catalog.languageContinue)) {

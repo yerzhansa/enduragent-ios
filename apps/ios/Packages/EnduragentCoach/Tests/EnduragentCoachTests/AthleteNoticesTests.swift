@@ -22,8 +22,6 @@ private let creditsRejected =
 	"Your Credits couldn't be used. You can tell us in Feedback, in Settings."
 private let exhausted = "You're out of Credits. You can buy Credits."
 private let lockedSentence = "Unlock your iPhone to continue. Your message is saved."
-private let intervalsRejected =
-	"intervals.icu rejected the request — check your intervals.icu connection or API key."
 private let nothingChanged = "This reply stopped before it finished. Nothing was changed."
 private let someSaved =
 	"This reply stopped before it finished. Some information was saved first."
@@ -114,7 +112,7 @@ struct NoticeRow: Sendable, CustomTestStringConvertible {
 			creditsRejected, [], []),
 		failed(
 			.model(.accessUnavailable(.malformedStoredCredential(.intervalsConnection))),
-			"The saved intervals.icu connection couldn't be read. Replace the key to connect again.",
+			"The saved intervals.icu connection couldn't be read. Sign in again to connect.",
 			[.connectTraining], ["Connect"]),
 		failed(
 			.local(.recordStorage),
@@ -318,7 +316,7 @@ private let npmsUnknownThree: Set = ["contextOverflow", "invalidRequest", "budge
 
 	@Test func statusNoticeNamesALockedKeychainOrAnUnreadableProfile() {
 		let summary = IntervalsSummary(
-			connectionID: testConnection.id, keySuffix: "-key",
+			connectionID: testConnection.id,
 			profile: .failed(.temporarilyUnavailable))
 		let account = TrainingAccount.intervals(connection: ConnectionID(), athlete: nil)
 		let locked = CoachStatus(
@@ -339,14 +337,14 @@ private let npmsUnknownThree: Set = ["contextOverflow", "invalidRequest", "budge
 			access: AccessStatus(availability: .ready, model: testModel),
 			training: .connected(
 				IntervalsSummary(
-					connectionID: testConnection.id, keySuffix: "-key",
+					connectionID: testConnection.id,
 					profile: .failed(.credentialRejected)),
 				account: account),
 			preferences: .npmDefaults,
 			resolve: testDisplayLocale)
 		#expect(
 			rejected.notice?.sentence(in: displayLocale())
-				== "intervals.icu did not accept that key.")
+				== "intervals.icu stopped accepting the sign-in. Sign in again to keep syncing.")
 		#expect(
 			CoachStatus(
 				access: AccessStatus(availability: .needsSetup, model: testModel),

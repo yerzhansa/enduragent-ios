@@ -13,6 +13,7 @@ import Testing
 	let bo = FakeIntervalsClient(athlete: .cyclist(id: "i2002", name: "Bo Lind", ftp: 240))
 	let offline = FakeIntervalsClient(athlete: .cyclist(id: "i3003", name: "Nobody", ftp: 200))
 	let built = CredentialLog()
+	let signIn = FakeIntervalsSignIn()
 	let adaAthlete: IntervalsAthleteID
 
 	@Test(arguments: [errSecNotAvailable, errSecDecode])
@@ -21,8 +22,7 @@ import Testing
 		let secrets = keyedSecrets(backing: backing)
 		let coach = await coach(secrets)
 		backing.failWrites(CredentialSlot.intervalsConnection.rawValue, with: status)
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "icu-new-key", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "icu-new-key", through: signIn)
 		let unavailable: AccessUnavailable =
 			status == errSecDecode
 			? .malformedStoredCredential(.intervalsConnection) : .secureStorageUnavailable
@@ -49,8 +49,8 @@ import Testing
 		return .fake { credential, athlete in
 			built.append(credential, athlete)
 			switch credential {
-			case .apiKey("other-athlete"): return bo
-			case .apiKey("icu-offline"): return offline
+			case .oauth("other-athlete"): return bo
+			case .oauth("icu-offline"): return offline
 			default: return ada
 			}
 		}
@@ -58,7 +58,7 @@ import Testing
 
 	var adaSummary: IntervalsSummary {
 		IntervalsSummary(
-			connectionID: testConnection.id, keySuffix: "-key",
+			connectionID: testConnection.id,
 			profile: .available(
 				IntervalsProfile(
 					athleteID: adaAthlete, name: "Ada Kovač",
@@ -76,7 +76,8 @@ import Testing
 					records: RecordStore(log: log ?? records), secrets: secrets,
 					models: .scripted(transport),
 					training: training ?? self.training, credits: .fake(FakeCreditsClient()),
-					host: ImmediateExecutionHost(), clock: clock, support: .inMemory(app: .fixture)),
+					host: ImmediateExecutionHost(), clock: clock, support: .inMemory(app: .fixture),
+					intervalsSignIn: signIn.service()),
 				builtInModel: testModel,
 				displayLocale: testDisplayLocale,
 				coalescing: quickWindow
@@ -84,7 +85,7 @@ import Testing
 	}
 
 	func vault(_ store: any SecretStore) -> CredentialVault {
-		testVault(store, training: training, clock: clock)
+		testVault(store, training: training, clock: clock, signIn: signIn)
 	}
 
 	func account(_ connection: IntervalsConnection) -> TrainingAccount {
@@ -100,16 +101,17 @@ import Testing
 		return try #require(claims.records.last?.account)
 	}
 
-	@Test func blankReplacementKeepsTheWorkingKey() async throws {
+	@Test func canceledSignInKeepsTheWorkingConnectionWithoutAnExchange() async throws {
 		let secrets = keyedSecrets()
 		let coach = await coach(secrets)
-		#expect(
-			await coach.changeTraining(.replace(apiKey: " \n ", athlete: .keyOwner))
-				== .refused(.blankReplacementKeepsCurrent))
+		signIn.next = .canceled
+		#expect(await coach.changeTraining(.signIn) == .kept(nil))
+		#expect(signIn.requests.count == 1)
+		#expect(signIn.exchangedCodes.isEmpty)
 		#expect(try secrets.intervalsConnection() == testConnection)
 		#expect(
 			try await claimAccount(after: "Is Thursday on?", on: coach) == account(testConnection))
-		#expect(built.credentials.allSatisfy { $0 == .apiKey("icu-test-key") })
+		#expect(built.credentials.allSatisfy { $0 == .oauth(access: "icu-test-key") })
 		#expect(!built.credentials.isEmpty)
 	}
 
@@ -128,20 +130,20 @@ import Testing
 		let coach = await coach(secrets)
 		backing.failNextWrite = true
 		#expect(
-			await coach.changeTraining(.replace(apiKey: "icu-new-key", athlete: .keyOwner))
+			await coach.signIn(as: "icu-new-key", through: signIn)
 				== .failedPreviousKept(
 					.secureStorage(.secureStorageUnavailable), previous: adaSummary))
 		#expect(try secrets.intervalsConnection() == testConnection)
 		#expect(
 			try await claimAccount(after: "Is Thursday on?", on: coach) == account(testConnection))
-		#expect(built.credentials.contains(.apiKey("icu-new-key")))
+		#expect(built.credentials.contains(.oauth(access: "icu-new-key")))
 
 		let memory = FixtureSecretStoreBacking()
 		let keychain = ICloudKeychainStore(backing: memory)
 		try keychain.storeIntervalsConnection(testConnection)
 		memory.failWrites(CredentialSlot.intervalsConnection.rawValue, with: errSecNotAvailable)
-		let flipFailed = await vault(keychain).change(
-			.replace(apiKey: "icu-new-key", athlete: .keyOwner), boundWork: { false })
+		signIn.next = .grants(access: "icu-new-key")
+		let flipFailed = await vault(keychain).change(.signIn, boundWork: { false })
 		#expect(
 			flipFailed
 				== .failedPreviousKept(
@@ -152,17 +154,16 @@ import Testing
 	@Test func profileReadFailureFlipsWithUnverifiableAuthority() async throws {
 		let secrets = keyedSecrets()
 		let coach = await coach(secrets)
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "icu-offline", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "icu-offline", through: signIn)
 		#expect(
 			outcome
 				== .replaced(
 					IntervalsSummary(
 						connectionID: try #require(try secrets.intervalsConnection()).id,
-						keySuffix: "line", profile: .failed(.temporarilyUnavailable)),
+						profile: .failed(.temporarilyUnavailable)),
 					authority: .unverifiable))
 		let active = try #require(try secrets.intervalsConnection())
-		#expect(active.credential == .apiKey("icu-offline"))
+		#expect(active.credential == .oauth(access: "icu-offline"))
 		#expect(active.resolvedAthlete == nil)
 		#expect(active.id != testConnection.id)
 		#expect(
@@ -210,8 +211,7 @@ import Testing
 
 	@Test func differentAthleteWithoutBoundWorkFlips() async throws {
 		let secrets = keyedSecrets()
-		let outcome = await coach(secrets).changeTraining(
-			.replace(apiKey: "other-athlete", athlete: .keyOwner))
+		let outcome = await coach(secrets).signIn(as: "other-athlete", through: signIn)
 		guard case .replaced(let summary, .changed?) = outcome else {
 			Issue.record("expected a replacement with changed authority, got \(outcome)")
 			return
@@ -220,10 +220,11 @@ import Testing
 		#expect(try secrets.intervalsConnection()?.resolvedAthlete?.rawValue == "i2002")
 	}
 
-	@Test func disconnectLeavesTheNextTurnUnconnected() async throws {
+	@Test func disconnectRevokesTheTokenAndLeavesTheNextTurnUnconnected() async throws {
 		let secrets = keyedSecrets()
 		let coach = await coach(secrets)
-		#expect(await coach.changeTraining(.disconnect) == .disconnected)
+		#expect(await coach.changeTraining(.disconnect) == .disconnected(.revoked))
+		#expect(signIn.revoked == ["icu-test-key"])
 		#expect(try secrets.intervalsConnection() == nil)
 		#expect(try await coach.refreshedStatus().training == .unconnected)
 		#expect(try await claimAccount(after: "Is Thursday on?", on: coach) == .unconnected)
@@ -235,16 +236,13 @@ import Testing
 			CreditsAccount(appAccountToken: UUID(), key: testKey))
 		let coach = await coach(secrets)
 		#expect(try await claimAccount(after: "Is Thursday on?", on: coach) == .unconnected)
-		guard
-			case .replaced = await coach.changeTraining(
-				.replace(apiKey: "icu-later-key", athlete: .keyOwner))
-		else {
+		guard case .replaced = await coach.signIn(as: "icu-later-key", through: signIn) else {
 			Issue.record("expected the key to be stored")
 			return
 		}
 		let connected = try #require(try secrets.intervalsConnection())
 		#expect(try await claimAccount(after: "How was my week?", on: coach) == account(connected))
-		#expect(built.credentials.last == .apiKey("icu-later-key"))
+		#expect(built.credentials.last == .oauth(access: "icu-later-key"))
 	}
 
 	func testAccess(secret: String) -> ResolvedAccess {

@@ -528,15 +528,18 @@
     "training": {
       "section": "Harjoitteluyhteys",
       "title": "intervals.icu",
-      "replace": "Vaihda avain",
-      "keep": "Säilytä nykyinen yhteys",
       "disconnect": "Katkaise yhteys",
       "disconnectTitle": "Katkaistaanko intervals.icu-yhteys?",
-      "disconnectDetail": "Keskustelusi ja historiasi ovat edelleen käytettävissä.",
+      "disconnectDetail": "Enduragent-sovelluksen käyttöoikeus perutaan palvelussa intervals.icu. Keskustelusi ja historiasi ovat edelleen käytettävissä.",
       "switchTitle": "Käytetäänkö toista urheilijaa?",
-      "switchDetail": "Tämä avain kuuluu urheilijalle {{new}}. Keskustelusi, historiasi ja muistisi pysyvät tallennettuina urheilijalle {{current}}, eikä niitä käytetä urheilijalle {{new}}. Vaihdetaanko tämän avaimen käyttöön?",
+      "switchDetail": "Kirjauduit urheilijana {{new}}. Keskustelusi, historiasi ja muistisi pysyvät tallennettuina urheilijalle {{current}}, eikä niitä käytetä urheilijalle {{new}}. Vaihdetaanko urheilijaa?",
       "switch": "Vaihda urheilija",
-      "athlete": "Urheilija {{id}}"
+      "athlete": "Urheilija {{id}}",
+      "disconnected": {
+        "revoked": "Yhteys katkaistu. Enduragent-sovelluksen käyttöoikeus peruttiin palvelussa intervals.icu.",
+        "notRevoked": "Yhteys katkaistu tässä iPhonessa, mutta Enduragent ei saanut yhteyttä palveluun intervals.icu käyttöoikeuden perumiseksi. Voit yhä perua sen palvelussa intervals.icu.",
+        "keyRemoved": "Yhteys katkaistu. Vanha API-avain poistettiin tästä iPhonesta. Se toimii edelleen palvelussa intervals.icu, kunnes poistat sen sieltä."
+      }
     },
     "support": {
       "title": "Tuki"
@@ -2678,7 +2681,7 @@
       "refused": "Mitään ei muutettu. {{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}} hylkäsi pyynnön. Tarkista {{service}}-yhteytesi tai API-avaimesi.",
+      "intervalsCredentials": "{{service}} hylkäsi pyynnön. Kirjaudu Asetuksissa uudelleen palvelulla {{service}}.",
       "intervalsTransient": "En saanut juuri nyt yhteyttä palveluun {{service}}. Yritä pian uudelleen.",
       "noConnection": "Ei yhteyttä. Viestisi on tallessa. Yritä uudelleen, kun olet verkossa.",
       "providerCredentials": "Mallin palveluntarjoaja hylkäsi API-avaimen. Tarkista palveluntarjoajan tunnistautumistietosi.",
@@ -3033,7 +3036,6 @@
   "onboarding": {
     "connect": {
       "action": "Yhdistä",
-      "apiKey": "intervals.icu-API-avain",
       "fatigue": "Väsymys {{value}}",
       "fitness": "Kunto {{value}}",
       "form": "Vire {{value}}",
@@ -3073,27 +3075,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icu ei hyväksynyt avainta.",
-      "blank": "Anna intervals.icu API-avain. Nykyinen yhteytesi ei muuttunut.",
-      "notSaved": "Korvaavaa avainta ei tallennettu. Aiempi yhteytesi ei muuttunut. Yritä uudelleen.",
+      "rejected": "intervals.icu ei enää hyväksy kirjautumista. Kirjaudu uudelleen, jotta synkronointi jatkuu.",
+      "notSaved": "Kirjautumista ei tallennettu tähän iPhoneen. Yritä uudelleen.",
       "profileUnavailable": "Urheilijaprofiilisi ei ole tilapäisesti saatavilla. Yritä uudelleen.",
-      "wellnessRejected": "intervals.icu ei sallinut tämän päivän hyvinvointitietojen lukemista. Tarkista yhteytesi.",
+      "wellnessRejected": "intervals.icu ei sallinut tämän päivän hyvinvointitietojen lukemista. Kirjaudu uudelleen salliaksesi sen.",
       "wellnessUnavailable": "Tämän päivän hyvinvointitiedot eivät ole tilapäisesti saatavilla. Yritä uudelleen.",
-      "blankConnection": "Anna intervals.icu-API-avain.",
       "connectionNotSaved": "Yhteyttä ei tallennettu. Yritä uudelleen.",
       "storageLocked": "Avaa iPhonen lukitus, jotta intervals.icu-yhteytesi voidaan lukea. Yritä sitten uudelleen.",
       "storageUnavailable": "intervals.icu-yhteytesi on tilapäisesti poissa käytöstä, koska suojattua tallennustilaa ei voitu lukea. Yritä uudelleen.",
-      "storageMalformed": "Tallennettua intervals.icu-yhteyttä ei voitu lukea. Vaihda avain yhdistääksesi uudelleen."
+      "storageMalformed": "Tallennettua intervals.icu-yhteyttä ei voitu lukea. Kirjaudu uudelleen yhdistääksesi.",
+      "signInRequired": "intervals.icu vaatii nyt kirjautumisen. Vanhaa API-avainta ei enää käytetä. Keskustelusi, historiasi ja muistisi pysyvät tallennettuina.",
+      "signInDenied": "Käyttöoikeutta ei myönnetty palvelussa intervals.icu. Mitään ei tallennettu.",
+      "signInFailed": "Kirjautuminen palvelulla intervals.icu jäi kesken. Mitään ei tallennettu. Yritä uudelleen.",
+      "signInUnreachable": "Enduragent ei saanut yhteyttä palveluun intervals.icu kirjautumisen viimeistelemiseksi. Tarkista yhteytesi ja yritä sitten uudelleen."
     },
     "wellness": {
       "empty": "Tälle päivälle ei ole hyvinvointitietoja.",
       "waiting": "Luetaan tämän päivän hyvinvointitietoja…"
     },
-    "review": "Tarkista yhteys",
     "profile": {
       "waiting": "Luetaan urheilijaprofiilia…"
     },
-    "missing": "intervals.icu ei ole yhdistetty. Yhdistä lisätäksesi harjoituksia kalenteriisi."
+    "missing": "intervals.icu ei ole yhdistetty. Yhdistä lisätäksesi harjoituksia kalenteriisi.",
+    "signIn": "Kirjaudu palvelulla intervals.icu",
+    "disclosure": {
+      "data": "Enduragent lukee suorituksesi, hyvinvointitietosi ja urheilija-asetuksesi palvelusta intervals.icu. Se lisää harjoituksia kalenteriisi tai muuttaa niitä vain, kun hyväksyt ne.",
+      "ai": "Valmentajasi vastauksia varten kunkin vastauksen tarvitsemat harjoitustiedot lähetetään tekoälymallien palveluntarjoajalle. Enduragent ei koskaan kouluta tekoälymalleja tiedoillasi.",
+      "revoke": "Katkaise yhteys Asetuksissa milloin tahansa peruaksesi Enduragent-sovelluksen käyttöoikeuden."
+    }
   },
   "workouts": {
     "blocked": {

@@ -10,8 +10,7 @@ extension FixtureLaunchTests {
 		let services = try services()
 		let onboarding = await model(services)
 		onboarding.continueNotice()
-		onboarding.connectKey = "fixture"
-		await onboarding.connect()
+		await onboarding.trainingSettings.signIn()
 		await onboarding.agreeAndStartChatting()
 		#expect(onboarding.didConnect)
 		try #require(services.fixture).intervals.loseConnection(for: .profile)
@@ -69,15 +68,14 @@ extension FixtureLaunchTests {
 		#expect(model.creditsNotice?.key == Catalog.creditsErrorUnavailable)
 	}
 
-	@Test func successfulConnectClearsSubmittedKey() async throws {
+	@Test func successfulSignInShowsTheAthleteBeforeWellnessArrives() async throws {
 		let services = try services()
 		let wellness = try #require(services.fixture).intervals.hold(.wellness)
 		defer { Task { await wellness.release() } }
 		let model = await model(services)
 		await model.appear()
 		model.continueNotice()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try await wellness.waitForRead()
 		try await model.waitForStatus {
 			if case .connected(let summary, _) = $0.training {
@@ -86,7 +84,6 @@ extension FixtureLaunchTests {
 			return false
 		}
 		#expect(model.didConnect)
-		#expect(model.connectKey.isEmpty)
 		#expect(model.trainingSettings.receipt?.saveNotice?.key == Catalog.planViewEndedSaved)
 		#expect(model.connected?.athleteName == "Ada Kovač")
 		#expect(model.connected?.wellness == .waiting)
@@ -104,41 +101,6 @@ extension FixtureLaunchTests {
 			return
 		}
 		#expect(athlete?.rawValue == "i1001")
-	}
-
-	@Test func continuingConnectClearsAnyNewKey() async throws {
-		let model = await model(try services())
-		await model.appear()
-		model.continueNotice()
-		model.connectKey = "fixture"
-		await model.connect()
-		try await model.waitForStatus {
-			if case .connected(let summary, _) = $0.training {
-				return summary.athleteName == "Ada Kovač"
-			}
-			return false
-		}
-		try #require(model.didConnect)
-		model.trainingSettings.edit()
-		model.connectKey = "edited-after-connect"
-		model.continueConnect()
-		#expect(model.connectKey.isEmpty)
-		#expect(model.route == .onboarding(.starter))
-		#expect(model.connected?.athleteName == "Ada Kovač")
-	}
-
-	@Test func blankConnectKeyShowsBlankGuidance() async throws {
-		let model = await model(try services())
-		await model.appear()
-		model.continueNotice()
-		model.connectKey = "   "
-		await model.connect()
-		#expect(!model.didConnect)
-		#expect(model.connectKey == "   ")
-		#expect(
-			model.trainingSettings.receipt?.saveNotice?.sentence(in: model.displayLocale)
-				== "Enter an intervals.icu API key.")
-		#expect(model.connected == nil)
 	}
 
 	@Test func lockedKeychainOpensChatNotOnboarding() async throws {
@@ -181,9 +143,7 @@ extension FixtureLaunchTests {
 		try await model.waitForStatus { $0.setup == .ready }
 		#expect(model.status.setup == .ready)
 		#expect(model.status.notice == nil)
-		model.trainingSettings.edit()
-		model.trainingSettings.key = "fixture"
-		await model.trainingSettings.replace()
+		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			guard case .connected(let summary, _) = $0.training else { return false }
 			return summary.today?.fitness == 42
@@ -215,15 +175,14 @@ extension FixtureLaunchTests {
 		#expect(profile.athleteID.rawValue == "i1001")
 	}
 
-	@Test func skippingThenConnectingInSettingsKeepsConversationAndReadsKeyOwner() async throws {
+	@Test func skippingThenSigningInFromSettingsKeepsConversationAndReadsTheSignedInAthlete()
+		async throws
+	{
 		let services = try services()
 		let fixture = try #require(services.fixture)
 		let model = await model(services)
 		model.continueNotice()
-		model.connectKey = "abandoned-key"
 		model.skipConnect()
-		model.connectKey = "ab"
-		#expect(model.connectKey.isEmpty)
 		#expect(model.trainingSettings.state == .viewing)
 		#expect(model.trainingSettings.receipt == nil)
 		await model.agreeAndStartChatting()
@@ -235,11 +194,10 @@ extension FixtureLaunchTests {
 		model.open(.settings)
 		model.open(.training)
 		#expect(model.trainingSettings.state == .viewing)
-		#expect(model.trainingSettings.key.isEmpty)
-		model.trainingSettings.edit()
-		#expect(model.trainingSettings.key.isEmpty)
-		model.trainingSettings.key = "other-athlete"
-		await model.trainingSettings.replace()
+		#expect(fixture.trainingPeer.signIn.requests.isEmpty)
+		fixture.trainingPeer.signIn.next = .grants(
+			access: FixtureTrainingPeer.Key.athleteB.secret)
+		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			guard case .connected(let summary, _) = $0.training else { return false }
 			return summary.athleteName == "Bo Lind"

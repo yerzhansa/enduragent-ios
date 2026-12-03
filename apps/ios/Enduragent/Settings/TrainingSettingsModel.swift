@@ -6,21 +6,12 @@ import Observation
 final class TrainingSettingsModel {
 	enum State: Equatable {
 		case viewing
-		case editing
 		case saving
 		case savingAway
-		case confirmingOwner(apiKey: String, current: IntervalsAthleteID, new: IntervalsAthleteID)
+		case confirmingOwner(current: IntervalsAthleteID, new: IntervalsAthleteID)
 		case confirmingDisconnect
 	}
 
-	var key: String {
-		get { draft }
-		set {
-			guard isEditing else { return }
-			draft = newValue
-		}
-	}
-	private var draft = ""
 	private(set) var state: State = .viewing
 	private(set) var receipt: CredentialOutcome<IntervalsSummary>?
 	private let coach: Coach
@@ -30,73 +21,60 @@ final class TrainingSettingsModel {
 	}
 
 	var isSaving: Bool { state == .saving || state == .savingAway }
-	var isEditing: Bool { state == .editing }
 
-	func edit() {
+	func signIn() async {
 		guard !isSaving else { return }
-		draft = ""
-		receipt = nil
-		state = .editing
-	}
-
-	func keep() async {
-		guard !isSaving else { return }
-		draft = ""
-		await change(.keep)
-	}
-
-	func replace() async {
-		guard isEditing else { return }
-		await change(.replace(apiKey: key, athlete: .keyOwner))
+		await change(.signIn)
 	}
 
 	func requestDisconnect() {
 		guard !isSaving else { return }
-		draft = ""
+		receipt = nil
 		state = .confirmingDisconnect
 	}
 
 	func confirm() async {
 		switch state {
-		case .confirmingOwner(let apiKey, _, _):
-			await change(.replaceConfirmingAthleteSwitch(apiKey: apiKey, athlete: .keyOwner))
+		case .confirmingOwner:
+			await change(.confirmAthleteSwitch)
 		case .confirmingDisconnect:
 			await change(.disconnect)
-		case .viewing, .editing, .saving, .savingAway:
+		case .viewing, .saving, .savingAway:
+			return
+		}
+	}
+
+	func cancelConfirmation() async {
+		switch state {
+		case .confirmingOwner:
+			await change(.keep)
+		case .confirmingDisconnect:
+			state = .viewing
+		case .viewing, .saving, .savingAway:
 			return
 		}
 	}
 
 	func dismiss() {
-		draft = ""
+		if case .confirmingOwner = state {
+			Task { [coach] in _ = await coach.changeTraining(.keep) }
+		}
 		receipt = nil
 		state = isSaving ? .savingAway : .viewing
 	}
 
 	private func change(_ intent: IntervalsConnectionChange) async {
-		let submittedKey: String
-		switch intent {
-		case .replace(let apiKey, _), .replaceConfirmingAthleteSwitch(let apiKey, _):
-			submittedKey = apiKey
-		case .keep, .disconnect: submittedKey = ""
-		}
+		receipt = nil
 		state = .saving
 		let result = await coach.changeTraining(intent)
 		guard state == .saving else {
-			draft = ""
 			state = .viewing
 			return
 		}
 		receipt = result
-		switch result {
-		case .refused(.differentAthlete(let current, let new)):
-			state = .confirmingOwner(apiKey: submittedKey, current: current, new: new)
-			draft = ""
-		case .refused, .failedPreviousKept:
-			draft = submittedKey
-			state = .editing
-		case .kept, .replaced, .disconnected:
-			draft = ""
+		if case .refused(.differentAthlete(let current, let new)) = result {
+			state = .confirmingOwner(current: current, new: new)
+		} else {
 			state = .viewing
 		}
 	}

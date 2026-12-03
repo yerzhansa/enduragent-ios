@@ -143,7 +143,7 @@ extension IntervalsRESTClientTests {
 				session: URLSession(configuration: configuration))
 		}
 
-		private func add() throws -> (CalendarPayload, CalendarWriteID) {
+		func add() throws -> (CalendarPayload, CalendarWriteID) {
 			(
 				try CalendarPayload.ride(
 					try JSONValue.parse(
@@ -155,7 +155,7 @@ extension IntervalsRESTClientTests {
 			)
 		}
 
-		private func write(_ kind: Kind) throws -> CalendarWrite {
+		func write(_ kind: Kind) throws -> CalendarWrite {
 			switch kind {
 			case .create:
 				let (payload, identity) = try add()
