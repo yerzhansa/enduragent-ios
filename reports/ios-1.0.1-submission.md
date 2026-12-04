@@ -2,7 +2,12 @@
 
 Version `1.0.1`, build `11`, bundle id `icu.enduragent.app`. The app name stays Enduragent; the rebrand waits for 1.1.
 
-The only change since the live 1.0 (tag `ios-1.0-10`, commit `18433504`) is [yerzhansa/enduragent-ios#360](https://github.com/yerzhansa/enduragent-ios/pull/360): Sign in with intervals.icu (OAuth 2.0 with PKCE) replaces the API key field, Disconnect revokes access on intervals.icu, and intervals.icu requests that come back 429 are retried at most twice.
+Two changes since the live 1.0 (tag `ios-1.0-10`, commit `18433504`):
+
+- [yerzhansa/enduragent-ios#360](https://github.com/yerzhansa/enduragent-ios/pull/360): Sign in with intervals.icu (OAuth 2.0 with PKCE) replaces the API key field, Disconnect revokes access on intervals.icu, and intervals.icu requests that come back 429 are retried at most twice.
+- [yerzhansa/enduragent-ios#362](https://github.com/yerzhansa/enduragent-ios/pull/362): the separate health notice screen is gone. Its line, "Training suggestions, not medical advice.", now sits on the "Your coach uses AI" consent card, which names OpenRouter and the model provider in two sentences and links the privacy policy. An install that already agreed is not asked again.
+
+This text assumes #362 merges before build 11 is archived. If it ships in 1.1 instead, revert the commit that added this paragraph.
 
 ## Before Submit for Review
 
@@ -25,7 +30,7 @@ The CloudKit schema needs no deploy: the one `@Model` type, `StoredAthleteRecord
 ## What's New in 1.0.1
 
 ```text
-Connect intervals.icu with Sign in with intervals.icu instead of pasting an API key. The connection to intervals.icu is more reliable and retries on its own when intervals.icu is busy.
+Connect intervals.icu with Sign in with intervals.icu instead of pasting an API key. The connection to intervals.icu is more reliable and retries on its own when intervals.icu is busy. Setup is one screen shorter: the health note is now part of the AI consent screen.
 ```
 
 An athlete who connected with an API key in 1.0 sees "intervals.icu now needs you to sign in. The old API key is no longer used. Your conversation, History and memory stay saved." in the app, so the notes don't repeat it.
@@ -89,18 +94,17 @@ WHAT CHANGED IN 1.0.1
 Enduragent now connects to intervals.icu with Sign in with intervals.icu: OAuth 2.0 with PKCE in ASWebAuthenticationSession, on intervals.icu's own page. The API key field from 1.0 is gone. Enduragent has no account of its own. This sign-in only connects the athlete's existing intervals.icu training account so the coach can read their training data. It is not a login to Enduragent.
 
 DEMO ACCOUNT
-The user name and password above belong to a developer-owned intervals.icu test account, athlete i490320. Use them on the intervals.icu page in step 4.
+The user name and password above belong to a developer-owned intervals.icu test account, athlete i490320. Use them on the intervals.icu page in step 3.
 
 HOW TO SIGN IN
-1. Open the app. On the health notice, tap Continue.
-2. The Connect screen says what Enduragent reads from intervals.icu, that the training data a reply needs goes to an AI model provider, and that Disconnect in Settings revokes access. It links the privacy policy. Tap Sign in with intervals.icu.
-3. iOS asks whether "Enduragent" may use "intervals.icu" to sign in. Tap Continue.
-4. intervals.icu's login page opens in a secure sheet. Enter the demo user name and password and log in.
-5. intervals.icu asks "Connect with Enduragent?" and lists Activities, Wellness Data, Calendar and Settings. Leave the permissions as shown and tap OK.
-6. The sheet closes. The Connect screen shows the athlete's name, Athlete i490320, and Fitness, Fatigue and Form. Tap Continue.
-7. The Credits screen adds the free starter credits. Tap Start chatting.
-8. On "Your coach uses AI", tap Agree and continue.
-9. Ask "How is my form today?" or send /status. The coach reads the demo athlete's data from intervals.icu. Approving a workout review adds that workout to the demo calendar, which is expected.
+1. Open the app. It opens on the Connect screen, which says what Enduragent reads from intervals.icu, that the training data a reply needs goes to an AI model provider, and that Disconnect in Settings revokes access. It links the privacy policy. Tap Sign in with intervals.icu.
+2. iOS asks whether "Enduragent" may use "intervals.icu" to sign in. Tap Continue.
+3. intervals.icu's login page opens in a secure sheet. Enter the demo user name and password and log in.
+4. intervals.icu asks "Connect with Enduragent?" and lists Activities, Wellness Data, Calendar and Settings. Leave the permissions as shown and tap OK.
+5. The sheet closes. The Connect screen shows the athlete's name, Athlete i490320, and Fitness, Fatigue and Form. Tap Continue.
+6. The Credits screen adds the free starter credits. Tap Start chatting.
+7. "Your coach uses AI" asks before anything is sent to the AI. It names OpenRouter and the model provider, lists what is sent (messages, coaching memory and connected training data), says "Training suggestions, not medical advice." and links the privacy policy. Tap Agree and continue. Not now keeps the chat closed until you agree.
+8. Ask "How is my form today?" or send /status. The coach reads the demo athlete's data from intervals.icu. Approving a workout review adds that workout to the demo calendar, which is expected.
 
 SKIP FOR NOW
 Signing in is optional. On the Connect screen, Skip for now continues without intervals.icu, and the coach still chats without training data. To connect later, tap the gear icon at the top of Chat, then intervals.icu, then Sign in with intervals.icu.
