@@ -24,6 +24,7 @@ package struct IntervalsTransport: Sendable {
 	}
 
 	private func attempt(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+		try Task.checkCancellation()
 		let (data, response) = try await session.data(for: request)
 		guard let http = response as? HTTPURLResponse else {
 			throw IntervalsError(code: "network", details: "missing http response")

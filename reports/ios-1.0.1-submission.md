@@ -2,10 +2,11 @@
 
 Version `1.0.1`, build `11`, bundle id `icu.enduragent.app`. The app name stays Enduragent; the rebrand waits for 1.1.
 
-Two changes since the live 1.0 (tag `ios-1.0-10`, commit `18433504`):
+Changes since the live 1.0 (tag `ios-1.0-10`, commit `18433504`):
 
 - [yerzhansa/enduragent-ios#360](https://github.com/yerzhansa/enduragent-ios/pull/360): Sign in with intervals.icu (OAuth 2.0 with PKCE) replaces the API key field, Disconnect revokes access on intervals.icu, and intervals.icu requests that come back 429 are retried at most twice.
 - [yerzhansa/enduragent-ios#362](https://github.com/yerzhansa/enduragent-ios/pull/362): the separate health notice screen is gone. Its line, "Training suggestions, not medical advice.", now sits on the "Your coach uses AI" consent card, which names OpenRouter and the model provider in two sentences and links the privacy policy. An install that already agreed is not asked again.
+- [yerzhansa/enduragent-ios#361](https://github.com/yerzhansa/enduragent-ios/pull/361), this PR: a canceled task no longer sends its request to intervals.icu. Before, a token exchange in a canceled task could still reach intervals.icu, depending on timing.
 
 This text assumes #362 merges before build 11 is archived. If it ships in 1.1 instead, revert the commit that added this paragraph.
 
