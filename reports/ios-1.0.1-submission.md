@@ -6,12 +6,19 @@ The only change since the live 1.0 (tag `ios-1.0-10`, commit `18433504`) is [yer
 
 ## Before Submit for Review
 
-1. **Publish an accurate privacy page.** The app, the intervals.icu consent page and App Review all link to `https://enduragent.icu/privacy.html`. Its iPhone section still says the app reads intervals.icu "with your key", that "Your intervals.icu key" is in the Keychain, and that you can sign in with your own OpenRouter account. 1.0 (10) already removed the OpenRouter account, and 1.0.1 removes the key.
+1. **Prove a live sign-in on the TestFlight build.** Tests and fixtures cover the sign-in, and intervals.icu accepts the callback for client 1928. A signed build has not yet signed in end to end. On build 11 from TestFlight:
+   - Sign in with intervals.icu with the demo account. Check that Connect shows `Athlete i490320` with Fitness, Fatigue and Form.
+   - Reach a coach reply that uses the demo data.
+   - Disconnect, and check that intervals.icu no longer lists Enduragent among the demo account's connected apps.
+
+   If the sheet stays on intervals.icu after OK, the callback didn't reach the app. Don't submit.
+2. **Publish an accurate privacy page.** The app, the intervals.icu consent page and App Review all link to `https://enduragent.icu/privacy.html`. Its iPhone section still says the app reads intervals.icu "with your key", that "Your intervals.icu key" is in the Keychain, and that you can sign in with your own OpenRouter account. 1.0 (10) already removed the OpenRouter account, and 1.0.1 removes the key.
    - The website branch `docs/privacy-policy-dec-2026` (commit `b96e5b4`) rewrites that section. It isn't pushed.
    - It says Delete everything "asks intervals.icu to revoke Enduragent's OAuth access". The iPhone app doesn't do that. Delete everything only deletes the app's Keychain items, and only Settings › intervals.icu › Disconnect revokes access. Before publishing, either reword the draft, or add the revoke to Delete everything in a later build.
-2. **Replace screenshot 04.** The live `04-access-method.png` shows an Access method screen with Sign in with OpenRouter, which the app no longer has. Capture the current Credits screen for iPhone 6.9" (1320 × 2868) and 6.3" (1206 × 2622), as step 5 of "Fill the version page" in `RELEASE.md` describes.
-3. **Check the demo account.** It must log in with email and password only, with no Google, Apple or Strava button and no emailed code. Recent activities and wellness give the coach something to read.
-4. **Make the 1.0.1 version** in App Store Connect and select build 11 under Build once it finishes processing. The three Credits packs were approved with 1.0 and don't need to be attached again.
+3. **Replace screenshot 04.** The live `04-access-method.png` shows an Access method screen with Sign in with OpenRouter, which the app no longer has. Capture the current Credits screen for iPhone 6.9" (1320 × 2868) and 6.3" (1206 × 2622), as step 5 of "Fill the version page" in `RELEASE.md` describes.
+4. **Check the demo account.** It must log in with email and password only, with no Google, Apple or Strava button and no emailed code. Recent activities and wellness give the coach something to read.
+5. **Make the 1.0.1 version** in App Store Connect and select build 11 under Build once it finishes processing. The three Credits packs were approved with 1.0 and don't need to be attached again.
+6. **Check the keywords** in App Store Connect for "API key". The listing is English only in every storefront, so only the English description changes. The subtitle and promotional text don't mention a key and can stay.
 
 The CloudKit schema needs no deploy: the one `@Model` type, `StoredAthleteRecord`, is unchanged since `ios-1.0-10`.
 
@@ -107,10 +114,16 @@ Each iPhone gets the starter credits once. If this device already got them in an
 
 ## Archive and upload
 
-Do these on the operator Mac from the merge commit of this PR on `main`, in the order `RELEASE.md` gives. Pushing the tag and uploading need your go-ahead.
+Do these on the operator Mac after this PR merges, in the order `RELEASE.md` gives. Pushing the tag and uploading need your go-ahead.
+
+Archive from a new worktree at the merge commit, as 1.0 (10) was archived from `.worktrees/ios-1.0-10`. The main checkout has local changes and untracked folders, so `git status --porcelain` would not be empty there. Check that `git log -1 origin/main` is the merge of this PR before you add the worktree.
 
 ```bash
-git switch main && git pull --ff-only && git status --porcelain
+cd /Volumes/dev/projects/enduragent/ios
+git fetch origin
+git worktree add --detach .worktrees/ios-1.0.1-11 origin/main
+cd .worktrees/ios-1.0.1-11
+git status --porcelain
 make check-closeout-final DESKTOP=/Volumes/dev/projects/enduragent/desktop
 git tag ios-1.0.1-11
 git push origin ios-1.0.1-11
@@ -122,4 +135,4 @@ xcrun altool --upload-app --type ios --file /tmp/Enduragent-1.0.1-11-export/Endu
 
 In Xcode instead of the last three commands: open `apps/ios/Enduragent.xcodeproj`, pick the Enduragent scheme and Any iOS Device (arm64), choose Product › Archive, then in Organizer choose Distribute App › App Store Connect › Upload.
 
-After processing, install build 11 from TestFlight on your iPhone. Sign in with intervals.icu, reach a coach reply, then Disconnect, as `RELEASE.md` "Prepare the build" asks.
+After processing, do step 1 of "Before Submit for Review" on build 11 from TestFlight. Remove the worktree with `git worktree remove .worktrees/ios-1.0.1-11` once the build is submitted.
