@@ -139,7 +139,7 @@ extension Coach {
 			training = .unavailable(.recordStorageUnavailable)
 		} else if case .connected(let saved, let account) = stored,
 			case .connected(let displayed, _) = trainingStatus,
-			saved.connectionID == displayed.connectionID, saved.keySuffix == displayed.keySuffix,
+			saved.connectionID == displayed.connectionID,
 			case .available(let checked) = saved.profile,
 			case .available(let visible) = displayed.profile,
 			checked.athleteID == visible.athleteID, checked.name == visible.name

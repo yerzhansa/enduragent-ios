@@ -527,15 +527,18 @@
     "training": {
       "section": "トレーニング接続",
       "title": "intervals.icu",
-      "replace": "キーを置き換える",
-      "keep": "現在の接続を保持",
       "disconnect": "接続解除",
       "disconnectTitle": "intervals.icuの接続を解除しますか？",
-      "disconnectDetail": "会話と履歴は引き続き閲覧できます。",
+      "disconnectDetail": "intervals.icuでのEnduragentのアクセス権を取り消します。会話と履歴は引き続き閲覧できます。",
       "switchTitle": "別のアスリートを使用しますか？",
-      "switchDetail": "このキーはアスリート{{new}}のものです。会話、履歴、記憶はアスリート{{current}}のものとして保存されたままで、アスリート{{new}}には使用されません。このキーを使うために切り替えますか？",
+      "switchDetail": "アスリート{{new}}としてサインインしました。会話、履歴、記憶はアスリート{{current}}のものとして保存されたままで、アスリート{{new}}には使用されません。アスリートを切り替えますか？",
       "switch": "アスリートを切り替える",
-      "athlete": "アスリート{{id}}"
+      "athlete": "アスリート{{id}}",
+      "disconnected": {
+        "revoked": "接続を解除しました。intervals.icuでのEnduragentのアクセス権を取り消しました。",
+        "notRevoked": "このiPhoneでの接続は解除しましたが、Enduragentがintervals.icuに接続できず、アクセス権を取り消せませんでした。アクセス権はintervals.icuで取り消せます。",
+        "keyRemoved": "接続を解除しました。以前のAPIキーをこのiPhoneから削除しました。intervals.icuで削除するまで、このキーは引き続き有効です。"
+      }
     },
     "support": {
       "title": "サポート"
@@ -2648,7 +2651,7 @@
       "refused": "何も変更していません。{{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}}がリクエストを拒否しました。{{service}}の接続またはAPIキーを確認してください。",
+      "intervalsCredentials": "{{service}}がリクエストを拒否しました。設定で{{service}}にもう一度サインインしてください。",
       "intervalsTransient": "今は{{service}}に接続できません。少し待ってから、もう一度お試しください。",
       "noConnection": "接続がありません。メッセージは保持されています。オンラインになったら、もう一度お試しください。",
       "providerCredentials": "モデルのプロバイダーがAPIキーを拒否しました。プロバイダーの認証情報を確認してください。",
@@ -2995,7 +2998,6 @@
   "onboarding": {
     "connect": {
       "action": "接続",
-      "apiKey": "intervals.icu APIキー",
       "fatigue": "疲労度 {{value}}",
       "fitness": "フィットネス {{value}}",
       "form": "フォーム {{value}}",
@@ -3034,27 +3036,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icuにキーが拒否されました。",
-      "blank": "intervals.icuのAPIキーを入力してください。現在の接続は変更されていません。",
-      "notSaved": "新しい接続は保存されませんでした。以前の接続は変更されていません。もう一度お試しください。",
+      "rejected": "intervals.icuがサインインを受け付けなくなりました。同期を続けるには、もう一度サインインしてください。",
+      "notSaved": "サインインはこのiPhoneに保存されませんでした。もう一度お試しください。",
       "profileUnavailable": "アスリートプロフィールを一時的に取得できません。もう一度お試しください。",
-      "wellnessRejected": "intervals.icuが今日のウェルネスデータの読み取りを許可しませんでした。接続を確認してください。",
+      "wellnessRejected": "intervals.icuが今日のウェルネスデータの読み取りを許可しませんでした。許可するには、もう一度サインインしてください。",
       "wellnessUnavailable": "今日のウェルネスデータを一時的に取得できません。もう一度お試しください。",
-      "blankConnection": "intervals.icuのAPIキーを入力してください。",
       "connectionNotSaved": "接続を保存できませんでした。もう一度お試しください。",
       "storageLocked": "intervals.icuの接続を読み取るには、iPhoneのロックを解除してください。その後、もう一度お試しください。",
       "storageUnavailable": "安全なストレージを読み取れなかったため、intervals.icuの接続を一時的に利用できません。もう一度お試しください。",
-      "storageMalformed": "保存されたintervals.icuの接続を読み取れませんでした。キーを変更して再接続してください。"
+      "storageMalformed": "保存されたintervals.icuの接続を読み取れませんでした。接続するには、もう一度サインインしてください。",
+      "signInRequired": "intervals.icuへのサインインが必要になりました。以前のAPIキーは使用されなくなりました。会話、履歴、記憶は保存されたままです。",
+      "signInDenied": "intervals.icuでアクセスが許可されませんでした。何も保存されていません。",
+      "signInFailed": "intervals.icuでのサインインが完了しませんでした。何も保存されていません。もう一度お試しください。",
+      "signInUnreachable": "Enduragentは、サインインを完了するためにintervals.icuに接続できませんでした。接続を確認してから、もう一度お試しください。"
     },
     "wellness": {
       "empty": "今日のウェルネスデータはありません。",
       "waiting": "今日のウェルネスデータを読み取り中…"
     },
-    "review": "接続を確認",
     "profile": {
       "waiting": "アスリートプロフィールを読み取り中…"
     },
-    "missing": "intervals.icuに接続されていません。ワークアウトをカレンダーに追加するには接続してください。"
+    "missing": "intervals.icuに接続されていません。ワークアウトをカレンダーに追加するには接続してください。",
+    "signIn": "intervals.icuでサインイン",
+    "disclosure": {
+      "data": "Enduragentはintervals.icuからアクティビティ、ウェルネス、アスリート設定を読み取ります。カレンダーのワークアウトは、あなたが承認した場合にのみ追加・変更します。",
+      "ai": "コーチの返信を作成するために、各返信に必要なトレーニングデータがAIモデルのプロバイダーに送信されます。Enduragentがあなたのデータを使ってAIモデルをトレーニングすることは一切ありません。",
+      "revoke": "設定でいつでも接続を解除すると、Enduragentのアクセス権が取り消されます。"
+    }
   },
   "workouts": {
     "blocked": {

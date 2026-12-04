@@ -44,16 +44,18 @@ extension ConnectionResultTests {
 		#expect(try secrets.intervalsConnection() == testConnection)
 	}
 
-	@Test func blankReplacementKeepsTheSavedDisplayRefreshUsable() async throws {
+	@Test func canceledSignInKeepsTheSavedDisplayRefreshUsable() async throws {
 		try secrets.storeIntervalsConnection(testConnection)
 		let gate = client.hold(.profile)
 		defer { Task { await gate.release() } }
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
 		try await entered(gate)
-		#expect(
-			await coach.changeTraining(.replace(apiKey: " ", athlete: .keyOwner))
-				== .refused(.blankReplacementKeepsCurrent))
+		signIn.next = .canceled
+		guard case .kept = await coach.changeTraining(.signIn) else {
+			Issue.record("Expected the canceled sign-in to keep the saved connection")
+			return
+		}
 		#expect(try summary(try await coach.observedStatus()).profile == .waiting)
 		#expect(client.count(of: .profile) == 1)
 		await gate.release()
@@ -74,7 +76,7 @@ extension ConnectionResultTests {
 				onTimeout: {
 					Task { await gate.release() }
 				}
-			) { await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner)) })
+			) { await coach.signIn(as: "synthetic-key", through: signIn) })
 		#expect(receipt.saveNotice?.key == Catalog.planViewEndedSaved)
 		try await entered(gate)
 		let reading = try #require(
@@ -93,7 +95,7 @@ extension ConnectionResultTests {
 		client.fail(.wellness, with: failure(503))
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-key", through: signIn)
 		let failed = try await landed(in: statuses)
 		client.wellness = []
 		client.restore(.wellness)
@@ -125,7 +127,7 @@ extension ConnectionResultTests {
 		}
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-a", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-a", through: signIn)
 		let failed = try await landed(in: statuses)
 		let gate: FakeIntervalsReadGate
 		if wellness {
@@ -141,12 +143,13 @@ extension ConnectionResultTests {
 		let retry = Task { await coach.retryTrainingDisplay(for: failed.connectionID) }
 		try await entered(gate)
 		client.athlete = .cyclist(id: "i2002", name: "Bo", ftp: 240)
+		signIn.next = .grants(access: "synthetic-b")
 		if wellness {
 			client.wellness = [.on("1998-06-13", [.fitness: 90])]
 			client.restore(.wellness)
 		}
 		_ = await coach.changeTraining(
-			disconnect ? .disconnect : .replace(apiKey: "synthetic-b", athlete: .keyOwner))
+			disconnect ? .disconnect : .signIn)
 		let current = try secrets.intervalsConnection()
 		if !disconnect { _ = try await landed(in: statuses) }
 		await gate.release()
@@ -166,7 +169,7 @@ extension ConnectionResultTests {
 		client.fail(.profile, with: failure(503))
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-key", through: signIn)
 		let failed = try await landed(in: statuses)
 		client.athlete = .cyclist(id: "i1001", name: "Old", ftp: 250)
 		client.restore(.profile)

@@ -31,7 +31,7 @@
 					return await client.write(write)
 				},
 				dropNextAnswer: LiveResponseTap.dropNextAnswer,
-				drain: LiveResponseTap.drain)
+				drain: LiveResponseTap.drain, clock: SystemClock())
 			await run.run()
 			try run.writeFindings(
 				to: try LiveRunFolder(kind: .calendar, startedAt: started), checkingFor: key)

@@ -50,8 +50,7 @@ import Testing
 		let held = fixture.ada.hold(.profile)
 		let oldRead = Task {
 			if localReplacement {
-				_ = await coach.changeTraining(
-					.replace(apiKey: "fixture-held-a-key", athlete: .keyOwner))
+				_ = await coach.signIn(as: "fixture-held-a-key", through: fixture.signIn)
 			} else {
 				await coach.lifecycle(.becameActive)
 			}
@@ -64,7 +63,7 @@ import Testing
 			try ICloudKeychainStore(backing: backing).storeIntervalsConnection(
 				IntervalsConnection(
 					id: testConnection.id,
-					credential: .apiKey(FixtureTrainingPeer.Key.athleteB.secret),
+					credential: .oauth(access: FixtureTrainingPeer.Key.athleteB.secret),
 					selection: .keyOwner, resolvedAthlete: testConnection.resolvedAthlete))
 		} else {
 			try peer.replace(.athleteB)
@@ -89,7 +88,8 @@ import Testing
 					models: .scripted(fixture.transport),
 					training: .fake { credential, _ in peer.client(for: credential) },
 					credits: .fake(FakeCreditsClient()), host: ImmediateExecutionHost(),
-					clock: fixture.clock, support: .inMemory(app: .fixture)),
+					clock: fixture.clock, support: .inMemory(app: .fixture),
+					intervalsSignIn: fixture.signIn.service()),
 				builtInModel: testModel, displayLocale: testDisplayLocale, coalescing: quickWindow))
 	}
 

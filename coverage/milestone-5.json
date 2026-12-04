@@ -242,7 +242,7 @@
 				{"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/UpgradeStoreWaitingReviewTests.swift", "function": "buildD6f89d9bKeepsItsMemoryJournalAndSettledTurns"},
 				{"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/UpgradeStoreTests.swift", "function": "build6833d90fUnknownAddNotFoundIsApprovedAgainUnderTheSameExternalID"},
 				{"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/UpgradeStoreTests.swift", "function": "build2bbe2eeKeepsMemoryHistoryAndConsent"},
-				{"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/UpgradeStoreTests.swift", "function": "preVaultClaimsStayUnconnectedAndTheNextTurnUsesTheLegacyKey"},
+				{"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/UpgradeStoreTests.swift", "function": "preVaultClaimsStayUnconnectedAndTheTurnAfterSignInIsTheAthletes"},
 				{"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/UpgradeStoreTests.swift", "function": "testUpgradeHistory"}
 			]
 		},

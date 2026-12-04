@@ -30,11 +30,25 @@ import Testing
 		try store.storeIntervalsConnection(testConnection)
 		#expect(try store.intervalsConnection() == testConnection)
 		let oauth = IntervalsConnection(
-			id: ConnectionID(), credential: .oauth(access: "a", refresh: "r"),
+			id: ConnectionID(), credential: .oauth(access: "a"),
 			selection: .athlete(try #require(IntervalsAthleteID(rawValue: "i2002"))),
 			resolvedAthlete: nil)
 		try store.storeIntervalsConnection(oauth)
 		#expect(try store.intervalsConnection() == oauth)
+	}
+
+	@Test func anOAuthItemSavedWithARefreshTokenOpensAsItsAccessToken() throws {
+		let id = ConnectionID()
+		let backing = FixtureSecretStoreBacking(items: [
+			CredentialSlot.intervalsConnection.rawValue: Data(
+				#"{"id":"\#(id.rawValue.uuidString)","credential":{"oauth":{"access":"icu-access","refresh":"icu-refresh"}},"resolvedAthlete":"i1001"}"#
+					.utf8)
+		])
+		let connection = try #require(
+			try ICloudKeychainStore(backing: backing).intervalsConnection())
+		#expect(connection.id == id)
+		#expect(connection.credential == .oauth(access: "icu-access"))
+		#expect(connection.resolvedAthlete?.rawValue == "i1001")
 	}
 
 	@Test func deleteRemovesOnlyItsSlotAndRepeatsSafely() throws {

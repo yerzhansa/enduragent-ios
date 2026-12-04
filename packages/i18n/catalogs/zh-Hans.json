@@ -527,15 +527,18 @@
     "training": {
       "section": "训练连接",
       "title": "intervals.icu",
-      "replace": "替换密钥",
-      "keep": "保留当前连接",
       "disconnect": "断开连接",
       "disconnectTitle": "断开 intervals.icu 连接？",
-      "disconnectDetail": "对话和历史记录仍可查看。",
+      "disconnectDetail": "将撤销 Enduragent 在 intervals.icu 上的访问权限。对话和历史记录仍可查看。",
       "switchTitle": "使用其他运动员？",
-      "switchDetail": "此密钥属于运动员 {{new}}。你的对话、历史记录和记忆仍为运动员 {{current}} 保存，不会用于运动员 {{new}}。是否切换以使用此密钥？",
+      "switchDetail": "你已以运动员 {{new}} 的身份登录。你的对话、历史记录和记忆仍为运动员 {{current}} 保存，不会用于运动员 {{new}}。是否切换运动员？",
       "switch": "切换运动员",
-      "athlete": "运动员 {{id}}"
+      "athlete": "运动员 {{id}}",
+      "disconnected": {
+        "revoked": "已断开连接。已撤销 Enduragent 在 intervals.icu 上的访问权限。",
+        "notRevoked": "已在这部 iPhone 上断开连接，但 Enduragent 无法连接 intervals.icu 来撤销访问权限。仍可在 intervals.icu 上撤销访问权限。",
+        "keyRemoved": "已断开连接。已从这部 iPhone 移除旧的 API 密钥。在 intervals.icu 上删除之前，它仍可继续使用。"
+      }
     },
     "support": {
       "title": "支持"
@@ -2648,7 +2651,7 @@
       "refused": "未作任何更改：{{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}} 拒绝了请求。请检查 {{service}} 连接或 API 密钥。",
+      "intervalsCredentials": "{{service}} 拒绝了请求。请在设置中重新使用 {{service}} 登录。",
       "intervalsTransient": "暂时无法连接 {{service}}，请稍后重试。",
       "noConnection": "没有网络连接。你的消息已保留。联网后请重试。",
       "providerCredentials": "模型服务商拒绝了 API 密钥，请检查服务商凭据。",
@@ -2995,7 +2998,6 @@
   "onboarding": {
     "connect": {
       "action": "连接",
-      "apiKey": "intervals.icu API 密钥",
       "fatigue": "疲劳 {{value}}",
       "fitness": "体能 {{value}}",
       "form": "状态 {{value}}",
@@ -3034,27 +3036,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icu 未接受该密钥。",
-      "blank": "请输入 intervals.icu API 密钥。当前连接未更改。",
-      "notSaved": "替换未保存。之前的连接未更改。请重试。",
+      "rejected": "intervals.icu 不再接受此登录。请重新登录以继续同步。",
+      "notSaved": "登录信息未保存在这部 iPhone 上。请重试。",
       "profileUnavailable": "运动员资料暂时不可用。请重试。",
-      "wellnessRejected": "intervals.icu 未允许读取今天的健康数据。请检查连接。",
+      "wellnessRejected": "intervals.icu 未允许读取今天的健康数据。请重新登录以允许读取。",
       "wellnessUnavailable": "今天的健康数据暂时不可用。请重试。",
-      "blankConnection": "请输入 intervals.icu API 密钥。",
       "connectionNotSaved": "连接未保存。请重试。",
       "storageLocked": "请解锁 iPhone 以读取 intervals.icu 连接，然后重试。",
       "storageUnavailable": "由于无法读取安全存储，intervals.icu 连接暂时不可用。请重试。",
-      "storageMalformed": "无法读取已保存的 intervals.icu 连接。请替换密钥以重新连接。"
+      "storageMalformed": "无法读取已保存的 intervals.icu 连接。请重新登录以连接。",
+      "signInRequired": "intervals.icu 现在需要你登录。旧的 API 密钥已不再使用。你的对话、历史记录和记忆仍会保留。",
+      "signInDenied": "未在 intervals.icu 上允许访问。未保存任何内容。",
+      "signInFailed": "使用 intervals.icu 登录未完成。未保存任何内容。请重试。",
+      "signInUnreachable": "Enduragent 无法连接到 intervals.icu 以完成登录。请检查连接后重试。"
     },
     "wellness": {
       "empty": "今天没有健康数据。",
       "waiting": "正在读取今天的健康数据…"
     },
-    "review": "检查连接",
     "profile": {
       "waiting": "正在读取运动员资料…"
     },
-    "missing": "尚未连接 intervals.icu。连接后可将训练添加到日历。"
+    "missing": "尚未连接 intervals.icu。连接后可将训练添加到日历。",
+    "signIn": "使用 intervals.icu 登录",
+    "disclosure": {
+      "data": "Enduragent 会从 intervals.icu 读取你的活动、健康数据和运动员设置。只有在你批准后，它才会在日历中添加或更改训练。",
+      "ai": "为了撰写教练的回复，每条回复所需的训练数据会发送给 AI 模型服务商。Enduragent 绝不会使用你的数据训练 AI 模型。",
+      "revoke": "你可以随时在设置中断开连接，以撤销 Enduragent 的访问权限。"
+    }
   },
   "workouts": {
     "blocked": {

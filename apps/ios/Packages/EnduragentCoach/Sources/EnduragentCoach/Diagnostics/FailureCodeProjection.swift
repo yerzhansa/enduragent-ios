@@ -108,6 +108,7 @@ extension AccessUnavailable {
 		case .secureStorageUnavailable: ProblemCode("secureStorageUnavailable")
 		case .malformedStoredCredential(let slot):
 			ProblemCode("malformedStoredCredential").then(slot.code)
+		case .intervalsSignInRequired: ProblemCode("intervalsSignInRequired")
 		}
 	}
 }

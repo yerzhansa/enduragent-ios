@@ -90,7 +90,7 @@ Workout review cards, stage notices and outcome notes in every language are prov
 | --- | --- |
 | `testOnboarding` | Launches with `-AppleLanguages (<tag>)` and Automatic. `onboarding-notice`, `onboarding-connect`, `onboarding-connected`, `onboarding-credits` for the Credits screen, `onboarding-consent`, `conversation-welcome`. |
 | `testConversation` | `command-choices`, `command-language-picker`, `review`, `review-approved`, `working-stop-send` with the Stop and Send icon buttons, `stopped-reply`, `new-conversation`. |
-| `testSettings` | `settings`, `settings-credits`, `settings-session`, `settings-training`, `settings-switch-athlete`, `language-choice-not-saved`. |
+| `testSettings` | `settings`, `settings-credits`, `settings-session`, `settings-training`, `settings-disconnect`, `language-choice-not-saved`. |
 | `testFailureNotices` | `out-of-credits` with Buy Credits, `blocked-message` with no button, `failed-reply`, `locked-iphone`, `secure-storage-unavailable`, `training-storage-unavailable`, `draft-not-sent`. |
 | `testHistory` | `history-empty`, `history-earlier-athlete`, `history-conversation`. |
 | `testUnconfirmedChange` | Opens the build 6833d90f unknown write offline. `review-unconfirmed` with the `workouts.unconfirmed` notice in `chat.review.notice`, Check again and Cancel, `review-not-saved` with the `workouts.stopped` notice, Add to calendar and Cancel after Check again finds nothing, `review-cancelled` with the change-not-made line. |

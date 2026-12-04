@@ -17,6 +17,7 @@ import Testing
 		let wrong = FakeIntervalsClient(
 			athlete: .cyclist(id: "i9090", name: "Wrong Athlete", ftp: 200))
 		let secrets = ICloudKeychainStore(backing: FixtureSecretStoreBacking())
+		let signIn = FakeIntervalsSignIn()
 		try secrets.storeCreditsAccount(CreditsAccount(appAccountToken: UUID(), key: testKey))
 		let coach = await consentingCoach(
 			Coach(
@@ -26,13 +27,14 @@ import Testing
 					secrets: secrets,
 					models: .scripted(transport),
 					training: .fake { credential, selection in
-						credential == .apiKey("synthetic-owner-key") && selection == .keyOwner
+						credential == .oauth(access: "synthetic-owner-key")
+							&& selection == .keyOwner
 							? owner : wrong
 					},
 					credits: .fake(FakeCreditsClient()), host: ImmediateExecutionHost(),
 					clock: FixedClock(
 						now: "1998-06-13T08:00:00+02:00", timeZone: "Europe/Amsterdam"),
-					support: .inMemory(app: .fixture)),
+					support: .inMemory(app: .fixture), intervalsSignIn: signIn.service()),
 				builtInModel: testModel, displayLocale: testDisplayLocale, coalescing: quickWindow))
 		let reads: [ScriptedEvent] = [
 			.toolCall(name: ToolName.intervalsFetchAthlete.rawValue, arguments: "{}"),
@@ -52,8 +54,7 @@ import Testing
 		#expect(owner.calls.isEmpty)
 		#expect(wrong.count(of: .profile) == 0)
 		let before = try #require(await coach.currentSnapshot(.main)?.turns.first)
-		let saved = await coach.changeTraining(
-			.replace(apiKey: "synthetic-owner-key", athlete: .keyOwner))
+		let saved = await coach.signIn(as: "synthetic-owner-key", through: signIn)
 		guard case .replaced = saved else {
 			Issue.record("the key owner connection was not saved")
 			return

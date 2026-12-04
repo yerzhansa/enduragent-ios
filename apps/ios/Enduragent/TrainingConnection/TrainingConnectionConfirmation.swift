@@ -10,7 +10,7 @@ struct TrainingConnectionConfirmation: ViewModifier {
 			confirmationTitle, isPresented: Binding(get: { needsConfirmation }, set: { _ in })
 		) {
 			Button(say(Catalog.commonCancel), role: .cancel) {
-				Task { await settings.keep() }
+				Task { await settings.cancelConfirmation() }
 			}
 			Button(confirmationAction, role: .destructive) {
 				Task { await settings.confirm() }
@@ -23,7 +23,7 @@ struct TrainingConnectionConfirmation: ViewModifier {
 	private var needsConfirmation: Bool {
 		switch settings.state {
 		case .confirmingOwner, .confirmingDisconnect: true
-		case .viewing, .editing, .saving, .savingAway: false
+		case .viewing, .saving, .savingAway: false
 		}
 	}
 
@@ -40,7 +40,7 @@ struct TrainingConnectionConfirmation: ViewModifier {
 	}
 
 	private var confirmationMessage: String {
-		if case .confirmingOwner(_, let current, let new) = settings.state {
+		if case .confirmingOwner(let current, let new) = settings.state {
 			return model.phrasebook.say(
 				Catalog.settingsTrainingSwitchDetail,
 				["current": current.rawValue, "new": new.rawValue])

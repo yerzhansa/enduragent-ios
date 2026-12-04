@@ -32,7 +32,7 @@ struct AthleteScopedCoachingFixture {
 			models: .scripted(transport),
 			training: .fake { credential, _ in peer.client(for: credential) },
 			credits: .fake(FakeCreditsClient()), host: ImmediateExecutionHost(), clock: clock,
-			support: .inMemory(app: .fixture))
+			support: .inMemory(app: .fixture), intervalsSignIn: peer.signIn.service())
 		ports.watchdogSleep = HeldClock().sleep
 		return await consentingCoach(
 			Coach(
@@ -41,8 +41,10 @@ struct AthleteScopedCoachingFixture {
 	}
 
 	func connect(_ key: FixtureTrainingPeer.Key, using coach: Coach) async throws {
-		let outcome = await coach.changeTraining(
-			.replaceConfirmingAthleteSwitch(apiKey: key.secret, athlete: .keyOwner))
+		var outcome = await coach.signIn(as: key.secret, through: peer.signIn)
+		if case .refused(.differentAthlete) = outcome {
+			outcome = await coach.changeTraining(.confirmAthleteSwitch)
+		}
 		guard case .replaced = outcome else {
 			Issue.record("Fixture connection was not replaced: \(outcome)")
 			return

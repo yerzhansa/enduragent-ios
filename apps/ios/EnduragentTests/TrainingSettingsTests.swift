@@ -21,8 +21,7 @@ struct TrainingSettingsTests {
 			let services = try harness.services()
 			let model = await harness.model(services)
 			model.continueNotice()
-			model.connectKey = "fixture"
-			await model.connect()
+			await model.trainingSettings.signIn()
 			try #require(model.didConnect)
 			model.continueConnect()
 			await model.agreeAndStartChatting()
@@ -54,16 +53,17 @@ struct TrainingSettingsTests {
 		model.open(.settings)
 		model.open(.training)
 		let editor = model.trainingSettings
-		editor.edit()
-		editor.key = "abandoned-replacement"
-		await editor.keep()
-		#expect(editor.key.isEmpty)
-		editor.edit()
-		editor.key = " "
-		await editor.replace()
-		#expect(editor.receipt?.saveNotice?.key == Catalog.connectErrorBlank)
+		let signIn = try #require(services.fixture).trainingPeer.signIn
+		signIn.next = .canceled
+		await editor.signIn()
+		#expect(editor.receipt == .kept(nil))
+		#expect(signIn.requests.count == 1)
+		signIn.next = .denied
+		await editor.signIn()
+		#expect(editor.receipt?.saveNotice?.key == Catalog.connectErrorSignInDenied)
 		#expect(try services.fixture?.secrets.intervalsConnection() == connection)
-		await editor.keep()
+		#expect(signIn.exchangedCodes.isEmpty)
+		editor.dismiss()
 		#expect(model.navigation == [.settings, .training])
 		#expect(model.route == .chat)
 		#expect(model.languagePreference == .fixed(.fr))
@@ -86,18 +86,17 @@ struct TrainingSettingsTests {
 		let setup = model.status.setup
 		let session = model.status.session
 		let editor = model.trainingSettings
-		editor.edit()
-		editor.key = "fixture-rotated"
+		fixture.trainingPeer.signIn.next = .grants(
+			access: FixtureTrainingPeer.Key.rotatedA.secret)
 		try #require(fixture.secretBacking).failNextWrite = true
-		await editor.replace()
+		await editor.signIn()
 		#expect(editor.receipt?.saveNotice?.key == Catalog.connectErrorNotSaved)
-		#expect(editor.isEditing)
+		#expect(editor.state == .viewing)
 		#expect(try fixture.secrets.intervalsConnection() == previous)
 		try await sendWeek(model, at: 0)
 		#expect(try await lastClaim(model) == connectionAccount(previous))
-		await editor.replace()
+		await editor.signIn()
 		#expect(editor.receipt?.saveNotice?.key == Catalog.planViewEndedSaved)
-		#expect(editor.key.isEmpty)
 		let rotated = try #require(try fixture.secrets.intervalsConnection())
 		#expect(rotated.id != previous.id)
 		#expect(rotated.resolvedAthlete == previous.resolvedAthlete)
@@ -105,14 +104,16 @@ struct TrainingSettingsTests {
 		#expect(try await lastClaim(model) == connectionAccount(rotated))
 		editor.requestDisconnect()
 		#expect(try fixture.secrets.intervalsConnection() == rotated)
-		await editor.keep()
+		await editor.cancelConfirmation()
 		#expect(try fixture.secrets.intervalsConnection() == rotated)
+		#expect(fixture.trainingPeer.signIn.revoked.isEmpty)
 		editor.requestDisconnect()
 		await editor.confirm()
 		try await model.waitForStatus { $0.training == .unconnected }
 		#expect(try fixture.secrets.intervalsConnection() == nil)
 		#expect(editor.state == .viewing)
-		#expect(editor.receipt == .disconnected)
+		#expect(editor.receipt == .disconnected(.revoked))
+		#expect(fixture.trainingPeer.signIn.revoked == [FixtureTrainingPeer.Key.rotatedA.secret])
 		try await sendWeek(model, at: 2)
 		#expect(try await lastClaim(model) == "unconnected")
 		#expect(model.chat?.turns.count == 3)
@@ -130,20 +131,17 @@ struct TrainingSettingsTests {
 		let fixture = try #require(model.services.fixture)
 		let previous = try #require(try fixture.secrets.intervalsConnection())
 		let editor = model.trainingSettings
-		editor.edit()
-		editor.key = "other-athlete"
-		await editor.replace()
+		fixture.trainingPeer.signIn.next = .grants(
+			access: FixtureTrainingPeer.Key.athleteB.secret)
+		await editor.signIn()
 		let ada = try #require(IntervalsAthleteID(rawValue: "i1001"))
 		let bo = try #require(IntervalsAthleteID(rawValue: "i2002"))
-		#expect(editor.state == .confirmingOwner(apiKey: "other-athlete", current: ada, new: bo))
-		#expect(editor.key.isEmpty)
-		await editor.keep()
+		#expect(editor.state == .confirmingOwner(current: ada, new: bo))
+		await editor.cancelConfirmation()
 		#expect(try fixture.secrets.intervalsConnection() == previous)
+		#expect(fixture.trainingPeer.signIn.revoked == [FixtureTrainingPeer.Key.athleteB.secret])
 		#expect(model.chat?.review?.controls == .armed(.approveOrCancel, token))
-		editor.edit()
-		editor.key = "other-athlete"
-		await editor.replace()
-		editor.key = "fixture-rotated"
+		await editor.signIn()
 		await editor.confirm()
 		try await model.waitForStatus {
 			if case .connected(let summary, _) = $0.training {
@@ -162,6 +160,28 @@ struct TrainingSettingsTests {
 			})
 	}
 
+	@Test func leavingTheSwitchQuestionRevokesTheWaitingGrant() async throws {
+		let model = try await connectedModel()
+		_ = try await harness.presentedReview(on: model, connect: false)
+		_ = try await harness.settledTurn(model)
+		let fixture = try #require(model.services.fixture)
+		let previous = try #require(try fixture.secrets.intervalsConnection())
+		let editor = model.trainingSettings
+		fixture.trainingPeer.signIn.next = .grants(
+			access: FixtureTrainingPeer.Key.athleteB.secret)
+		await editor.signIn()
+		guard case .confirmingOwner = editor.state else {
+			Issue.record("expected the switch question, got \(editor.state)")
+			return
+		}
+		editor.dismiss()
+		#expect(editor.state == .viewing)
+		try await until {
+			fixture.trainingPeer.signIn.revoked == [FixtureTrainingPeer.Key.athleteB.secret]
+		}
+		#expect(try fixture.secrets.intervalsConnection() == previous)
+	}
+
 	@Test(arguments: [true, false])
 	func savedDisplayFailuresHaveCorrectionAndRetryRoutes(rejected: Bool) async throws {
 		let services = try harness.services()
@@ -176,26 +196,23 @@ struct TrainingSettingsTests {
 		model.open(.settings)
 		model.open(.training)
 		let editor = model.trainingSettings
-		editor.edit()
-		editor.key = "fixture"
-		await editor.replace()
+		await editor.signIn()
 		try await model.waitForStatus {
-			if case .connected(let summary, _) = $0.training { return summary.action != nil }
+			if case .connected(let summary, _) = $0.training {
+				return summary.action != nil || $0.training.offersSignIn
+			}
 			return false
 		}
 		#expect(editor.receipt?.saveNotice?.key == Catalog.planViewEndedSaved)
-		#expect(editor.key.isEmpty)
 		let summary = try #require(model.connected)
 		let saved = try #require(try fixture.secrets.intervalsConnection())
-		let action = try #require(summary.action)
 		if rejected {
 			#expect(summary.notice?.key == Catalog.connectErrorRejected)
-			await model.performTrainingDisplay(action)
-			#expect(editor.isEditing)
-			#expect(editor.key.isEmpty)
-			await editor.keep()
+			#expect(summary.action == nil)
+			#expect(model.status.training.offersSignIn)
 			#expect(try fixture.secrets.intervalsConnection() == saved)
 		} else {
+			let action = try #require(summary.action)
 			#expect(summary.notice?.key == Catalog.connectErrorProfileUnavailable)
 			fixture.intervals.restore(.profile)
 			await model.performTrainingDisplay(action)
@@ -212,24 +229,22 @@ struct TrainingSettingsTests {
 		#expect(model.navigation == [.settings, .training])
 	}
 
-	@Test func leavingDuringFailedSaveDoesNotRestoreTheSecretDraft() async throws {
+	@Test func leavingDuringAFailedSignInLeavesNoStaleResult() async throws {
 		let model = try await connectedModel()
 		let fixture = try #require(model.services.fixture)
 		let gate = fixture.intervals.hold(.profile)
 		defer { Task { await gate.release() } }
 		let editor = model.trainingSettings
-		editor.edit()
-		editor.key = "fixture-rotated"
+		fixture.trainingPeer.signIn.next = .grants(
+			access: FixtureTrainingPeer.Key.rotatedA.secret)
 		try #require(fixture.secretBacking).failNextWrite = true
-		let saving = Task { await editor.replace() }
+		let saving = Task { await editor.signIn() }
 		defer { saving.cancel() }
 		try await gate.waitForRead()
 		editor.dismiss()
-		#expect(editor.key.isEmpty)
 		#expect(editor.isSaving)
 		await gate.release()
 		try await until { !editor.isSaving }
-		#expect(editor.key.isEmpty)
 		#expect(editor.receipt == nil)
 		#expect(editor.state == .viewing)
 	}
@@ -244,8 +259,8 @@ struct TrainingSettingsTests {
 		await model.perform(try #require(notice.actions.first))
 		#expect(model.route == .chat)
 		#expect(model.navigation == [.training])
-		#expect(model.trainingSettings.isEditing)
-		#expect(model.trainingSettings.key.isEmpty)
+		#expect(model.status.training.offersSignIn)
+		#expect(model.trainingSettings.state == .viewing)
 	}
 
 	private func connectedModel() async throws -> ShellModel {
@@ -254,9 +269,7 @@ struct TrainingSettingsTests {
 		try await harness.observed(model)
 		model.open(.settings)
 		model.open(.training)
-		model.trainingSettings.edit()
-		model.trainingSettings.key = "fixture"
-		await model.trainingSettings.replace()
+		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			if case .connected(let summary, _) = $0.training { return summary.today?.fitness == 42 }
 			return false

@@ -51,8 +51,7 @@ struct AccessOnboardingTests {
 		let model = await harness.model(services)
 		await model.appear()
 		model.continueNotice()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			if case .connected = $0.training { return true }
 			return false

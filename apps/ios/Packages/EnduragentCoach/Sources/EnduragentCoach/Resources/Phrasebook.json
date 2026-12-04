@@ -109028,7 +109028,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ rejected the request — check your %#@service@ connection or API key."
+            "value": "%#@service@ rejected the request. Sign in with %#@service@ again in Settings."
           },
           "substitutions": {
             "service": {
@@ -109040,7 +109040,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ ha rechazado la solicitud. Revisa tu conexión con %#@service@ o tu clave de API."
+            "value": "%#@service@ ha rechazado la solicitud. Vuelve a iniciar sesión con %#@service@ en Ajustes."
           },
           "substitutions": {
             "service": {
@@ -109052,7 +109052,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ a rejeté la demande — vérifie ta connexion à %#@service@ ou ta clé API."
+            "value": "%#@service@ a rejeté la demande. Reconnecte-toi avec %#@service@ dans les Paramètres."
           },
           "substitutions": {
             "service": {
@@ -109064,7 +109064,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ ha rifiutato la richiesta. Controlla la connessione a %#@service@ o la chiave API."
+            "value": "%#@service@ ha rifiutato la richiesta. Accedi di nuovo con %#@service@ nelle Impostazioni."
           },
           "substitutions": {
             "service": {
@@ -109076,7 +109076,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ hat die Anfrage abgelehnt. Prüfe deine Verbindung zu %#@service@ oder deinen API-Schlüssel."
+            "value": "%#@service@ hat die Anfrage abgelehnt. Melde dich in den Einstellungen erneut mit %#@service@ an."
           },
           "substitutions": {
             "service": {
@@ -109088,7 +109088,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ heeft het verzoek geweigerd. Controleer je verbinding met %#@service@ of je API-sleutel."
+            "value": "%#@service@ heeft het verzoek geweigerd. Meld je opnieuw aan met %#@service@ in Instellingen."
           },
           "substitutions": {
             "service": {
@@ -109100,7 +109100,7 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ afviste anmodningen — tjek din forbindelse til %#@service@ eller din API-nøgle."
+            "value": "%#@service@ afviste anmodningen. Log ind med %#@service@ igen i Indstillinger."
           },
           "substitutions": {
             "service": {
@@ -109112,7 +109112,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ avvisade begäran. Kontrollera din anslutning till %#@service@ eller din API-nyckel."
+            "value": "%#@service@ avvisade begäran. Logga in med %#@service@ igen i Inställningar."
           },
           "substitutions": {
             "service": {
@@ -109124,7 +109124,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ avviste forespørselen — sjekk tilkoblingen eller API-nøkkelen din for %#@service@."
+            "value": "%#@service@ avviste forespørselen. Logg på med %#@service@ igjen i Innstillinger."
           },
           "substitutions": {
             "service": {
@@ -109136,7 +109136,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ hylkäsi pyynnön. Tarkista %#@service@-yhteytesi tai API-avaimesi."
+            "value": "%#@service@ hylkäsi pyynnön. Kirjaudu Asetuksissa uudelleen palvelulla %#@service@."
           },
           "substitutions": {
             "service": {
@@ -109148,7 +109148,7 @@
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ rejeitou o pedido. Verifica a tua ligação a %#@service@ ou a chave de API."
+            "value": "%#@service@ rejeitou o pedido. Inicia sessão novamente com %#@service@ nas Definições."
           },
           "substitutions": {
             "service": {
@@ -109160,7 +109160,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ rejeitou a solicitação. Verifique sua conexão com %#@service@ ou a chave de API."
+            "value": "%#@service@ rejeitou a solicitação. Entre novamente com %#@service@ nas Configurações."
           },
           "substitutions": {
             "service": {
@@ -109172,7 +109172,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ odrzucił żądanie — sprawdź połączenie z %#@service@ lub klucz API."
+            "value": "%#@service@ odrzucił żądanie. Zaloguj się ponownie przez %#@service@ w Ustawieniach."
           },
           "substitutions": {
             "service": {
@@ -109184,7 +109184,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@에서 요청을 거부했습니다. %#@service@ 연결이나 API 키를 확인해 주세요."
+            "value": "%#@service@에서 요청을 거부했습니다. 설정에서 %#@service@(으)로 다시 로그인하세요."
           },
           "substitutions": {
             "service": {
@@ -109196,7 +109196,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@がリクエストを拒否しました。%#@service@の接続またはAPIキーを確認してください。"
+            "value": "%#@service@がリクエストを拒否しました。設定で%#@service@にもう一度サインインしてください。"
           },
           "substitutions": {
             "service": {
@@ -109208,7 +109208,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ 拒绝了请求。请检查 %#@service@ 连接或 API 密钥。"
+            "value": "%#@service@ 拒绝了请求。请在设置中重新使用 %#@service@ 登录。"
           },
           "substitutions": {
             "service": {
@@ -109220,7 +109220,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "%#@service@ 拒絕了請求。請檢查 %#@service@ 連線或 API 金鑰。"
+            "value": "%#@service@ 拒絕了請求。請在設定中重新使用 %#@service@ 登入。"
           },
           "substitutions": {
             "service": {
@@ -116439,214 +116439,320 @@
         }
       }
     },
-    "connect.error.blank": {
+    "connect.disclosure.ai": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter an intervals.icu API key. Your current connection is unchanged."
+            "value": "To write your coach's replies, the training data each reply needs is sent to an AI model provider. Enduragent never trains AI models on your data."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introduce una clave API de intervals.icu. Tu conexión actual no ha cambiado."
+            "value": "Para escribir las respuestas de tu entrenador, los datos de entrenamiento que necesita cada respuesta se envían a un proveedor de modelos de IA. Enduragent nunca entrena modelos de IA con tus datos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisissez une clé API intervals.icu. Votre connexion actuelle reste inchangée."
+            "value": "Pour rédiger les réponses de votre coach, les données d’entraînement nécessaires à chaque réponse sont envoyées à un fournisseur de modèles d’IA. Enduragent n’entraîne jamais de modèles d’IA avec vos données."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inserisci una chiave API di intervals.icu. La connessione attuale non è cambiata."
+            "value": "Per scrivere le risposte del tuo coach, i dati di allenamento necessari a ogni risposta vengono inviati a un fornitore di modelli di IA. Enduragent non addestra mai modelli di IA sui tuoi dati."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gib einen intervals.icu API-Schlüssel ein. Deine aktuelle Verbindung bleibt unverändert."
+            "value": "Um die Antworten deines Coaches zu schreiben, werden die Trainingsdaten, die jede Antwort braucht, an einen KI-Modellanbieter gesendet. Enduragent trainiert niemals KI-Modelle mit deinen Daten."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voer een intervals.icu API-sleutel in. Je huidige verbinding is ongewijzigd."
+            "value": "Om de antwoorden van je coach te schrijven, worden de trainingsgegevens die elk antwoord nodig heeft naar een aanbieder van AI-modellen gestuurd. Enduragent traint nooit AI-modellen met je gegevens."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indtast en intervals.icu API-nøgle. Din nuværende forbindelse er uændret."
+            "value": "For at skrive din coachs svar sendes de træningsdata, som hvert svar kræver, til en udbyder af AI-modeller. Enduragent træner aldrig AI-modeller på dine data."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ange en intervals.icu API-nyckel. Din nuvarande anslutning är oförändrad."
+            "value": "För att skriva din tränares svar skickas de träningsdata som varje svar behöver till en leverantör av AI-modeller. Enduragent tränar aldrig AI-modeller på dina data."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skriv inn en intervals.icu API-nøkkel. Din nåværende tilkobling er uendret."
+            "value": "For å skrive trenerens svar sendes treningsdataene som hvert svar trenger, til en leverandør av KI-modeller. Enduragent trener aldri KI-modeller på dataene dine."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anna intervals.icu API-avain. Nykyinen yhteytesi ei muuttunut."
+            "value": "Valmentajasi vastauksia varten kunkin vastauksen tarvitsemat harjoitustiedot lähetetään tekoälymallien palveluntarjoajalle. Enduragent ei koskaan kouluta tekoälymalleja tiedoillasi."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introduza uma chave de API do intervals.icu. A sua ligação atual não foi alterada."
+            "value": "Para escrever as respostas do seu treinador, os dados de treino de que cada resposta precisa são enviados a um fornecedor de modelos de IA. O Enduragent nunca treina modelos de IA com os seus dados."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Insira uma chave de API do intervals.icu. Sua conexão atual não foi alterada."
+            "value": "Para escrever as respostas do seu treinador, os dados de treino de que cada resposta precisa são enviados a um provedor de modelos de IA. O Enduragent nunca treina modelos de IA com seus dados."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz klucz API intervals.icu. Obecne połączenie nie zostało zmienione."
+            "value": "Do napisania odpowiedzi Twojego trenera dane treningowe potrzebne do każdej odpowiedzi są wysyłane do dostawcy modeli AI. Enduragent nigdy nie trenuje modeli AI na Twoich danych."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu API 키를 입력하세요. 현재 연결은 변경되지 않았습니다."
+            "value": "코치의 답변을 작성하기 위해 각 답변에 필요한 훈련 데이터가 AI 모델 제공업체로 전송됩니다. Enduragent는 사용자의 데이터로 AI 모델을 절대 학습시키지 않습니다."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icuのAPIキーを入力してください。現在の接続は変更されていません。"
+            "value": "コーチの返信を作成するために、各返信に必要なトレーニングデータがAIモデルのプロバイダーに送信されます。Enduragentがあなたのデータを使ってAIモデルをトレーニングすることは一切ありません。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请输入 intervals.icu API 密钥。当前连接未更改。"
+            "value": "为了撰写教练的回复，每条回复所需的训练数据会发送给 AI 模型服务商。Enduragent 绝不会使用你的数据训练 AI 模型。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請輸入 intervals.icu API 金鑰。目前的連線未變更。"
+            "value": "為了撰寫教練的回覆，每則回覆所需的訓練資料會傳送給 AI 模型服務供應商。Enduragent 絕不會使用你的資料訓練 AI 模型。"
           }
         }
       }
     },
-    "connect.error.blankConnection": {
+    "connect.disclosure.data": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enter an intervals.icu API key."
+            "value": "Enduragent reads your activities, wellness and athlete settings from intervals.icu. It adds or changes workouts on your calendar only when you approve them."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introduce una clave API de intervals.icu."
+            "value": "Enduragent lee de intervals.icu tus actividades, tus datos de bienestar y tu configuración de atleta. Solo añade o cambia entrenamientos en tu calendario cuando los apruebas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisissez une clé API intervals.icu."
+            "value": "Enduragent lit vos activités, vos données de bien-être et vos paramètres d’athlète depuis intervals.icu. Il ajoute ou modifie des séances dans votre calendrier uniquement lorsque vous les approuvez."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inserisci una chiave API di intervals.icu."
+            "value": "Enduragent legge le tue attività, i dati di benessere e le impostazioni atleta da intervals.icu. Aggiunge o modifica gli allenamenti nel tuo calendario solo quando li approvi."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gib einen intervals.icu-API-Schlüssel ein."
+            "value": "Enduragent liest deine Aktivitäten, Wellnessdaten und Athleteneinstellungen aus intervals.icu. Es fügt Trainingseinheiten nur dann zu deinem Kalender hinzu oder ändert sie, wenn du ihnen zustimmst."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voer een intervals.icu-API-sleutel in."
+            "value": "Enduragent leest je activiteiten, wellnessgegevens en atleetinstellingen uit intervals.icu. Het voegt alleen trainingen aan je kalender toe of wijzigt ze als je ze goedkeurt."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indtast en intervals.icu API-nøgle."
+            "value": "Enduragent læser dine aktiviteter, wellnessdata og atletindstillinger fra intervals.icu. Den tilføjer eller ændrer kun træningspas i din kalender, når du godkender dem."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ange en intervals.icu-API-nyckel."
+            "value": "Enduragent läser dina aktiviteter, välmåendedata och idrottarinställningar från intervals.icu. Den lägger bara till eller ändrar träningspass i din kalender när du godkänner dem."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skriv inn en intervals.icu-API-nøkkel."
+            "value": "Enduragent leser aktivitetene, velværedataene og utøverinnstillingene dine fra intervals.icu. Den legger bare til eller endrer treningsøkter i kalenderen din når du godkjenner dem."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anna intervals.icu-API-avain."
+            "value": "Enduragent lukee suorituksesi, hyvinvointitietosi ja urheilija-asetuksesi palvelusta intervals.icu. Se lisää harjoituksia kalenteriisi tai muuttaa niitä vain, kun hyväksyt ne."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introduza uma chave de API do intervals.icu."
+            "value": "O Enduragent lê as suas atividades, os seus dados de bem-estar e as suas definições de atleta do intervals.icu. Só adiciona ou altera treinos no seu calendário quando os aprovar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Insira uma chave de API do intervals.icu."
+            "value": "O Enduragent lê suas atividades, seus dados de bem-estar e suas configurações de atleta no intervals.icu. Ele só adiciona ou altera treinos no seu calendário quando você os aprova."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wpisz klucz API intervals.icu."
+            "value": "Enduragent odczytuje Twoje aktywności, dane o samopoczuciu i ustawienia sportowca z intervals.icu. Dodaje lub zmienia treningi w Twoim kalendarzu tylko wtedy, gdy je zatwierdzisz."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu API 키를 입력하세요."
+            "value": "Enduragent는 intervals.icu에서 활동, 웰니스, 선수 설정을 읽어 옵니다. 캘린더의 운동은 사용자가 승인한 경우에만 추가하거나 변경합니다."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icuのAPIキーを入力してください。"
+            "value": "Enduragentはintervals.icuからアクティビティ、ウェルネス、アスリート設定を読み取ります。カレンダーのワークアウトは、あなたが承認した場合にのみ追加・変更します。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请输入 intervals.icu API 密钥。"
+            "value": "Enduragent 会从 intervals.icu 读取你的活动、健康数据和运动员设置。只有在你批准后，它才会在日历中添加或更改训练。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請輸入 intervals.icu API 金鑰。"
+            "value": "Enduragent 會從 intervals.icu 讀取你的活動、健康資料和運動員設定。只有在你核准後，才會在行事曆中新增或變更訓練。"
+          }
+        }
+      }
+    },
+    "connect.disclosure.revoke": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect in Settings at any time to revoke Enduragent's access."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconéctate en Ajustes cuando quieras para revocar el acceso de Enduragent."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnectez-vous dans les Paramètres à tout moment pour révoquer l’accès d’Enduragent."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnettiti nelle Impostazioni in qualsiasi momento per revocare l’autorizzazione di Enduragent."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trenne die Verbindung jederzeit in den Einstellungen, um den Zugriff von Enduragent zu widerrufen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbreek op elk moment de verbinding in Instellingen om de toegang van Enduragent in te trekken."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbryd forbindelsen i Indstillinger når som helst for at tilbagekalde Enduragents adgang."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppla från i Inställningar när som helst för att återkalla Enduragents åtkomst."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble fra i Innstillinger når som helst for å trekke tilbake Enduragents tilgang."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katkaise yhteys Asetuksissa milloin tahansa peruaksesi Enduragent-sovelluksen käyttöoikeuden."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligue nas Definições a qualquer momento para revogar o acesso do Enduragent."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconecte nas Configurações a qualquer momento para revogar o acesso do Enduragent."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W dowolnym momencie rozłącz się w Ustawieniach, aby cofnąć dostęp Enduragent."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "언제든지 설정에서 연결을 해제하면 Enduragent의 접근 권한이 취소됩니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定でいつでも接続を解除すると、Enduragentのアクセス権が取り消されます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以随时在设置中断开连接，以撤销 Enduragent 的访问权限。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以隨時在設定裡中斷連線，以撤銷 Enduragent 的存取權。"
           }
         }
       }
@@ -116762,103 +116868,103 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The replacement wasn't saved. Your previous connection is unchanged. Try again."
+            "value": "The sign-in wasn't saved on this iPhone. Try again."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se guardó la sustitución. Tu conexión anterior no ha cambiado. Inténtalo de nuevo."
+            "value": "El inicio de sesión no se guardó en este iPhone. Inténtalo de nuevo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le remplacement n'a pas été enregistré. Votre connexion précédente reste inchangée. Réessayez."
+            "value": "La connexion n’a pas été enregistrée sur cet iPhone. Réessayez."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La sostituzione non è stata salvata. La connessione precedente non è cambiata. Riprova."
+            "value": "L’accesso non è stato salvato su questo iPhone. Riprova."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Ersatz wurde nicht gespeichert. Deine bisherige Verbindung bleibt unverändert. Versuche es erneut."
+            "value": "Die Anmeldung wurde auf diesem iPhone nicht gespeichert. Versuche es erneut."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De vervanging is niet opgeslagen. Je vorige verbinding is ongewijzigd. Probeer opnieuw."
+            "value": "De aanmelding is niet opgeslagen op deze iPhone. Probeer het opnieuw."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erstatningen blev ikke gemt. Din tidligere forbindelse er uændret. Prøv igen."
+            "value": "Login blev ikke gemt på denne iPhone. Prøv igen."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ersättningen sparades inte. Din tidigare anslutning är oförändrad. Försök igen."
+            "value": "Inloggningen sparades inte på den här iPhonen. Försök igen."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erstatningen ble ikke lagret. Din tidligere tilkobling er uendret. Prøv igjen."
+            "value": "Påloggingen ble ikke lagret på denne iPhonen. Prøv igjen."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Korvaavaa avainta ei tallennettu. Aiempi yhteytesi ei muuttunut. Yritä uudelleen."
+            "value": "Kirjautumista ei tallennettu tähän iPhoneen. Yritä uudelleen."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A substituição não foi guardada. A sua ligação anterior não foi alterada. Tente novamente."
+            "value": "O início de sessão não foi guardado neste iPhone. Tente novamente."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A substituição não foi salva. Sua conexão anterior não foi alterada. Tente novamente."
+            "value": "A entrada não foi salva neste iPhone. Tente novamente."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie zapisano zamiany. Poprzednie połączenie nie zostało zmienione. Spróbuj ponownie."
+            "value": "Logowanie nie zostało zapisane na tym iPhonie. Spróbuj ponownie."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "새 연결이 저장되지 않았습니다. 이전 연결은 변경되지 않았습니다. 다시 시도하세요."
+            "value": "로그인이 이 iPhone에 저장되지 않았습니다. 다시 시도하세요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "新しい接続は保存されませんでした。以前の接続は変更されていません。もう一度お試しください。"
+            "value": "サインインはこのiPhoneに保存されませんでした。もう一度お試しください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "替换未保存。之前的连接未更改。请重试。"
+            "value": "登录信息未保存在这部 iPhone 上。请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "替換未儲存。先前的連線未變更。請重試。"
+            "value": "登入資訊未儲存在這部 iPhone 上。請重試。"
           }
         }
       }
@@ -116974,103 +117080,527 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu did not accept that key."
+            "value": "intervals.icu stopped accepting the sign-in. Sign in again to keep syncing."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu no aceptó esa clave."
+            "value": "intervals.icu ya no acepta el inicio de sesión. Vuelve a iniciar sesión para seguir sincronizando."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu n’a pas accepté cette clé."
+            "value": "intervals.icu n’accepte plus la session. Reconnectez-vous pour continuer la synchronisation."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu non ha accettato quella chiave."
+            "value": "intervals.icu non accetta più l’accesso. Accedi di nuovo per continuare la sincronizzazione."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu hat diesen Schlüssel nicht akzeptiert."
+            "value": "intervals.icu akzeptiert die Anmeldung nicht mehr. Melde dich erneut an, damit weiter synchronisiert wird."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu heeft die sleutel niet geaccepteerd."
+            "value": "intervals.icu accepteert de aanmelding niet meer. Meld je opnieuw aan om te blijven synchroniseren."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu accepterede ikke den nøgle."
+            "value": "intervals.icu accepterer ikke længere dit login. Log ind igen for at blive ved med at synkronisere."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu accepterade inte den nyckeln."
+            "value": "intervals.icu accepterar inte längre inloggningen. Logga in igen för att fortsätta synkronisera."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu godtok ikke den nøkkelen."
+            "value": "intervals.icu godtar ikke lenger påloggingen. Logg på igjen for å fortsette synkroniseringen."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu ei hyväksynyt avainta."
+            "value": "intervals.icu ei enää hyväksy kirjautumista. Kirjaudu uudelleen, jotta synkronointi jatkuu."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O intervals.icu não aceitou essa chave."
+            "value": "O intervals.icu deixou de aceitar a sessão. Inicie sessão novamente para continuar a sincronizar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O intervals.icu não aceitou essa chave."
+            "value": "O intervals.icu parou de aceitar o login. Entre novamente para continuar sincronizando."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu nie zaakceptował tego klucza."
+            "value": "intervals.icu przestał akceptować logowanie. Zaloguj się ponownie, aby dalej synchronizować."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu에서 해당 키를 거부했습니다."
+            "value": "intervals.icu에서 로그인을 더 이상 허용하지 않습니다. 계속 동기화하려면 다시 로그인하세요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icuにキーが拒否されました。"
+            "value": "intervals.icuがサインインを受け付けなくなりました。同期を続けるには、もう一度サインインしてください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu 未接受该密钥。"
+            "value": "intervals.icu 不再接受此登录。请重新登录以继续同步。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu 未接受這組金鑰。"
+            "value": "intervals.icu 已不再接受此登入。請重新登入以繼續同步。"
+          }
+        }
+      }
+    },
+    "connect.error.signInDenied": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access wasn't allowed on intervals.icu. Nothing was saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha permitido el acceso en intervals.icu. No se ha guardado nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès n’a pas été autorisé sur intervals.icu. Rien n’a été enregistré."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accesso non è stato consentito su intervals.icu. Non è stato salvato nulla."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf intervals.icu wurde der Zugriff nicht erlaubt. Es wurde nichts gespeichert."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toegang is niet toegestaan op intervals.icu. Er is niets opgeslagen."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adgang blev ikke tilladt på intervals.icu. Intet blev gemt."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åtkomst tilläts inte på intervals.icu. Inget sparades."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilgang ble ikke tillatt på intervals.icu. Ingenting ble lagret."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käyttöoikeutta ei myönnetty palvelussa intervals.icu. Mitään ei tallennettu."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O acesso não foi permitido no intervals.icu. Nada foi guardado."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O acesso não foi permitido no intervals.icu. Nada foi salvo."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie przyznano dostępu w intervals.icu. Nic nie zostało zapisane."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu에서 액세스가 허용되지 않았습니다. 아무것도 저장되지 않았습니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icuでアクセスが許可されませんでした。何も保存されていません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未在 intervals.icu 上允许访问。未保存任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未在 intervals.icu 上允許存取。未儲存任何內容。"
+          }
+        }
+      }
+    },
+    "connect.error.signInFailed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signing in with intervals.icu didn't finish. Nothing was saved. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El inicio de sesión con intervals.icu no se ha completado. No se ha guardado nada. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion avec intervals.icu n’a pas abouti. Rien n’a été enregistré. Réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accesso con intervals.icu non è stato completato. Non è stato salvato nulla. Riprova."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung mit intervals.icu wurde nicht abgeschlossen. Es wurde nichts gespeichert. Versuche es erneut."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het aanmelden met intervals.icu is niet voltooid. Er is niets opgeslagen. Probeer het opnieuw."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login med intervals.icu blev ikke fuldført. Intet blev gemt. Prøv igen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggningen med intervals.icu slutfördes inte. Inget sparades. Försök igen."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påloggingen med intervals.icu ble ikke fullført. Ingenting ble lagret. Prøv igjen."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjautuminen palvelulla intervals.icu jäi kesken. Mitään ei tallennettu. Yritä uudelleen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O início de sessão com o intervals.icu não foi concluído. Nada foi guardado. Tente novamente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A entrada com o intervals.icu não foi concluída. Nada foi salvo. Tente novamente."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logowanie przez intervals.icu nie zostało dokończone. Nic nie zostało zapisane. Spróbuj ponownie."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu로 로그인을 완료하지 못했습니다. 아무것도 저장되지 않았습니다. 다시 시도하세요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icuでのサインインが完了しませんでした。何も保存されていません。もう一度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 intervals.icu 登录未完成。未保存任何内容。请重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 intervals.icu 登入未完成。未儲存任何內容。請重試。"
+          }
+        }
+      }
+    },
+    "connect.error.signInRequired": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu now needs you to sign in. The old API key is no longer used. Your conversation, History and memory stay saved."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu ahora requiere que inicies sesión. La clave de API anterior ya no se usa. Tu conversación, el historial y la memoria siguen guardados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu nécessite désormais que vous vous connectiez. L’ancienne clé API n’est plus utilisée. Votre conversation, l’historique et la mémoire restent enregistrés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu ora ti chiede di accedere. La vecchia chiave API non viene più usata. La tua conversazione, la cronologia e la memoria restano salvate."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu verlangt jetzt, dass du dich anmeldest. Der alte API-Schlüssel wird nicht mehr verwendet. Dein Gespräch, dein Verlauf und dein Coaching-Gedächtnis bleiben gespeichert."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu vraagt je nu om je aan te melden. De oude API-sleutel wordt niet meer gebruikt. Je gesprek, geschiedenis en geheugen blijven opgeslagen."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu kræver nu, at du logger ind. Den gamle API-nøgle bruges ikke længere. Din samtale, historik og hukommelse forbliver gemt."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu kräver nu att du loggar in. Den gamla API-nyckeln används inte längre. Ditt samtal, din historik och ditt minne förblir sparade."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu krever nå at du logger på. Den gamle API-nøkkelen brukes ikke lenger. Samtalen, historikken og minnet ditt forblir lagret."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu vaatii nyt kirjautumisen. Vanhaa API-avainta ei enää käytetä. Keskustelusi, historiasi ja muistisi pysyvät tallennettuina."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O intervals.icu agora exige que inicie sessão. A chave de API antiga já não é usada. A sua conversa, o histórico e a memória continuam guardados."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O intervals.icu agora exige que você faça login. A chave de API antiga não é mais usada. Sua conversa, o histórico e a memória continuam salvos."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu wymaga teraz zalogowania się. Stary klucz API nie jest już używany. Twoja rozmowa, historia i pamięć pozostają zapisane."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 intervals.icu에 로그인해야 합니다. 이전 API 키는 더 이상 사용되지 않습니다. 대화, 기록, 기억은 그대로 저장되어 있습니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icuへのサインインが必要になりました。以前のAPIキーは使用されなくなりました。会話、履歴、記憶は保存されたままです。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu 现在需要你登录。旧的 API 密钥已不再使用。你的对话、历史记录和记忆仍会保留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "intervals.icu 現在需要你登入。舊的 API 金鑰已不再使用。你的對話、歷史紀錄和記憶仍會保留。"
+          }
+        }
+      }
+    },
+    "connect.error.signInUnreachable": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent couldn't reach intervals.icu to finish signing in. Check your connection, then try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent no ha podido conectar con intervals.icu para terminar de iniciar sesión. Comprueba tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent n’a pas pu joindre intervals.icu pour terminer la connexion. Vérifiez votre connexion Internet, puis réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent non ha potuto raggiungere intervals.icu per completare l’accesso. Controlla la connessione, poi riprova."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent konnte intervals.icu nicht erreichen, um die Anmeldung abzuschließen. Prüfe deine Verbindung und versuche es dann erneut."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent kon intervals.icu niet bereiken om het aanmelden af te ronden. Controleer je verbinding en probeer het daarna opnieuw."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent kunne ikke få forbindelse til intervals.icu for at fuldføre login. Kontrollér din forbindelse, og prøv igen."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent kunde inte nå intervals.icu för att slutföra inloggningen. Kontrollera anslutningen och försök sedan igen."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent kunne ikke nå intervals.icu for å fullføre påloggingen. Sjekk tilkoblingen, og prøv deretter igjen."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent ei saanut yhteyttä palveluun intervals.icu kirjautumisen viimeistelemiseksi. Tarkista yhteytesi ja yritä sitten uudelleen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Enduragent não conseguiu contactar o intervals.icu para concluir o início de sessão. Verifique a sua ligação e tente novamente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Enduragent não conseguiu se conectar ao intervals.icu para concluir a entrada. Confira sua conexão e tente novamente."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent nie mógł połączyć się z intervals.icu, aby dokończyć logowanie. Sprawdź połączenie, a następnie spróbuj ponownie."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent에서 로그인을 완료하기 위해 intervals.icu에 연결하지 못했습니다. 연결을 확인한 후 다시 시도하세요."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragentは、サインインを完了するためにintervals.icuに接続できませんでした。接続を確認してから、もう一度お試しください。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent 无法连接到 intervals.icu 以完成登录。请检查连接后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enduragent 無法連線至 intervals.icu 以完成登入。請檢查連線後重試。"
           }
         }
       }
@@ -117186,103 +117716,103 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The saved intervals.icu connection couldn't be read. Replace the key to connect again."
+            "value": "The saved intervals.icu connection couldn't be read. Sign in again to connect."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo leer la conexión guardada de intervals.icu. Sustituye la clave para volver a conectarte."
+            "value": "No se pudo leer la conexión guardada de intervals.icu. Vuelve a iniciar sesión para conectarte."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La connexion intervals.icu enregistrée n'a pas pu être lue. Remplacez la clé pour vous reconnecter."
+            "value": "La connexion intervals.icu enregistrée n’a pas pu être lue. Reconnectez-vous pour rétablir la connexion."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non è stato possibile leggere la connessione intervals.icu salvata. Sostituisci la chiave per connetterti di nuovo."
+            "value": "Non è stato possibile leggere la connessione intervals.icu salvata. Accedi di nuovo per connetterti."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die gespeicherte intervals.icu-Verbindung konnte nicht gelesen werden. Ersetze den Schlüssel, um dich erneut zu verbinden."
+            "value": "Die gespeicherte intervals.icu-Verbindung konnte nicht gelesen werden. Melde dich erneut an, um dich zu verbinden."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De opgeslagen intervals.icu-verbinding kon niet worden gelezen. Vervang de sleutel om opnieuw te verbinden."
+            "value": "De opgeslagen intervals.icu-verbinding kon niet worden gelezen. Meld je opnieuw aan om verbinding te maken."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den gemte intervals.icu-forbindelse kunne ikke læses. Udskift nøglen for at forbinde igen."
+            "value": "Den gemte intervals.icu-forbindelse kunne ikke læses. Log ind igen for at oprette forbindelse."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den sparade intervals.icu-anslutningen kunde inte läsas. Byt ut nyckeln för att ansluta igen."
+            "value": "Den sparade intervals.icu-anslutningen kunde inte läsas. Logga in igen för att ansluta."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den lagrede intervals.icu-tilkoblingen kunne ikke leses. Bytt nøkkelen for å koble til igjen."
+            "value": "Den lagrede intervals.icu-tilkoblingen kunne ikke leses. Logg på igjen for å koble til."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tallennettua intervals.icu-yhteyttä ei voitu lukea. Vaihda avain yhdistääksesi uudelleen."
+            "value": "Tallennettua intervals.icu-yhteyttä ei voitu lukea. Kirjaudu uudelleen yhdistääksesi."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível ler a ligação guardada ao intervals.icu. Substitua a chave para se ligar novamente."
+            "value": "Não foi possível ler a ligação guardada ao intervals.icu. Inicie sessão novamente para se ligar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível ler a conexão salva com o intervals.icu. Substitua a chave para conectar novamente."
+            "value": "Não foi possível ler a conexão salva com o intervals.icu. Entre novamente para conectar."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie udało się odczytać zapisanego połączenia z intervals.icu. Zastąp klucz, aby połączyć się ponownie."
+            "value": "Nie udało się odczytać zapisanego połączenia z intervals.icu. Zaloguj się ponownie, aby się połączyć."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "저장된 intervals.icu 연결을 읽을 수 없습니다. 키를 교체하여 다시 연결하세요."
+            "value": "저장된 intervals.icu 연결을 읽을 수 없습니다. 연결하려면 다시 로그인하세요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "保存されたintervals.icuの接続を読み取れませんでした。キーを変更して再接続してください。"
+            "value": "保存されたintervals.icuの接続を読み取れませんでした。接続するには、もう一度サインインしてください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法读取已保存的 intervals.icu 连接。请替换密钥以重新连接。"
+            "value": "无法读取已保存的 intervals.icu 连接。请重新登录以连接。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法讀取已儲存的 intervals.icu 連線。請更換金鑰以重新連線。"
+            "value": "無法讀取已儲存的 intervals.icu 連線。請重新登入以連線。"
           }
         }
       }
@@ -117398,103 +117928,103 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu did not allow today's wellness read. Review your connection."
+            "value": "intervals.icu did not allow today's wellness read. Sign in again to allow it."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu no permitió leer los datos de bienestar de hoy. Revisa tu conexión."
+            "value": "intervals.icu no permitió leer los datos de bienestar de hoy. Vuelve a iniciar sesión para permitirlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu n'a pas autorisé la lecture des données de bien-être du jour. Vérifiez votre connexion."
+            "value": "intervals.icu n’a pas autorisé la lecture des données de bien-être du jour. Reconnectez-vous pour l’autoriser."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu non ha consentito la lettura dei dati di benessere di oggi. Controlla la connessione."
+            "value": "intervals.icu non ha consentito la lettura dei dati di benessere di oggi. Accedi di nuovo per consentirla."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu hat das Lesen der heutigen Wellnessdaten nicht erlaubt. Prüfe deine Verbindung."
+            "value": "intervals.icu hat das Lesen der heutigen Wellnessdaten nicht erlaubt. Melde dich erneut an, um es zu erlauben."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu stond het lezen van de wellnessgegevens van vandaag niet toe. Controleer je verbinding."
+            "value": "intervals.icu stond het lezen van de wellnessgegevens van vandaag niet toe. Meld je opnieuw aan om het toe te staan."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu tillod ikke læsning af dagens wellness. Gennemgå din forbindelse."
+            "value": "intervals.icu tillod ikke læsning af dagens wellness. Log ind igen for at tillade det."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu tillät inte läsning av dagens välmåendedata. Kontrollera din anslutning."
+            "value": "intervals.icu tillät inte läsning av dagens välmåendedata. Logga in igen för att tillåta det."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu tillot ikke lesing av dagens velværedata. Kontroller tilkoblingen din."
+            "value": "intervals.icu tillot ikke lesing av dagens velværedata. Logg på igjen for å tillate det."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu ei sallinut tämän päivän hyvinvointitietojen lukemista. Tarkista yhteytesi."
+            "value": "intervals.icu ei sallinut tämän päivän hyvinvointitietojen lukemista. Kirjaudu uudelleen salliaksesi sen."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O intervals.icu não permitiu a leitura dos dados de bem-estar de hoje. Reveja a sua ligação."
+            "value": "O intervals.icu não permitiu a leitura dos dados de bem-estar de hoje. Inicie sessão novamente para a permitir."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O intervals.icu não permitiu a leitura dos dados de bem-estar de hoje. Revise sua conexão."
+            "value": "O intervals.icu não permitiu a leitura dos dados de bem-estar de hoje. Entre novamente para permiti-la."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu nie pozwoliło odczytać dzisiejszych danych samopoczucia. Sprawdź połączenie."
+            "value": "intervals.icu nie pozwolił odczytać dzisiejszych danych samopoczucia. Zaloguj się ponownie, aby na to zezwolić."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu가 오늘의 웰니스 데이터 읽기를 허용하지 않았습니다. 연결을 확인하세요."
+            "value": "intervals.icu가 오늘의 웰니스 데이터 읽기를 허용하지 않았습니다. 허용하려면 다시 로그인하세요."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icuが今日のウェルネスデータの読み取りを許可しませんでした。接続を確認してください。"
+            "value": "intervals.icuが今日のウェルネスデータの読み取りを許可しませんでした。許可するには、もう一度サインインしてください。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu 未允许读取今天的健康数据。请检查连接。"
+            "value": "intervals.icu 未允许读取今天的健康数据。请重新登录以允许读取。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "intervals.icu 未允許讀取今天的健康資料。請檢查連線。"
+            "value": "intervals.icu 未允許讀取今天的健康資料。請重新登入以允許讀取。"
           }
         }
       }
@@ -117817,108 +118347,108 @@
         }
       }
     },
-    "connect.review": {
+    "connect.signIn": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review connection"
+            "value": "Sign in with intervals.icu"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revisar conexión"
+            "value": "Iniciar sesión con intervals.icu"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vérifier la connexion"
+            "value": "Se connecter avec intervals.icu"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlla connessione"
+            "value": "Accedi con intervals.icu"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbindung prüfen"
+            "value": "Mit intervals.icu anmelden"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbinding controleren"
+            "value": "Aanmelden met intervals.icu"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gennemgå forbindelse"
+            "value": "Log ind med intervals.icu"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrollera anslutning"
+            "value": "Logga in med intervals.icu"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontroller tilkobling"
+            "value": "Logg på med intervals.icu"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tarkista yhteys"
+            "value": "Kirjaudu palvelulla intervals.icu"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rever ligação"
+            "value": "Iniciar sessão com intervals.icu"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revisar conexão"
+            "value": "Entrar com intervals.icu"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź połączenie"
+            "value": "Zaloguj się przez intervals.icu"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "연결 확인"
+            "value": "intervals.icu로 로그인"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "接続を確認"
+            "value": "intervals.icuでサインイン"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "检查连接"
+            "value": "使用 intervals.icu 登录"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "檢查連線"
+            "value": "使用 intervals.icu 登入"
           }
         }
       }
@@ -134051,112 +134581,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "連結"
-          }
-        }
-      }
-    },
-    "onboarding.connect.apiKey": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API key"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clave API de intervals.icu"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clé API intervals.icu"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chiave API di intervals.icu"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu-API-Schlüssel"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API-sleutel"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API-nøgle"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API-nyckel"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API-nøkkel"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu-API-avain"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chave API do intervals.icu"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chave de API do intervals.icu"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klucz API intervals.icu"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API 키"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu APIキー"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API 密钥"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "intervals.icu API 金鑰"
           }
         }
       }
@@ -270548,103 +270972,103 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your conversation and History stay available."
+            "value": "Enduragent's access is revoked on intervals.icu. Your conversation and History stay available."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu conversación y el historial siguen disponibles."
+            "value": "Se revoca el acceso de Enduragent en intervals.icu. Tu conversación y el historial siguen disponibles."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre conversation et l’historique restent disponibles."
+            "value": "L’accès d’Enduragent est révoqué sur intervals.icu. Votre conversation et l’historique restent disponibles."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La conversazione e la cronologia restano disponibili."
+            "value": "L’autorizzazione di Enduragent viene revocata su intervals.icu. La conversazione e la cronologia restano disponibili."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Unterhaltung und dein Verlauf bleiben verfügbar."
+            "value": "Der Zugriff von Enduragent auf intervals.icu wird widerrufen. Dein Gespräch und dein Verlauf bleiben verfügbar."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je gesprek en geschiedenis blijven beschikbaar."
+            "value": "De toegang van Enduragent wordt ingetrokken op intervals.icu. Je gesprek en geschiedenis blijven beschikbaar."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din samtale og historik er stadig tilgængelige."
+            "value": "Enduragents adgang tilbagekaldes på intervals.icu. Din samtale og historik er stadig tilgængelige."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din konversation och historik är fortfarande tillgängliga."
+            "value": "Enduragents åtkomst återkallas på intervals.icu. Din konversation och historik är fortfarande tillgängliga."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Samtalen og historikken din er fortsatt tilgjengelige."
+            "value": "Enduragents tilgang trekkes tilbake på intervals.icu. Samtalen og historikken din er fortsatt tilgjengelige."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keskustelusi ja historiasi ovat edelleen käytettävissä."
+            "value": "Enduragent-sovelluksen käyttöoikeus perutaan palvelussa intervals.icu. Keskustelusi ja historiasi ovat edelleen käytettävissä."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A conversa e o histórico continuam disponíveis."
+            "value": "O acesso do Enduragent é revogado no intervals.icu. A conversa e o histórico continuam disponíveis."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua conversa e o histórico continuam disponíveis."
+            "value": "O acesso do Enduragent é revogado no intervals.icu. Sua conversa e o histórico continuam disponíveis."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rozmowa i historia pozostają dostępne."
+            "value": "Dostęp Enduragent do intervals.icu zostanie cofnięty. Rozmowa i historia pozostają dostępne."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "대화와 기록은 계속 볼 수 있습니다."
+            "value": "intervals.icu에서 Enduragent의 접근 권한이 취소됩니다. 대화와 기록은 계속 볼 수 있습니다."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "会話と履歴は引き続き閲覧できます。"
+            "value": "intervals.icuでのEnduragentのアクセス権を取り消します。会話と履歴は引き続き閲覧できます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "对话和历史记录仍可查看。"
+            "value": "将撤销 Enduragent 在 intervals.icu 上的访问权限。对话和历史记录仍可查看。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "對話和歷史記錄仍可查看。"
+            "value": "將撤銷 Enduragent 在 intervals.icu 上的存取權。對話和歷史紀錄仍可查看。"
           }
         }
       }
@@ -270755,214 +271179,320 @@
         }
       }
     },
-    "settings.training.keep": {
+    "settings.training.disconnected.keyRemoved": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep current connection"
+            "value": "Disconnected. The old API key was removed from this iPhone. It keeps working on intervals.icu until you delete it there."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantener la conexión actual"
+            "value": "Desconectado. Se ha eliminado la clave de API anterior de este iPhone. Seguirá funcionando en intervals.icu hasta que la elimines allí."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garder la connexion actuelle"
+            "value": "Déconnecté. L’ancienne clé API a été supprimée de cet iPhone. Elle continue de fonctionner sur intervals.icu jusqu’à ce que vous la supprimiez là-bas."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantieni la connessione attuale"
+            "value": "Disconnesso. La vecchia chiave API è stata rimossa da questo iPhone. Continua a funzionare su intervals.icu finché non la elimini lì."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktuelle Verbindung behalten"
+            "value": "Getrennt. Der alte API-Schlüssel wurde von diesem iPhone entfernt. Er funktioniert auf intervals.icu weiter, bis du ihn dort löschst."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Huidige verbinding behouden"
+            "value": "Verbinding verbroken. De oude API-sleutel is verwijderd van deze iPhone. Hij blijft werken op intervals.icu totdat je hem daar verwijdert."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Behold den nuværende forbindelse"
+            "value": "Forbindelsen er afbrudt. Den gamle API-nøgle er fjernet fra denne iPhone. Den virker fortsat på intervals.icu, indtil du sletter den der."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Behåll nuvarande anslutning"
+            "value": "Frånkopplad. Den gamla API-nyckeln har tagits bort från den här iPhonen. Den fortsätter att fungera på intervals.icu tills du tar bort den där."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Behold nåværende forbindelse"
+            "value": "Frakoblet. Den gamle API-nøkkelen er fjernet fra denne iPhonen. Den fortsetter å virke på intervals.icu til du sletter den der."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Säilytä nykyinen yhteys"
+            "value": "Yhteys katkaistu. Vanha API-avain poistettiin tästä iPhonesta. Se toimii edelleen palvelussa intervals.icu, kunnes poistat sen sieltä."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manter ligação atual"
+            "value": "Desligado. A chave de API antiga foi removida deste iPhone. Continua a funcionar no intervals.icu até a eliminar lá."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manter conexão atual"
+            "value": "Desconectado. A chave de API antiga foi removida deste iPhone. Ela continua funcionando no intervals.icu até você excluí-la lá."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zachowaj obecne połączenie"
+            "value": "Rozłączono. Stary klucz API usunięto z tego iPhone’a. Będzie nadal działać w intervals.icu, dopóki go tam nie usuniesz."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "현재 연결 유지"
+            "value": "연결이 해제되었습니다. 이 iPhone에서 이전 API 키가 삭제되었습니다. intervals.icu에서 삭제하기 전까지는 계속 작동합니다."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "現在の接続を保持"
+            "value": "接続を解除しました。以前のAPIキーをこのiPhoneから削除しました。intervals.icuで削除するまで、このキーは引き続き有効です。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "保留当前连接"
+            "value": "已断开连接。已从这部 iPhone 移除旧的 API 密钥。在 intervals.icu 上删除之前，它仍可继续使用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "保留目前連線"
+            "value": "已中斷連線。已從這部 iPhone 移除舊的 API 金鑰。在 intervals.icu 上刪除之前，它仍可繼續使用。"
           }
         }
       }
     },
-    "settings.training.replace": {
+    "settings.training.disconnected.notRevoked": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace key"
+            "value": "Disconnected on this iPhone, but Enduragent couldn't reach intervals.icu to revoke its access. You can still revoke it on intervals.icu."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reemplazar clave"
+            "value": "Desconectado en este iPhone, pero Enduragent no ha podido conectar con intervals.icu para revocar su acceso. Aún puedes revocarlo en intervals.icu."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remplacer la clé"
+            "value": "Déconnecté sur cet iPhone, mais Enduragent n’a pas pu joindre intervals.icu pour révoquer son accès. Vous pouvez toujours le révoquer sur intervals.icu."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sostituisci chiave"
+            "value": "Disconnesso su questo iPhone, ma Enduragent non è riuscito a raggiungere intervals.icu per revocare la sua autorizzazione. Puoi comunque revocarla su intervals.icu."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schlüssel ersetzen"
+            "value": "Auf diesem iPhone getrennt, aber Enduragent konnte intervals.icu nicht erreichen, um den Zugriff zu widerrufen. Du kannst ihn weiterhin auf intervals.icu widerrufen."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sleutel vervangen"
+            "value": "Verbinding verbroken op deze iPhone, maar Enduragent kon intervals.icu niet bereiken om de toegang in te trekken. Je kunt de toegang nog steeds intrekken op intervals.icu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Udskift nøgle"
+            "value": "Forbindelsen er afbrudt på denne iPhone, men Enduragent kunne ikke nå intervals.icu for at tilbagekalde sin adgang. Du kan stadig tilbagekalde den på intervals.icu."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Byt nyckel"
+            "value": "Frånkopplad på den här iPhonen, men Enduragent kunde inte nå intervals.icu för att återkalla sin åtkomst. Du kan fortfarande återkalla den på intervals.icu."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bytt nøkkel"
+            "value": "Frakoblet på denne iPhonen, men Enduragent fikk ikke kontakt med intervals.icu for å trekke tilbake tilgangen. Du kan fortsatt trekke den tilbake på intervals.icu."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaihda avain"
+            "value": "Yhteys katkaistu tässä iPhonessa, mutta Enduragent ei saanut yhteyttä palveluun intervals.icu käyttöoikeuden perumiseksi. Voit yhä perua sen palvelussa intervals.icu."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substituir chave"
+            "value": "Desligado neste iPhone, mas o Enduragent não conseguiu contactar o intervals.icu para revogar o acesso. Ainda pode revogá-lo no intervals.icu."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substituir chave"
+            "value": "Desconectado neste iPhone, mas o Enduragent não conseguiu acessar o intervals.icu para revogar o acesso. Você ainda pode revogá-lo no intervals.icu."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zastąp klucz"
+            "value": "Rozłączono na tym iPhonie, ale Enduragent nie mógł połączyć się z intervals.icu, aby cofnąć swój dostęp. Nadal możesz cofnąć dostęp w intervals.icu."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "키 교체"
+            "value": "이 iPhone에서 연결이 해제되었지만 Enduragent가 intervals.icu에 연결하지 못해 접근 권한을 취소하지 못했습니다. intervals.icu에서 접근 권한을 직접 취소할 수 있습니다."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーを置き換える"
+            "value": "このiPhoneでの接続は解除しましたが、Enduragentがintervals.icuに接続できず、アクセス権を取り消せませんでした。アクセス権はintervals.icuで取り消せます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "替换密钥"
+            "value": "已在这部 iPhone 上断开连接，但 Enduragent 无法连接 intervals.icu 来撤销访问权限。仍可在 intervals.icu 上撤销访问权限。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "替換金鑰"
+            "value": "已在這部 iPhone 上中斷連線，但 Enduragent 無法連上 intervals.icu 以撤銷存取權。仍可在 intervals.icu 上撤銷存取權。"
+          }
+        }
+      }
+    },
+    "settings.training.disconnected.revoked": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected. Enduragent's access was revoked on intervals.icu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectado. Se ha revocado el acceso de Enduragent en intervals.icu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnecté. L’accès d’Enduragent a été révoqué sur intervals.icu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnesso. L’autorizzazione di Enduragent su intervals.icu è stata revocata."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getrennt. Der Zugriff von Enduragent auf intervals.icu wurde widerrufen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding verbroken. De toegang van Enduragent is ingetrokken op intervals.icu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbindelsen er afbrudt. Enduragents adgang er tilbagekaldt på intervals.icu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frånkopplad. Enduragents åtkomst har återkallats på intervals.icu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frakoblet. Enduragents tilgang er trukket tilbake på intervals.icu."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteys katkaistu. Enduragent-sovelluksen käyttöoikeus peruttiin palvelussa intervals.icu."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desligado. O acesso do Enduragent foi revogado no intervals.icu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconectado. O acesso do Enduragent foi revogado no intervals.icu."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozłączono. Dostęp Enduragent do intervals.icu został cofnięty."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결이 해제되었습니다. intervals.icu에서 Enduragent의 접근 권한이 취소되었습니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続を解除しました。intervals.icuでのEnduragentのアクセス権を取り消しました。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开连接。已撤销 Enduragent 在 intervals.icu 上的访问权限。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已中斷連線。已撤銷 Enduragent 在 intervals.icu 上的存取權。"
           }
         }
       }
@@ -271184,7 +271714,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This key belongs to athlete %#@new@. Your conversation, History and memory stay saved for athlete %#@current@ and are not used for athlete %#@new@. Switch to use this key?"
+            "value": "You signed in as athlete %#@new@. Your conversation, History and memory stay saved for athlete %#@current@ and are not used for athlete %#@new@. Switch athletes?"
           },
           "substitutions": {
             "new": {
@@ -271200,7 +271730,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta clave pertenece al atleta %#@new@. Tu conversación, el historial y la memoria siguen guardados para el atleta %#@current@ y no se usan para el atleta %#@new@. ¿Cambiar para usar esta clave?"
+            "value": "Has iniciado sesión como el atleta %#@new@. Tu conversación, el historial y la memoria siguen guardados para el atleta %#@current@ y no se usan para el atleta %#@new@. ¿Cambiar de atleta?"
           },
           "substitutions": {
             "new": {
@@ -271216,7 +271746,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette clé appartient à l’athlète %#@new@. Votre conversation, l’historique et la mémoire restent enregistrés pour l’athlète %#@current@ et ne sont pas utilisés pour l’athlète %#@new@. Changer pour utiliser cette clé ?"
+            "value": "Vous êtes connecté en tant qu’athlète %#@new@. Votre conversation, l’historique et la mémoire restent enregistrés pour l’athlète %#@current@ et ne sont pas utilisés pour l’athlète %#@new@. Changer d’athlète ?"
           },
           "substitutions": {
             "new": {
@@ -271232,7 +271762,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa chiave appartiene all’atleta %#@new@. La tua conversazione, la cronologia e la memoria restano salvate per l’atleta %#@current@ e non vengono usate per l’atleta %#@new@. Cambiare per usare questa chiave?"
+            "value": "Hai effettuato l’accesso come atleta %#@new@. La tua conversazione, la cronologia e la memoria restano salvate per l’atleta %#@current@ e non vengono usate per l’atleta %#@new@. Cambiare atleta?"
           },
           "substitutions": {
             "new": {
@@ -271248,7 +271778,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser Schlüssel gehört Athlet %#@new@. Dein Gespräch, dein Verlauf und dein Coaching-Gedächtnis bleiben für Athlet %#@current@ gespeichert und werden nicht für Athlet %#@new@ verwendet. Wechseln, um diesen Schlüssel zu verwenden?"
+            "value": "Du hast dich als Athlet %#@new@ angemeldet. Dein Gespräch, dein Verlauf und dein Coaching-Gedächtnis bleiben für Athlet %#@current@ gespeichert und werden nicht für Athlet %#@new@ verwendet. Athleten wechseln?"
           },
           "substitutions": {
             "new": {
@@ -271264,7 +271794,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deze sleutel hoort bij atleet %#@new@. Je gesprek, geschiedenis en geheugen blijven opgeslagen voor atleet %#@current@ en worden niet gebruikt voor atleet %#@new@. Wisselen om deze sleutel te gebruiken?"
+            "value": "Je bent aangemeld als atleet %#@new@. Je gesprek, geschiedenis en geheugen blijven opgeslagen voor atleet %#@current@ en worden niet gebruikt voor atleet %#@new@. Van atleet wisselen?"
           },
           "substitutions": {
             "new": {
@@ -271280,7 +271810,7 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denne nøgle tilhører atlet %#@new@. Din samtale, historik og hukommelse forbliver gemt for atlet %#@current@ og bruges ikke for atlet %#@new@. Skift for at bruge denne nøgle?"
+            "value": "Du er logget ind som atlet %#@new@. Din samtale, historik og hukommelse forbliver gemt for atlet %#@current@ og bruges ikke for atlet %#@new@. Skift atlet?"
           },
           "substitutions": {
             "new": {
@@ -271296,7 +271826,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denna nyckel tillhör idrottare %#@new@. Ditt samtal, din historik och ditt minne förblir sparade för idrottare %#@current@ och används inte för idrottare %#@new@. Byta för att använda denna nyckel?"
+            "value": "Du är inloggad som idrottare %#@new@. Ditt samtal, din historik och ditt minne förblir sparade för idrottare %#@current@ och används inte för idrottare %#@new@. Byta idrottare?"
           },
           "substitutions": {
             "new": {
@@ -271312,7 +271842,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denne nøkkelen tilhører utøver %#@new@. Samtalen, historikken og minnet ditt forblir lagret for utøver %#@current@ og brukes ikke for utøver %#@new@. Bytte for å bruke denne nøkkelen?"
+            "value": "Du er logget på som utøver %#@new@. Samtalen, historikken og minnet ditt forblir lagret for utøver %#@current@ og brukes ikke for utøver %#@new@. Bytte utøver?"
           },
           "substitutions": {
             "new": {
@@ -271328,7 +271858,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämä avain kuuluu urheilijalle %#@new@. Keskustelusi, historiasi ja muistisi pysyvät tallennettuina urheilijalle %#@current@, eikä niitä käytetä urheilijalle %#@new@. Vaihdetaanko tämän avaimen käyttöön?"
+            "value": "Kirjauduit urheilijana %#@new@. Keskustelusi, historiasi ja muistisi pysyvät tallennettuina urheilijalle %#@current@, eikä niitä käytetä urheilijalle %#@new@. Vaihdetaanko urheilijaa?"
           },
           "substitutions": {
             "new": {
@@ -271344,7 +271874,7 @@
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta chave pertence ao atleta %#@new@. A sua conversa, o histórico e a memória continuam guardados para o atleta %#@current@ e não são usados para o atleta %#@new@. Mudar para usar esta chave?"
+            "value": "Iniciou sessão como atleta %#@new@. A sua conversa, o histórico e a memória continuam guardados para o atleta %#@current@ e não são usados para o atleta %#@new@. Mudar de atleta?"
           },
           "substitutions": {
             "new": {
@@ -271360,7 +271890,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta chave pertence ao atleta %#@new@. Sua conversa, o histórico e a memória continuam salvos para o atleta %#@current@ e não são usados para o atleta %#@new@. Trocar para usar esta chave?"
+            "value": "Você entrou como atleta %#@new@. Sua conversa, o histórico e a memória continuam salvos para o atleta %#@current@ e não são usados para o atleta %#@new@. Trocar de atleta?"
           },
           "substitutions": {
             "new": {
@@ -271376,7 +271906,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten klucz należy do sportowca %#@new@. Twoja rozmowa, historia i pamięć pozostają zapisane dla sportowca %#@current@ i nie są używane dla sportowca %#@new@. Przełączyć, aby użyć tego klucza?"
+            "value": "Zalogowano jako sportowiec %#@new@. Twoja rozmowa, historia i pamięć pozostają zapisane dla sportowca %#@current@ i nie są używane dla sportowca %#@new@. Zmienić sportowca?"
           },
           "substitutions": {
             "new": {
@@ -271392,7 +271922,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 키는 선수 %#@new@의 것입니다. 대화, 기록, 기억은 선수 %#@current@의 것으로 저장되어 있으며 선수 %#@new@에게는 사용되지 않습니다. 이 키를 사용하도록 전환할까요?"
+            "value": "선수 %#@new@ 계정으로 로그인했습니다. 대화, 기록, 기억은 선수 %#@current@의 것으로 저장되어 있으며 선수 %#@new@에게는 사용되지 않습니다. 선수를 전환할까요?"
           },
           "substitutions": {
             "new": {
@@ -271408,7 +271938,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このキーはアスリート%#@new@のものです。会話、履歴、記憶はアスリート%#@current@のものとして保存されたままで、アスリート%#@new@には使用されません。このキーを使うために切り替えますか？"
+            "value": "アスリート%#@new@としてサインインしました。会話、履歴、記憶はアスリート%#@current@のものとして保存されたままで、アスリート%#@new@には使用されません。アスリートを切り替えますか？"
           },
           "substitutions": {
             "new": {
@@ -271424,7 +271954,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此密钥属于运动员 %#@new@。你的对话、历史记录和记忆仍为运动员 %#@current@ 保存，不会用于运动员 %#@new@。是否切换以使用此密钥？"
+            "value": "你已以运动员 %#@new@ 的身份登录。你的对话、历史记录和记忆仍为运动员 %#@current@ 保存，不会用于运动员 %#@new@。是否切换运动员？"
           },
           "substitutions": {
             "new": {
@@ -271440,7 +271970,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此金鑰屬於運動員 %#@new@。你的對話、歷史紀錄和記憶仍為運動員 %#@current@ 儲存，不會用於運動員 %#@new@。是否切換以使用此金鑰？"
+            "value": "你已以運動員 %#@new@ 的身分登入。你的對話、歷史紀錄和記憶仍為運動員 %#@current@ 儲存，不會用於運動員 %#@new@。是否切換運動員？"
           },
           "substitutions": {
             "new": {

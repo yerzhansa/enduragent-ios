@@ -21,15 +21,13 @@ struct OnboardingConnectionTests {
 		let model = await harness.model(services)
 		await model.appear()
 		model.continueNotice()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			guard case .connected(let summary, _) = $0.training else { return false }
 			return !summary.needsReadForProof
 		}
 		#expect(model.route == .onboarding(.connect))
 		#expect(model.didConnect)
-		#expect(model.connectKey.isEmpty)
 		#expect(model.trainingSettings.receipt?.saveNotice?.key == Catalog.planViewEndedSaved)
 		let summary = try #require(model.connected)
 		let saved = try #require(try fixture.secrets.intervalsConnection())
@@ -71,20 +69,21 @@ struct OnboardingConnectionTests {
 			#expect(fixture.intervals.count(of: .profile) > reads)
 			#expect(model.connected?.profile == .failed(.noConnection))
 			#expect(model.connected?.notice?.key == Catalog.connectErrorProfileUnavailable)
-		case .profileRejected, .profileRequestRejected, .profileUnavailable,
-			.wellnessRejected, .wellnessUnavailable:
-			let action = try #require(summary.action)
-			await model.performTrainingDisplay(action)
-			switch action {
-			case .reviewConnection:
-				#expect(model.trainingSettings.isEditing)
-				#expect(model.connectKey.isEmpty)
-				model.connectKey = "fixture-corrected"
-				await model.connect()
-			case .retry, .retryStorage:
-				#expect(try fixture.secrets.intervalsConnection()?.id == saved.id)
-				#expect(try fixture.secrets.intervalsConnection()?.credential == saved.credential)
+		case .profileRejected, .profileRequestRejected, .wellnessRejected:
+			#expect(summary.action == nil)
+			#expect(model.status.training.offersSignIn)
+			await model.trainingSettings.signIn()
+			try await model.waitForStatus {
+				guard case .connected(let summary, _) = $0.training else { return false }
+				return summary.today?.form == -7
 			}
+			#expect(model.connected?.notice == nil)
+			#expect(model.trainingSettings.receipt?.saveNotice?.key == Catalog.planViewEndedSaved)
+		case .profileUnavailable, .wellnessUnavailable:
+			#expect(!model.status.training.offersSignIn)
+			await model.performTrainingDisplay(try #require(summary.action))
+			#expect(try fixture.secrets.intervalsConnection()?.id == saved.id)
+			#expect(try fixture.secrets.intervalsConnection()?.credential == saved.credential)
 			try await model.waitForStatus {
 				guard case .connected(let summary, _) = $0.training else { return false }
 				return summary.today?.form == -7
@@ -94,7 +93,6 @@ struct OnboardingConnectionTests {
 		}
 		model.continueConnect()
 		#expect(model.route == .onboarding(.starter))
-		#expect(model.connectKey.isEmpty)
 	}
 
 	@Test func failedWriteKeepsThePreviousConnectionAvailableToContinue() async throws {
@@ -103,19 +101,18 @@ struct OnboardingConnectionTests {
 		let model = await harness.model(services)
 		await model.appear()
 		model.continueNotice()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			guard case .connected(let summary, _) = $0.training else { return false }
 			return summary.today?.fitness == 42
 		}
 		let previous = try #require(try fixture.secrets.intervalsConnection())
-		model.trainingSettings.edit()
-		model.connectKey = "fixture-rotated"
+		fixture.trainingPeer.signIn.next = .grants(
+			access: FixtureTrainingPeer.Key.rotatedA.secret)
 		try #require(fixture.secretBacking).failNextWrite = true
-		await model.connect()
+		await model.trainingSettings.signIn()
 		#expect(model.trainingSettings.receipt?.saveNotice?.key == Catalog.connectErrorNotSaved)
-		#expect(model.trainingSettings.isEditing)
+		#expect(model.trainingSettings.state == .viewing)
 		#expect(model.didConnect)
 		#expect(try fixture.secrets.intervalsConnection() == previous)
 		model.continueConnect()
@@ -139,13 +136,12 @@ struct OnboardingConnectionTests {
 		let model = await harness.model(services)
 		await model.appear()
 		model.continueNotice()
-		model.connectKey = "synthetic-first-key"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		let notice = try #require(model.trainingSettings.receipt?.saveNotice)
 		#expect(
 			notice.sentence(in: model.displayLocale) == "The connection wasn't saved. Try again.")
 		#expect(!model.didConnect)
-		#expect(model.trainingSettings.isEditing)
+		#expect(model.status.training.offersSignIn)
 		#expect(try services.fixture?.secrets.intervalsConnection() == nil)
 	}
 }

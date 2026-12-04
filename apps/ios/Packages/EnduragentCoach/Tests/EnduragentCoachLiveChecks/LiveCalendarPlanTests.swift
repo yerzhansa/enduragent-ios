@@ -7,6 +7,7 @@ import Testing
 
 @Suite struct LiveCalendarPlanTests {
 	static let today: CivilDate = "2026-10-16"
+	static let clock = FixedClock(now: "2026-10-16T12:00:00+02:00", timeZone: "Europe/Amsterdam")
 	static let key = "icu-live-calendar-test-key"
 
 	static func seeded(
@@ -34,7 +35,7 @@ import Testing
 			ledger: ledger,
 			sendRefused: { _ in refused },
 			dropNextAnswer: calendar.dropNextAnswer,
-			drain: drain ?? calendar.drainRequests)
+			drain: drain ?? calendar.drainRequests, clock: clock)
 	}
 
 	@Test func thePlanAddsARepeatRideAStrengthSessionAndOneEditPerFieldAfterToday() throws {

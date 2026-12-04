@@ -12,9 +12,7 @@ extension FixtureLaunchTests {
 		let intervals = try #require(services.fixture?.intervals)
 		let model = await model(services)
 		await model.agreeAndStartChatting()
-		model.trainingSettings.edit()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		try #require(model.didConnect)
 		model.draft.text = FirstWeekFixture.toolProgressDirective
 		await model.send()

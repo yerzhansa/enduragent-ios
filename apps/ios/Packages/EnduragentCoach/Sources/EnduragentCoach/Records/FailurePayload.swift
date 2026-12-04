@@ -52,6 +52,8 @@ struct FailurePayload: Codable {
 			return ("accessUnavailable", "secureStorageUnavailable")
 		case .accessUnavailable(.malformedStoredCredential(let slot)):
 			return ("accessUnavailable", Self.malformedPrefix + slot.rawValue)
+		case .accessUnavailable(.intervalsSignInRequired):
+			return ("accessUnavailable", "intervalsSignInRequired")
 		}
 	}
 
@@ -129,6 +131,8 @@ struct FailurePayload: Codable {
 			return .recordStorageUnavailable
 		case "secureStorageUnavailable":
 			return .secureStorageUnavailable
+		case "intervalsSignInRequired":
+			return .intervalsSignInRequired
 		case let stored? where stored.hasPrefix(Self.notConfiguredPrefix):
 			guard
 				let method = AccessMethod(

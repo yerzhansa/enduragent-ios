@@ -44,7 +44,7 @@ final class AccessNoticeProof: XCTestCase {
 		buy.tap()
 		TutorialHarness.wait(
 			app.navigationBars[CatalogPhrasebook(tag: .en).say(Catalog.creditsTitle)])
-		XCTAssertFalse(TutorialHarness.named(app, "connect.apiKey").exists)
+		XCTAssertFalse(TutorialHarness.named(app, "connect.signIn").exists)
 		TutorialHarness.attach(self, name: "access-not-configured-credits", app: app)
 	}
 

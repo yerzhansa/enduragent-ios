@@ -149,7 +149,13 @@ import Testing
 			"Secure storage is temporarily unavailable. Your conversation, History and memory are still here. Try again.",
 		"archive.savedForAnotherAthlete": "Saved for another intervals.icu athlete ({{id}})",
 		"settings.training.switchDetail":
-			"This key belongs to athlete {{new}}. Your conversation, History and memory stay saved for athlete {{current}} and are not used for athlete {{new}}. Switch to use this key?",
+			"You signed in as athlete {{new}}. Your conversation, History and memory stay saved for athlete {{current}} and are not used for athlete {{new}}. Switch athletes?",
+		"connect.disclosure.data":
+			"Enduragent reads your activities, wellness and athlete settings from intervals.icu. It adds or changes workouts on your calendar only when you approve them.",
+		"connect.disclosure.ai":
+			"To write your coach's replies, the training data each reply needs is sent to an AI model provider. Enduragent never trains AI models on your data.",
+		"connect.disclosure.revoke":
+			"Disconnect in Settings at any time to revoke Enduragent's access.",
 	]
 
 	private func issues(

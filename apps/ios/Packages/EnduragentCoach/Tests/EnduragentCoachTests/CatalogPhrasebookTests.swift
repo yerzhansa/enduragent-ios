@@ -8,9 +8,9 @@ import Testing
 		#expect(LanguageTag.en.phrasebook.say(Catalog.trainingPowerPercent) == "%#@value@%")
 	}
 
-	@Test func connectPlaceholderStaysTheEnglishApiKeyLabel() {
+	@Test func connectLabelAndPluralsReadInEnglish() {
 		let book = CatalogPhrasebook(tag: .en)
-		#expect(book.say(Catalog.onboardingConnectApiKey) == "intervals.icu API key")
+		#expect(book.say(Catalog.connectSignIn) == "Sign in with intervals.icu")
 		#expect(
 			book.say(Catalog.creditsBalance, count: 1, ["formattedCount": "1"]) == "1 credit")
 		#expect(

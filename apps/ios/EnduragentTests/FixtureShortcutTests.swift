@@ -86,9 +86,7 @@ extension FixtureLaunchTests {
 	private func connectedModel(_ services: AppServices) async -> ShellModel {
 		let model = await model(services)
 		await model.agreeAndStartChatting()
-		model.trainingSettings.edit()
-		model.connectKey = "fixture"
-		await model.connect()
+		await model.trainingSettings.signIn()
 		#expect(model.didConnect)
 		return model
 	}

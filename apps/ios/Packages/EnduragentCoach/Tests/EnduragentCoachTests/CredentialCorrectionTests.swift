@@ -26,23 +26,21 @@ import Testing
 			unavailable.training == .unavailable(.malformedStoredCredential(.intervalsConnection)))
 		#expect(unavailable.training.notice?.key == Catalog.connectErrorStorageMalformed)
 		#expect(await coach.changeTraining(.keep) == .kept(nil))
-		#expect(
-			await coach.changeTraining(.replace(apiKey: " \n ", athlete: .keyOwner))
-				== .refused(.blankConnection))
+		basis.signIn.next = .canceled
+		#expect(await coach.changeTraining(.signIn) == .kept(nil))
 		#expect(try backing.copy(account: CredentialSlot.intervalsConnection.rawValue) == malformed)
 		backing.failNextWrite = true
 		#expect(
-			await coach.changeTraining(.replace(apiKey: "other-athlete", athlete: .keyOwner))
+			await coach.signIn(as: "other-athlete", through: basis.signIn)
 				== .failedPreviousKept(.secureStorage(.secureStorageUnavailable), previous: nil))
 		#expect(try backing.copy(account: CredentialSlot.intervalsConnection.rawValue) == malformed)
-		let result = await coach.changeTraining(
-			.replace(apiKey: "other-athlete", athlete: .keyOwner))
+		let result = await coach.signIn(as: "other-athlete", through: basis.signIn)
 		guard case .replaced = result else {
 			Issue.record("The malformed connection was not corrected")
 			return
 		}
 		let saved = try #require(try secrets.intervalsConnection())
-		#expect(saved.credential == .apiKey("other-athlete"))
+		#expect(saved.credential == .oauth(access: "other-athlete"))
 		#expect(saved.resolvedAthlete?.rawValue == "i2002")
 		#expect(try secrets.creditsAccount() == credits)
 		basis.transport.respond = ScriptedReply.sequence([
@@ -55,9 +53,7 @@ import Testing
 		let data = try #require(try JSONValue.parse(reply.content).objectFields["data"])
 		#expect(data.objectFields["id"] == .string("i2002"))
 		#expect(data.objectFields["name"] == .string("Bo Lind"))
-		#expect(
-			try await coach.observedStatus().training.connectionActionTitle
-				== Catalog.settingsTrainingReplace)
+		#expect(!(try await coach.observedStatus().training.offersSignIn))
 	}
 
 	@Test(arguments: [false, true])
@@ -89,8 +85,7 @@ import Testing
 		let failedTurn = try #require(await coach.currentSnapshot(.main)?.turns.last)
 		backing.unavailable = false
 		if !unavailable {
-			_ = await coach.changeTraining(
-				.replace(apiKey: "synthetic-corrected-key", athlete: .keyOwner))
+			_ = await coach.signIn(as: "synthetic-corrected-key", through: basis.signIn)
 		}
 		await coach.lifecycle(.becameActive)
 		let recovered = try await coach.observedStatus()

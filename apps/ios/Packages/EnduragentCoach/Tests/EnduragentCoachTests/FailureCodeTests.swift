@@ -75,6 +75,7 @@ import Testing
 		case .headMoved: HeadMoved(current: .empty)
 		case .historyUnavailable: HistoryUnavailable.storageUnavailable
 		case .intervalsError: IntervalsError(code: "server_error", details: "busy", status: 503)
+		case .intervalsSignInFailure: IntervalsSignInFailure.denied
 		case .invalidWorkout: InvalidWorkout(message: "no steps")
 		case .memoryQueryFailure: MemoryQueryFailure(message: "no section")
 		case .modelCatalogIssue: ModelCatalogIssue.malformed

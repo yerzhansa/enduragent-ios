@@ -15,7 +15,7 @@ package let testAthlete: IntervalsAthleteID = {
 }()
 
 package let testConnection = IntervalsConnection(
-	id: ConnectionID(), credential: .apiKey("icu-test-key"), selection: .keyOwner,
+	id: ConnectionID(), credential: .oauth(access: "icu-test-key"), selection: .keyOwner,
 	resolvedAthlete: testAthlete)
 
 package let testDisplayLocale: DisplayLocaleResolver = { preference in

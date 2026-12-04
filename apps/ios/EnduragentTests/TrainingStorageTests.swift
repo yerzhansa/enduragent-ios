@@ -23,8 +23,7 @@ struct TrainingStorageTests {
 			if policy == .unlocked {
 				model.skipConnect()
 			} else {
-				model.connectKey = "fixture"
-				await model.connect()
+				await model.trainingSettings.signIn()
 				model.continueConnect()
 			}
 			await model.agreeAndStartChatting()
@@ -50,17 +49,16 @@ struct TrainingStorageTests {
 		switch policy {
 		case .unlocked:
 			#expect(notice.key == Catalog.connectMissing)
-			#expect(training.connectionActionTitle == Catalog.onboardingConnectAction)
+			#expect(training.offersSignIn)
+			#expect(!training.canDisconnect)
 			#expect(notice.actions == [.connectTraining])
-			reopened.trainingSettings.edit()
-			#expect(reopened.trainingSettings.key.isEmpty)
 		case .locked, .unavailable:
 			#expect(
 				notice.key
 					== (policy == .locked
 						? Catalog.connectErrorStorageLocked
 						: Catalog.connectErrorStorageUnavailable))
-			#expect(training.connectionActionTitle == nil)
+			#expect(!training.offersSignIn)
 			let retry = try #require(training.action)
 			#expect(retry == .retryStorage)
 			try #require(fixture.secretBacking).locked = false
@@ -74,7 +72,7 @@ struct TrainingStorageTests {
 			#expect(reopened.status.training.notice == nil)
 		case .malformedIntervals:
 			#expect(notice.key == Catalog.connectErrorStorageMalformed)
-			#expect(training.connectionActionTitle == Catalog.settingsTrainingReplace)
+			#expect(training.offersSignIn)
 			reopened.navigation.removeAll()
 			reopened.draft.text = "Read my training"
 			await reopened.send()
@@ -87,26 +85,62 @@ struct TrainingStorageTests {
 			await reopened.perform(try #require(result.notice?.actions.first))
 			#expect(reopened.route == .chat)
 			#expect(reopened.navigation == [.training])
-			#expect(reopened.trainingSettings.isEditing)
-			#expect(reopened.trainingSettings.key.isEmpty)
-			await reopened.trainingSettings.keep()
 			#expect(reopened.trainingSettings.state == .viewing)
 			#expect(reopened.status.training == training)
-			reopened.trainingSettings.edit()
-			reopened.trainingSettings.key = "fixture-corrected"
-			await reopened.trainingSettings.replace()
+			await reopened.trainingSettings.signIn()
 			try await reopened.waitForStatus {
 				guard case .connected(let summary, _) = $0.training else { return false }
 				return summary.today?.fitness == 42
 			}
 			#expect(
 				reopened.trainingSettings.receipt?.saveNotice?.key == Catalog.planViewEndedSaved)
-			#expect(reopened.trainingSettings.key.isEmpty)
-		case .empty, .nativeProof:
+		case .empty, .nativeProof, .oldIntervalsKey:
 			Issue.record("This matrix covers training storage, not missing model access")
 		}
 		#expect(reopened.route == .chat)
 		#expect(reopened.chat?.turns.first == turns.first)
 		#expect(!notice.sentence(in: reopened.displayLocale).contains("fixture-malformed-secret"))
+	}
+
+	@Test func anOldAPIKeyAsksForSignInAndSigningInKeepsTheConversation() async throws {
+		let services = try harness.services(keychain: .oldIntervalsKey)
+		let fixture = try #require(services.fixture)
+		let model = await harness.model(services)
+		await model.appear()
+		model.continueNotice()
+		model.skipConnect()
+		await model.agreeAndStartChatting()
+		try await harness.observed(model)
+		try await model.waitForStatus { $0.training == .unavailable(.intervalsSignInRequired) }
+		let training = model.status.training
+		#expect(training.notice?.key == Catalog.connectErrorSignInRequired)
+		#expect(training.offersSignIn)
+		#expect(training.canDisconnect)
+		model.draft.text = TutorialCopy.weekQuestion
+		await model.send()
+		let failed = try await harness.settledTurn(model)
+		guard case .failed(let result) = failed.state else {
+			Issue.record("A turn with the old API key did not ask for sign-in")
+			return
+		}
+		#expect(result.notice?.key == Catalog.connectErrorSignInRequired)
+		#expect(fixture.intervals.calls.isEmpty)
+		await model.perform(try #require(result.notice?.actions.first))
+		#expect(model.navigation == [.training])
+		await model.trainingSettings.signIn()
+		try await model.waitForStatus {
+			guard case .connected(let summary, _) = $0.training else { return false }
+			return summary.today?.fitness == 42
+		}
+		#expect(
+			try fixture.secrets.intervalsConnection()?.credential
+				== .oauth(access: FixtureTrainingPeer.Key.athleteA.secret))
+		#expect(fixture.trainingPeer.signIn.revoked.isEmpty)
+		model.navigation.removeAll()
+		model.draft.text = TutorialCopy.weekQuestion
+		await model.send()
+		let answered = try await harness.settledTurn(model, at: 1)
+		#expect(replyText(answered.state) == FirstWeekFixture.weekSummary)
+		#expect(model.chat?.turns.first?.id == failed.id)
 	}
 }

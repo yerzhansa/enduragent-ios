@@ -48,7 +48,6 @@ extension LiveCalendarRun {
 			return
 		}
 		guard let targets = await deskTargets() else { return }
-		let clock = SystemClock()
 		let connection = ConnectionID()
 		let account = TrainingAccount.intervals(connection: connection, athlete: athlete)
 		let records = Ledger(

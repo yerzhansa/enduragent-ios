@@ -528,15 +528,18 @@
     "training": {
       "section": "Treningsforbindelse",
       "title": "intervals.icu",
-      "replace": "Bytt nøkkel",
-      "keep": "Behold nåværende forbindelse",
       "disconnect": "Koble fra",
       "disconnectTitle": "Koble fra intervals.icu?",
-      "disconnectDetail": "Samtalen og historikken din er fortsatt tilgjengelige.",
+      "disconnectDetail": "Enduragents tilgang trekkes tilbake på intervals.icu. Samtalen og historikken din er fortsatt tilgjengelige.",
       "switchTitle": "Bruke en annen utøver?",
-      "switchDetail": "Denne nøkkelen tilhører utøver {{new}}. Samtalen, historikken og minnet ditt forblir lagret for utøver {{current}} og brukes ikke for utøver {{new}}. Bytte for å bruke denne nøkkelen?",
+      "switchDetail": "Du er logget på som utøver {{new}}. Samtalen, historikken og minnet ditt forblir lagret for utøver {{current}} og brukes ikke for utøver {{new}}. Bytte utøver?",
       "switch": "Bytt utøver",
-      "athlete": "Utøver {{id}}"
+      "athlete": "Utøver {{id}}",
+      "disconnected": {
+        "revoked": "Frakoblet. Enduragents tilgang er trukket tilbake på intervals.icu.",
+        "notRevoked": "Frakoblet på denne iPhonen, men Enduragent fikk ikke kontakt med intervals.icu for å trekke tilbake tilgangen. Du kan fortsatt trekke den tilbake på intervals.icu.",
+        "keyRemoved": "Frakoblet. Den gamle API-nøkkelen er fjernet fra denne iPhonen. Den fortsetter å virke på intervals.icu til du sletter den der."
+      }
     },
     "support": {
       "title": "Brukerstøtte"
@@ -2668,7 +2671,7 @@
       "refused": "Ingenting ble endret — {{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}} avviste forespørselen — sjekk tilkoblingen eller API-nøkkelen din for {{service}}.",
+      "intervalsCredentials": "{{service}} avviste forespørselen. Logg på med {{service}} igjen i Innstillinger.",
       "intervalsTransient": "Jeg fikk ikke kontakt med {{service}} akkurat nå — prøv igjen om litt.",
       "noConnection": "Ingen tilkobling. Meldingen din er tatt vare på. Prøv igjen når du er på nett.",
       "providerCredentials": "Modellleverandøren avviste API-nøkkelen — sjekk tilgangsopplysningene dine hos leverandøren.",
@@ -3033,7 +3036,6 @@
   "onboarding": {
     "connect": {
       "action": "Koble til",
-      "apiKey": "intervals.icu API-nøkkel",
       "fatigue": "Tretthet {{value}}",
       "fitness": "Kondisjon {{value}}",
       "form": "Form {{value}}",
@@ -3073,27 +3075,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icu godtok ikke den nøkkelen.",
-      "blank": "Skriv inn en intervals.icu API-nøkkel. Din nåværende tilkobling er uendret.",
-      "notSaved": "Erstatningen ble ikke lagret. Din tidligere tilkobling er uendret. Prøv igjen.",
+      "rejected": "intervals.icu godtar ikke lenger påloggingen. Logg på igjen for å fortsette synkroniseringen.",
+      "notSaved": "Påloggingen ble ikke lagret på denne iPhonen. Prøv igjen.",
       "profileUnavailable": "Utøverprofilen din er midlertidig utilgjengelig. Prøv igjen.",
-      "wellnessRejected": "intervals.icu tillot ikke lesing av dagens velværedata. Kontroller tilkoblingen din.",
+      "wellnessRejected": "intervals.icu tillot ikke lesing av dagens velværedata. Logg på igjen for å tillate det.",
       "wellnessUnavailable": "Dagens velværedata er midlertidig utilgjengelige. Prøv igjen.",
-      "blankConnection": "Skriv inn en intervals.icu-API-nøkkel.",
       "connectionNotSaved": "Tilkoblingen ble ikke lagret. Prøv igjen.",
       "storageLocked": "Lås opp iPhone for å lese intervals.icu-tilkoblingen din. Prøv deretter igjen.",
       "storageUnavailable": "intervals.icu-tilkoblingen din er midlertidig utilgjengelig fordi sikker lagring ikke kunne leses. Prøv igjen.",
-      "storageMalformed": "Den lagrede intervals.icu-tilkoblingen kunne ikke leses. Bytt nøkkelen for å koble til igjen."
+      "storageMalformed": "Den lagrede intervals.icu-tilkoblingen kunne ikke leses. Logg på igjen for å koble til.",
+      "signInRequired": "intervals.icu krever nå at du logger på. Den gamle API-nøkkelen brukes ikke lenger. Samtalen, historikken og minnet ditt forblir lagret.",
+      "signInDenied": "Tilgang ble ikke tillatt på intervals.icu. Ingenting ble lagret.",
+      "signInFailed": "Påloggingen med intervals.icu ble ikke fullført. Ingenting ble lagret. Prøv igjen.",
+      "signInUnreachable": "Enduragent kunne ikke nå intervals.icu for å fullføre påloggingen. Sjekk tilkoblingen, og prøv deretter igjen."
     },
     "wellness": {
       "empty": "Ingen velværedata for i dag.",
       "waiting": "Leser dagens velværedata…"
     },
-    "review": "Kontroller tilkobling",
     "profile": {
       "waiting": "Leser utøverprofil…"
     },
-    "missing": "intervals.icu er ikke tilkoblet. Koble til for å legge treningsøkter i kalenderen."
+    "missing": "intervals.icu er ikke tilkoblet. Koble til for å legge treningsøkter i kalenderen.",
+    "signIn": "Logg på med intervals.icu",
+    "disclosure": {
+      "data": "Enduragent leser aktivitetene, velværedataene og utøverinnstillingene dine fra intervals.icu. Den legger bare til eller endrer treningsøkter i kalenderen din når du godkjenner dem.",
+      "ai": "For å skrive trenerens svar sendes treningsdataene som hvert svar trenger, til en leverandør av KI-modeller. Enduragent trener aldri KI-modeller på dataene dine.",
+      "revoke": "Koble fra i Innstillinger når som helst for å trekke tilbake Enduragents tilgang."
+    }
   },
   "workouts": {
     "blocked": {

@@ -1,11 +1,10 @@
+import EnduragentCoach
 import XCTest
 
 @MainActor
 enum TrainingSettingsProofScreen {
-	static let blank = "Enter an intervals.icu API key. Your current connection is unchanged."
-	static let notSaved =
-		"The replacement wasn't saved. Your previous connection is unchanged. Try again."
 	static let missing = "intervals.icu is not connected. Connect to add workouts to your calendar."
+	static let english = CatalogPhrasebook(tag: .en)
 
 	static func connectLater(_ test: XCTestCase) {
 		let app = launch(connected: false)
@@ -14,7 +13,7 @@ enum TrainingSettingsProofScreen {
 		TutorialHarness.returnToChat(app)
 		TutorialHarness.openCredentials(app)
 		capture(test, app, name: "connect-later-before")
-		replace(app, with: "fixture")
+		signIn(app)
 		assertAda(app)
 		capture(test, app, name: "connect-later-saved")
 		let account = TutorialHarness.connectedAccount(app)
@@ -22,11 +21,6 @@ enum TrainingSettingsProofScreen {
 		TutorialHarness.waitForLabel(app, TutorialHarness.weekQuestion)
 		TutorialHarness.openCredentials(app)
 		XCTAssertEqual(TutorialHarness.connectedAccount(app), account)
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app)
-		TutorialHarness.type(app, "abandoned-key", into: "training.apiKey")
-		TutorialHarness.named(app, "training.cancel").tap()
-		TutorialHarness.wait(TutorialHarness.named(app, "training.edit"))
 		TutorialHarness.returnToChat(app)
 		TutorialHarness.exchange(app, TutorialHarness.remember)
 		TutorialHarness.waitForLabel(app, TutorialHarness.rememberReply)
@@ -38,107 +32,107 @@ enum TrainingSettingsProofScreen {
 		TutorialHarness.returnToChat(app)
 	}
 
-	static func transaction(_ test: XCTestCase) {
-		let app = launch()
+	static func deniedSignIn(_ test: XCTestCase) throws {
+		let app = launchWithOldKey(store: .fresh, signIn: .denied)
 		TutorialHarness.openCredentials(app)
-		assertAda(app)
-		let account = TutorialHarness.connectedAccount(app)
-		TutorialHarness.named(app, "training.keep").tap()
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app)
-		TutorialHarness.named(app, "training.save").tap()
-		TutorialHarness.waitForIdentifier(app, "training.saved", reading: blank)
-		capture(test, app, name: "replacement-blank")
-		TutorialHarness.type(app, "abandoned-key", into: "training.apiKey")
-		TutorialHarness.named(app, "training.cancel").tap()
-		TutorialHarness.wait(TutorialHarness.named(app, "training.edit"))
-		XCTAssertEqual(TutorialHarness.connectedAccount(app), account)
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app)
-		TutorialHarness.named(app, "training.cancel").tap()
-		TutorialHarness.returnToChat(app)
-		TutorialHarness.exchange(app, TutorialHarness.weekQuestion)
-		XCTAssertEqual(TutorialHarness.lastClaimAccount(app), account)
-		capture(test, app, name: "replacement-cancel-records")
-		TutorialHarness.returnToChat(app)
+		assertSignInRequired(app)
+		signIn(app, saved: false)
+		TutorialHarness.waitForIdentifier(
+			app, "training.saved", reading: english.say(Catalog.connectErrorSignInDenied))
+		assertSignInRequired(app)
+		XCTAssertFalse(TutorialHarness.named(app, "training.athlete").exists)
+		capture(test, app, name: "sign-in-denied")
+		let receipt = try TutorialHarness.trainingReceipt(app)
+		XCTAssertEqual(receipt.signIns, 1)
+		XCTAssertEqual(receipt.revoked, [])
 	}
 
-	static func failedWrite(_ test: XCTestCase) {
-		let app = launch()
+	static func legacyKey(_ test: XCTestCase) throws {
+		let app = launchWithOldKey(store: .completedBeforeUpgrade, signIn: .athleteA)
+		let note = TutorialHarness.named(app, "chat.note")
+		TutorialHarness.wait(note)
+		let conversation = note.label
+		XCTAssertTrue(conversation.contains("Endurance with tempo"), conversation)
 		TutorialHarness.openCredentials(app)
-		let account = TutorialHarness.connectedAccount(app)
-		TutorialHarness.returnToChat(app)
-		TutorialHarness.fixtureControl(app, "fixture.failCredentialWrite")
-		TutorialHarness.openCredentials(app)
-		replace(app, with: "fixture-rotated", saved: false)
-		TutorialHarness.waitForIdentifier(app, "training.saved", reading: notSaved)
+		assertSignInRequired(app)
+		XCTAssertFalse(TutorialHarness.named(app, "training.athlete").exists)
+		capture(test, app, name: "legacy-key-sign-in-required")
+		signIn(app)
 		assertAda(app)
-		capture(test, app, name: "replacement-not-saved")
+		TutorialHarness.wait(TutorialHarness.named(app, "training.notice"), until: .absent)
+		TutorialHarness.wait(TutorialHarness.named(app, "training.signIn"), until: .absent)
+		capture(test, app, name: "legacy-key-signed-in")
 		TutorialHarness.returnToChat(app)
-		TutorialHarness.exchange(app, TutorialHarness.weekQuestion)
-		XCTAssertEqual(TutorialHarness.lastClaimAccount(app), account)
-		capture(test, app, name: "replacement-not-saved-records")
-		TutorialHarness.returnToChat(app)
+		TutorialHarness.waitForIdentifier(app, "chat.note", reading: conversation)
+		TutorialHarness.exchange(app, "fixture:training-data")
+		TutorialHarness.waitForLabel(app, "I can read Ada Kovač's training profile and calendar.")
+		capture(test, app, name: "legacy-key-conversation-kept")
+		XCTAssertEqual(try TutorialHarness.trainingReceipt(app).signIns, 1)
 	}
 
-	static func rotation(_ test: XCTestCase) {
-		let app = launch()
-		TutorialHarness.exchange(app, TutorialHarness.workout)
-		TutorialHarness.wait(TutorialHarness.named(app, "chat.preview.add"))
+	static func sameAthlete(_ test: XCTestCase) {
+		let app = launchWithOldKey(store: .unknownWriteBeforeUpgrade, signIn: .athleteA)
+		TutorialHarness.waitForLabel(app, "Workout review")
+		ReviewCardScreen.assertButtons(app, .checkAgainOrCancel)
+		capture(test, app, name: "same-athlete-review-before")
 		TutorialHarness.openCredentials(app)
-		let before = TutorialHarness.connectedAccount(app)
-		replace(app, with: "fixture-rotated")
+		assertSignInRequired(app)
+		signIn(app)
+		XCTAssertFalse(app.alerts.firstMatch.exists)
 		assertAda(app)
 		capture(test, app, name: "same-athlete-saved")
-		let after = TutorialHarness.connectedAccount(app)
-		XCTAssertNotEqual(after, before)
-		XCTAssertTrue(after.hasSuffix(":i1001"))
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app)
-		TutorialHarness.named(app, "training.cancel").tap()
 		TutorialHarness.returnToChat(app)
-		let add = TutorialHarness.named(app, "chat.preview.add")
-		TutorialHarness.wait(add, until: .enabled)
-		add.tap()
+		checkAgain(app)
+		ReviewCardScreen.assertButtons(app, .approveOrCancel)
+		TutorialHarness.named(app, "chat.preview.add").tap()
 		TutorialHarness.waitForLabel(app, TutorialHarness.done)
 		capture(test, app, name: "same-athlete-added")
 	}
 
-	static func differentAthlete(_ test: XCTestCase) {
-		let app = launch()
-		TutorialHarness.exchange(app, TutorialHarness.workout)
-		TutorialHarness.wait(TutorialHarness.named(app, "chat.preview.add"), until: .enabled)
+	static func differentAthlete(_ test: XCTestCase) throws {
+		let app = launchWithOldKey(store: .unknownWriteBeforeUpgrade, signIn: .athleteB)
+		TutorialHarness.waitForLabel(app, "Workout review")
 		TutorialHarness.openCredentials(app)
-		let before = TutorialHarness.connectedAccount(app)
-		replace(app, with: "other-athlete", saved: false)
+		assertSignInRequired(app)
+		signIn(app, saved: false)
 		let alert = app.alerts.firstMatch
 		TutorialHarness.wait(alert)
-		XCTAssertTrue(alert.staticTexts["Use another athlete?"].exists)
+		XCTAssertTrue(
+			alert.staticTexts[english.say(Catalog.settingsTrainingSwitchTitle)].exists)
+		let detail = english.say(
+			Catalog.settingsTrainingSwitchDetail, ["current": "i1001", "new": "i2002"])
+		XCTAssertTrue(
+			alert.staticTexts.matching(NSPredicate(format: "label == %@", detail)).firstMatch
+				.exists, detail)
 		capture(test, app, name: "different-athlete-confirmation")
-		alert.buttons["Cancel"].tap()
+		alert.buttons[english.say(Catalog.commonCancel)].tap()
 		TutorialHarness.wait(alert, until: .absent)
-		XCTAssertEqual(TutorialHarness.connectedAccount(app), before)
-		assertAda(app)
-		replace(app, with: "other-athlete", saved: false)
+		assertSignInRequired(app)
+		XCTAssertFalse(TutorialHarness.named(app, "training.athlete").exists)
+		let canceled = try TutorialHarness.trainingReceipt(app)
+		XCTAssertEqual(canceled.revoked, ["athleteB"])
+		TutorialHarness.openCredentials(app)
+		signIn(app, saved: false)
 		TutorialHarness.wait(alert)
-		alert.buttons["Switch athlete"].tap()
+		alert.buttons[english.say(Catalog.settingsTrainingSwitch)].tap()
 		TutorialHarness.waitForIdentifier(app, "training.athlete", reading: "Bo Lind")
-		TutorialHarness.waitForIdentifier(app, "training.saved", reading: "Saved")
+		TutorialHarness.waitForIdentifier(
+			app, "training.saved", reading: english.say(Catalog.planViewEndedSaved))
 		capture(test, app, name: "different-athlete-saved")
-		TutorialHarness.returnToChat(app)
-		let add = TutorialHarness.named(app, "chat.preview.add")
-		TutorialHarness.wait(add, until: .hittable)
-		add.tap()
+		XCTAssertEqual(try TutorialHarness.trainingReceipt(app).key, "athleteB")
+		checkAgain(app)
+		TutorialHarness.wait(TutorialHarness.named(app, "chat.preview.cancel"), until: .enabled)
+		ReviewCardScreen.assertButtons(app, .checkAgainOrCancel)
 		TutorialHarness.waitForIdentifier(
 			app, "chat.review.notice",
-			reading:
-				"This workout was prepared for a different intervals.icu athlete. Ask me again to prepare it for the connected athlete."
-		)
-		ReviewCardScreen.assertButtons(app, .cancelOnly)
+			reading: english.say(Catalog.workoutsUnconfirmed, ["service": "intervals.icu"]))
 		capture(test, app, name: "different-athlete-old-review")
+		let checked = try TutorialHarness.trainingReceipt(app)
+		XCTAssertEqual(checked.athleteBCalendarCalls, 0)
+		XCTAssertEqual(checked.athleteBWrites, 0)
 	}
 
-	static func disconnect(_ test: XCTestCase) {
+	static func disconnect(_ test: XCTestCase) throws {
 		let app = launch()
 		TutorialHarness.exchange(app, TutorialHarness.weekQuestion)
 		TutorialHarness.startNewConversation(app)
@@ -151,14 +145,18 @@ enum TrainingSettingsProofScreen {
 		alert.buttons["Cancel"].tap()
 		TutorialHarness.wait(alert, until: .absent)
 		assertAda(app)
-		TutorialHarness.named(app, "training.disconnect").tap()
-		TutorialHarness.wait(alert)
-		alert.buttons["Disconnect"].tap()
+		confirmDisconnect(app)
+		TutorialHarness.waitForIdentifier(
+			app, "training.saved",
+			reading: english.say(Catalog.settingsTrainingDisconnectedRevoked))
 		TutorialHarness.waitForIdentifier(app, "training.notice", reading: missing)
-		TutorialHarness.wait(TutorialHarness.named(app, "training.edit"))
+		TutorialHarness.wait(TutorialHarness.named(app, "training.signIn"))
 		XCTAssertFalse(TutorialHarness.named(app, "training.athlete").exists)
+		XCTAssertFalse(TutorialHarness.named(app, "training.disconnect").exists)
 		capture(test, app, name: "disconnected-connect-offered")
-		TutorialHarness.returnToChat(app)
+		let receipt = try TutorialHarness.trainingReceipt(app)
+		XCTAssertEqual(receipt.key, "deleted")
+		XCTAssertEqual(receipt.revoked, ["athleteA"])
 		TutorialHarness.waitForLabel(app, TutorialHarness.rememberReply)
 		TutorialHarness.openHistory(app)
 		let row = TutorialHarness.historyRows(app).firstMatch
@@ -173,6 +171,23 @@ enum TrainingSettingsProofScreen {
 		TutorialHarness.returnToChat(app)
 	}
 
+	static func disconnectOffline(_ test: XCTestCase) throws {
+		let app = XCUIApplication()
+		TutorialHarness.launch(app, arguments: FixtureArguments(revocation: .offline))
+		TutorialHarness.completeOnboarding(app)
+		TutorialHarness.openCredentials(app)
+		confirmDisconnect(app)
+		TutorialHarness.waitForIdentifier(
+			app, "training.saved",
+			reading: english.say(Catalog.settingsTrainingDisconnectedNotRevoked))
+		TutorialHarness.wait(TutorialHarness.named(app, "training.signIn"))
+		XCTAssertFalse(TutorialHarness.named(app, "training.athlete").exists)
+		capture(test, app, name: "disconnected-not-revoked")
+		let receipt = try TutorialHarness.trainingReceipt(app)
+		XCTAssertEqual(receipt.key, "deleted")
+		XCTAssertEqual(receipt.revoked, [])
+	}
+
 	private static func launch(connected: Bool = true) -> XCUIApplication {
 		let app = XCUIApplication()
 		TutorialHarness.launch(app)
@@ -184,19 +199,48 @@ enum TrainingSettingsProofScreen {
 		return app
 	}
 
-	private static func replace(_ app: XCUIApplication, with key: String, saved: Bool = true) {
-		TutorialHarness.named(app, "training.edit").tap()
-		assertEmptyKey(app)
-		TutorialHarness.type(app, key, into: "training.apiKey")
-		TutorialHarness.named(app, "training.save").tap()
-		if saved { TutorialHarness.waitForIdentifier(app, "training.saved", reading: "Saved") }
+	private static func launchWithOldKey(
+		store: FixtureStorePolicy, signIn: FixtureSignInOutcome
+	) -> XCUIApplication {
+		let app = XCUIApplication()
+		TutorialHarness.launch(
+			app,
+			arguments: FixtureArguments(
+				store: store, keychain: .oldIntervalsKey, onboarded: true, signIn: signIn))
+		TutorialHarness.agreeToProviderConsent(app)
+		return app
 	}
 
-	private static func assertEmptyKey(_ app: XCUIApplication) {
-		let key = app.secureTextFields["training.apiKey"]
-		TutorialHarness.wait(key, until: .hittable)
-		XCTAssertEqual(key.value as? String, key.placeholderValue)
-		XCTAssertEqual(key.placeholderValue, "intervals.icu API key")
+	static func signIn(_ app: XCUIApplication, saved: Bool = true) {
+		let signIn = TutorialHarness.named(app, "training.signIn")
+		TutorialHarness.scroll(app, to: signIn)
+		signIn.tap()
+		if saved {
+			TutorialHarness.waitForIdentifier(
+				app, "training.saved", reading: english.say(Catalog.planViewEndedSaved))
+		}
+	}
+
+	private static func checkAgain(_ app: XCUIApplication) {
+		let checkAgain = TutorialHarness.named(app, "chat.preview.checkAgain")
+		TutorialHarness.wait(checkAgain, until: .hittable)
+		checkAgain.tap()
+	}
+
+	private static func confirmDisconnect(_ app: XCUIApplication) {
+		let disconnect = TutorialHarness.named(app, "training.disconnect")
+		TutorialHarness.scroll(app, to: disconnect)
+		disconnect.tap()
+		let alert = app.alerts.firstMatch
+		TutorialHarness.wait(alert)
+		alert.buttons[english.say(Catalog.settingsTrainingDisconnect)].tap()
+		TutorialHarness.wait(alert, until: .absent)
+	}
+
+	static func assertSignInRequired(_ app: XCUIApplication) {
+		TutorialHarness.waitForIdentifier(
+			app, "training.notice", reading: english.say(Catalog.connectErrorSignInRequired))
+		TutorialHarness.wait(TutorialHarness.named(app, "training.signIn"))
 	}
 
 	private static func assertAda(_ app: XCUIApplication) {

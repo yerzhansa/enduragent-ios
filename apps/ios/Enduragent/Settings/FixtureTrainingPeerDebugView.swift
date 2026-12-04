@@ -8,20 +8,26 @@
 		@State private var failure: String?
 
 		var body: some View {
-			Button("Peer replaces with athlete A") { replace(.athleteA) }
+			Button("Peer signs in as athlete A") { replace(.athleteA) }
 				.accessibilityIdentifier("fixture.peerA")
-			Button("Peer replaces with athlete B") { replace(.athleteB) }
+			Button("Peer signs in as athlete B") { replace(.athleteB) }
 				.accessibilityIdentifier("fixture.switchAthlete")
-			Button("Peer rotates athlete A's key") { replace(.rotatedA) }
+			Button("Peer signs in again as athlete A") { replace(.rotatedA) }
 				.accessibilityIdentifier("fixture.peerRotateA")
-			Button("Peer replaces with rejected key") { replace(.rejected) }
+			Button("Peer saves a rejected token") { replace(.rejected) }
 				.accessibilityIdentifier("fixture.peerReject")
-			Button("Peer replaces with unavailable identity") { replace(.unavailable) }
+			Button("Peer saves a token without an identity") { replace(.unavailable) }
 				.accessibilityIdentifier("fixture.peerUnavailable")
-			Button("Peer deletes training key") {
+			Button("Peer deletes the training connection") {
 				do { try peer.delete() } catch { failure = String(describing: error) }
 			}
 			.accessibilityIdentifier("fixture.peerDelete")
+			ForEach(FixtureSignInOutcome.allCases, id: \.self) { outcome in
+				Button("Next sign-in: \(outcome.rawValue)") { peer.signIn.next = outcome.outcome }
+					.accessibilityIdentifier("fixture.nextSignIn.\(outcome.rawValue)")
+			}
+			Button("Revocation goes offline") { peer.signIn.revocation = .offline }
+				.accessibilityIdentifier("fixture.revocationOffline")
 			Button("Hold next athlete A profile read") { peer.holdNextProfile() }
 				.accessibilityIdentifier("fixture.peerHoldProfile")
 			Button("Release held profile read") { Task { await peer.releaseProfile() } }

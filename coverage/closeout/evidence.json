@@ -14,10 +14,10 @@
 			{"test": {"file": "apps/ios/EnduragentTests/TrainingSettingsTests.swift", "function": "persistenceAndCancelledReplacementKeepConversationHistoryAndPreferences"}},
 			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/ConnectLaterTests.swift", "function": "unofferedTrainingToolsThenSavedKeyOwnerReachTheModel"}},
 			{"test": {"file": "apps/ios/EnduragentUITests/ConnectIntervalsProofs.swift", "class": "ConnectIntervalsProof", "method": "testConnectIntervals"}},
-			{"test": {"file": "apps/ios/EnduragentUITests/ConnectIntervalsProofs.swift", "class": "ConnectIntervalsProof", "method": "testConnectLaterWithLatinKeyboard"}}
+			{"test": {"file": "apps/ios/EnduragentUITests/ConnectIntervalsProofs.swift", "class": "ConnectIntervalsProof", "method": "testSignInLaterFromSettings"}}
 		],
 		"B02.02": [
-			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/ConnectionResultTests.swift", "function": "blankAndFailedWriteHaveSeparateSaveGuidanceAndKeepConnection"}},
+			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/ConnectionResultTests.swift", "function": "deniedSignInAndFailedWriteHaveSeparateSaveGuidanceAndKeepConnection"}},
 			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/ConnectionResultTests.swift", "function": "networkProfileFailureRecoversUsingSavedKeyAndID"}},
 			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/ConnectionResultTests.swift", "function": "wellnessRetryReadsOnlyWellnessAndRetainsAthlete"}},
 			{"test": {"file": "apps/ios/EnduragentTests/TrainingSettingsTests.swift", "function": "savedDisplayFailuresHaveCorrectionAndRetryRoutes"}}
@@ -369,7 +369,7 @@
 		"G08": [
 			{"test": {"file": "apps/ios/EnduragentUITests/SessionProofs.swift", "class": "LanguagePickerProof", "method": "testLanguagePickerFromSettings"}},
 			{"test": {"file": "apps/ios/EnduragentUITests/SessionProofs.swift", "class": "AutomaticFrenchPhoneProof", "method": "testAutomaticFromSettings"}},
-			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/CredentialVaultTests.swift", "function": "blankReplacementKeepsTheWorkingKey"}},
+			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/CredentialVaultTests.swift", "function": "canceledSignInKeepsTheWorkingConnectionWithoutAnExchange"}},
 			{"test": {"file": "apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/BillingIdentityTests.swift", "function": "creditsExhaustionPreservesSavedConversationAndMemory"}},
 			{"phone": {"session": "closeout", "step": "closeout/language"}}
 		],

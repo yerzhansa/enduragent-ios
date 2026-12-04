@@ -21,7 +21,7 @@ public final class NativeKeychainProof: Sendable {
 			$0.append(
 				BindingReceipt(
 					credentialMatches: FixtureTrainingPeer.Key.allCases.contains {
-						credential == .apiKey($0.secret)
+						credential == .oauth(access: $0.secret)
 					},
 					keyOwner: selection == .keyOwner))
 		}

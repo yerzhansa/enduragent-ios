@@ -528,15 +528,18 @@
     "training": {
       "section": "Trainingsverbinding",
       "title": "intervals.icu",
-      "replace": "Sleutel vervangen",
-      "keep": "Huidige verbinding behouden",
       "disconnect": "Verbinding verbreken",
       "disconnectTitle": "Verbinding met intervals.icu verbreken?",
-      "disconnectDetail": "Je gesprek en geschiedenis blijven beschikbaar.",
+      "disconnectDetail": "De toegang van Enduragent wordt ingetrokken op intervals.icu. Je gesprek en geschiedenis blijven beschikbaar.",
       "switchTitle": "Een andere atleet gebruiken?",
-      "switchDetail": "Deze sleutel hoort bij atleet {{new}}. Je gesprek, geschiedenis en geheugen blijven opgeslagen voor atleet {{current}} en worden niet gebruikt voor atleet {{new}}. Wisselen om deze sleutel te gebruiken?",
+      "switchDetail": "Je bent aangemeld als atleet {{new}}. Je gesprek, geschiedenis en geheugen blijven opgeslagen voor atleet {{current}} en worden niet gebruikt voor atleet {{new}}. Van atleet wisselen?",
       "switch": "Atleet wisselen",
-      "athlete": "Atleet {{id}}"
+      "athlete": "Atleet {{id}}",
+      "disconnected": {
+        "revoked": "Verbinding verbroken. De toegang van Enduragent is ingetrokken op intervals.icu.",
+        "notRevoked": "Verbinding verbroken op deze iPhone, maar Enduragent kon intervals.icu niet bereiken om de toegang in te trekken. Je kunt de toegang nog steeds intrekken op intervals.icu.",
+        "keyRemoved": "Verbinding verbroken. De oude API-sleutel is verwijderd van deze iPhone. Hij blijft werken op intervals.icu totdat je hem daar verwijdert."
+      }
     },
     "support": {
       "title": "Ondersteuning"
@@ -2826,7 +2829,7 @@
       "refused": "Er is niets gewijzigd. {{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}} heeft het verzoek geweigerd. Controleer je verbinding met {{service}} of je API-sleutel.",
+      "intervalsCredentials": "{{service}} heeft het verzoek geweigerd. Meld je opnieuw aan met {{service}} in Instellingen.",
       "intervalsTransient": "Ik kon {{service}} nu niet bereiken. Probeer het zo opnieuw.",
       "noConnection": "Geen verbinding. Je bericht blijft bewaard. Probeer het opnieuw wanneer je online bent.",
       "providerCredentials": "De modelaanbieder heeft de API-sleutel geweigerd. Controleer je toegangsgegevens voor de aanbieder.",
@@ -3033,7 +3036,6 @@
   "onboarding": {
     "connect": {
       "action": "Verbinden",
-      "apiKey": "intervals.icu API-sleutel",
       "fatigue": "Vermoeidheid {{value}}",
       "fitness": "Conditie {{value}}",
       "form": "Vorm {{value}}",
@@ -3073,27 +3075,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icu heeft die sleutel niet geaccepteerd.",
-      "blank": "Voer een intervals.icu API-sleutel in. Je huidige verbinding is ongewijzigd.",
-      "notSaved": "De vervanging is niet opgeslagen. Je vorige verbinding is ongewijzigd. Probeer opnieuw.",
+      "rejected": "intervals.icu accepteert de aanmelding niet meer. Meld je opnieuw aan om te blijven synchroniseren.",
+      "notSaved": "De aanmelding is niet opgeslagen op deze iPhone. Probeer het opnieuw.",
       "profileUnavailable": "Je atletenprofiel is tijdelijk niet beschikbaar. Probeer opnieuw.",
-      "wellnessRejected": "intervals.icu stond het lezen van de wellnessgegevens van vandaag niet toe. Controleer je verbinding.",
+      "wellnessRejected": "intervals.icu stond het lezen van de wellnessgegevens van vandaag niet toe. Meld je opnieuw aan om het toe te staan.",
       "wellnessUnavailable": "De wellnessgegevens van vandaag zijn tijdelijk niet beschikbaar. Probeer opnieuw.",
-      "blankConnection": "Voer een intervals.icu-API-sleutel in.",
       "connectionNotSaved": "De verbinding is niet opgeslagen. Probeer het opnieuw.",
       "storageLocked": "Ontgrendel je iPhone om je intervals.icu-verbinding te lezen. Probeer het daarna opnieuw.",
       "storageUnavailable": "Je intervals.icu-verbinding is tijdelijk niet beschikbaar omdat de beveiligde opslag niet kon worden gelezen. Probeer het opnieuw.",
-      "storageMalformed": "De opgeslagen intervals.icu-verbinding kon niet worden gelezen. Vervang de sleutel om opnieuw te verbinden."
+      "storageMalformed": "De opgeslagen intervals.icu-verbinding kon niet worden gelezen. Meld je opnieuw aan om verbinding te maken.",
+      "signInRequired": "intervals.icu vraagt je nu om je aan te melden. De oude API-sleutel wordt niet meer gebruikt. Je gesprek, geschiedenis en geheugen blijven opgeslagen.",
+      "signInDenied": "Toegang is niet toegestaan op intervals.icu. Er is niets opgeslagen.",
+      "signInFailed": "Het aanmelden met intervals.icu is niet voltooid. Er is niets opgeslagen. Probeer het opnieuw.",
+      "signInUnreachable": "Enduragent kon intervals.icu niet bereiken om het aanmelden af te ronden. Controleer je verbinding en probeer het daarna opnieuw."
     },
     "wellness": {
       "empty": "Geen wellnessgegevens voor vandaag.",
       "waiting": "Wellnessgegevens van vandaag lezen…"
     },
-    "review": "Verbinding controleren",
     "profile": {
       "waiting": "Atletenprofiel lezen…"
     },
-    "missing": "intervals.icu is niet verbonden. Maak verbinding om trainingen aan je kalender toe te voegen."
+    "missing": "intervals.icu is niet verbonden. Maak verbinding om trainingen aan je kalender toe te voegen.",
+    "signIn": "Aanmelden met intervals.icu",
+    "disclosure": {
+      "data": "Enduragent leest je activiteiten, wellnessgegevens en atleetinstellingen uit intervals.icu. Het voegt alleen trainingen aan je kalender toe of wijzigt ze als je ze goedkeurt.",
+      "ai": "Om de antwoorden van je coach te schrijven, worden de trainingsgegevens die elk antwoord nodig heeft naar een aanbieder van AI-modellen gestuurd. Enduragent traint nooit AI-modellen met je gegevens.",
+      "revoke": "Verbreek op elk moment de verbinding in Instellingen om de toegang van Enduragent in te trekken."
+    }
   },
   "workouts": {
     "blocked": {

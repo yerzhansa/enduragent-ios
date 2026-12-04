@@ -42,8 +42,6 @@ extension ProviderFailure {
 	]
 
 	package init(status: Int, headers: [String: String], body: String) {
-		let header = Dictionary(
-			headers.map { ($0.key.lowercased(), $0.value) }, uniquingKeysWith: { _, last in last })
 		switch status {
 		case 400:
 			let lowered = body.lowercased()
@@ -59,9 +57,9 @@ extension ProviderFailure {
 		case 408:
 			self = .timeout(.request)
 		case 429:
-			self = .rateLimited(retryAfter: Self.retryAfter(header))
+			self = .rateLimited(retryAfter: RetryAfter.duration(in: headers))
 		case 500...599:
-			self = .serverError(status: status, retryAfter: Self.retryAfter(header))
+			self = .serverError(status: status, retryAfter: RetryAfter.duration(in: headers))
 		case 400...499:
 			self = .invalidRequest
 		default:
@@ -77,21 +75,5 @@ extension ProviderFailure {
 		} else {
 			self = .network(ConnectionLoss(error))
 		}
-	}
-
-	private static func retryAfter(_ headers: [String: String]) -> Duration? {
-		if let milliseconds = leadingInteger(headers["retry-after-ms"]), milliseconds > 0 {
-			return .milliseconds(milliseconds)
-		}
-		if let seconds = leadingInteger(headers["retry-after"]), seconds > 0 {
-			return .seconds(seconds)
-		}
-		return nil
-	}
-
-	private static func leadingInteger(_ raw: String?) -> Int? {
-		guard let raw else { return nil }
-		let digits = raw.trimmingCharacters(in: .whitespaces).prefix { $0.isASCII && $0.isNumber }
-		return Int(digits)
 	}
 }

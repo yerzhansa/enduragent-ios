@@ -51,6 +51,31 @@
 		case empty
 		case unavailable
 		case malformedIntervals = "malformed-intervals"
+		case oldIntervalsKey = "old-intervals-key"
+	}
+
+	enum FixtureSignInOutcome: String, CaseIterable {
+		case athleteA = "athlete-a"
+		case athleteAAgain = "athlete-a-again"
+		case athleteB = "athlete-b"
+		case rejected
+		case unavailable
+		case denied
+		case cancel
+		case unreachable
+
+		var outcome: FakeIntervalsSignIn.Outcome {
+			switch self {
+			case .athleteA: .grants(access: FixtureTrainingPeer.Key.athleteA.secret)
+			case .athleteAAgain: .grants(access: FixtureTrainingPeer.Key.rotatedA.secret)
+			case .athleteB: .grants(access: FixtureTrainingPeer.Key.athleteB.secret)
+			case .rejected: .grants(access: FixtureTrainingPeer.Key.rejected.secret)
+			case .unavailable: .grants(access: FixtureTrainingPeer.Key.unavailable.secret)
+			case .denied: .denied
+			case .cancel: .canceled
+			case .unreachable: .unreachable
+			}
+		}
 	}
 
 	enum FixtureAccessMethod: String, CaseIterable {
@@ -188,6 +213,8 @@
 		var credentialWriteFault: FixtureCredentialWriteFault?
 		var accessMethod = FixtureAccessMethod.credits
 		var creditsOutcome = FixtureCreditsOutcome.ready
+		var signIn = FixtureSignInOutcome.athleteA
+		var revocation = FakeIntervalsSignIn.Revocation.answers
 		var catalogResponse = FixtureCatalogResponse.offline
 		var textSize: FixtureTextSize?
 		var feedback: FixtureFeedbackScript?
@@ -239,6 +266,8 @@
 			}
 			values += ["-EnduragentFixtureAccess", accessMethod.rawValue]
 			values += ["-EnduragentFixtureCredits", creditsOutcome.rawValue]
+			values += ["-EnduragentFixtureSignIn", signIn.rawValue]
+			values += ["-EnduragentFixtureRevocation", revocation.rawValue]
 			values += ["-EnduragentFixtureCatalog", catalogResponse.rawValue]
 			if let textSize { values += [Self.textSizeArgument, textSize.rawValue] }
 			if let feedback { values += ["-EnduragentFixtureFeedback", feedback.rawValue] }
@@ -286,6 +315,8 @@
 			credentialWriteFault = try policy(values, "-EnduragentFixtureCredentialWrite")
 			accessMethod = try policy(values, "-EnduragentFixtureAccess") ?? .credits
 			creditsOutcome = try policy(values, "-EnduragentFixtureCredits") ?? .ready
+			signIn = try policy(values, "-EnduragentFixtureSignIn") ?? .athleteA
+			revocation = try policy(values, "-EnduragentFixtureRevocation") ?? .answers
 			catalogResponse = try policy(values, "-EnduragentFixtureCatalog") ?? .offline
 			textSize = try policy(values, Self.textSizeArgument)
 			feedback = try policy(values, "-EnduragentFixtureFeedback")

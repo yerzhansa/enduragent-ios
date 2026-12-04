@@ -3,7 +3,7 @@ import SwiftUI
 
 struct TrainingSettingsView: View {
 	var model: ShellModel
-	@Bindable var settings: TrainingSettingsModel
+	var settings: TrainingSettingsModel
 
 	var body: some View {
 		Form {
@@ -12,35 +12,16 @@ struct TrainingSettingsView: View {
 					model: model, identifierPrefix: "training",
 					athleteIdentifier: "training.athlete")
 			}
-			if let actionTitle = model.status.training.connectionActionTitle {
+			if model.status.training.offersSignIn {
+				IntervalsSignInSection(model: model, identifierPrefix: "training")
+					.disabled(settings.isSaving)
+			}
+			if model.status.training.canDisconnect {
 				Section {
-					if settings.isEditing {
-						IntervalsKeyField(phrasebook: model.phrasebook, text: $settings.key)
-							.accessibilityIdentifier("training.apiKey")
-						Button(say(actionTitle)) {
-							Task { await settings.replace() }
-						}
-						.accessibilityIdentifier("training.save")
-						Button(say(Catalog.commonCancel), role: .cancel) {
-							Task { await settings.keep() }
-						}
-						.accessibilityIdentifier("training.cancel")
-					} else {
-						Button(say(actionTitle)) {
-							settings.edit()
-						}
-						.accessibilityIdentifier("training.edit")
+					Button(say(Catalog.settingsTrainingDisconnect), role: .destructive) {
+						settings.requestDisconnect()
 					}
-					if model.connected != nil {
-						Button(say(Catalog.settingsTrainingKeep)) {
-							Task { await settings.keep() }
-						}
-						.accessibilityIdentifier("training.keep")
-						Button(say(Catalog.settingsTrainingDisconnect), role: .destructive) {
-							settings.requestDisconnect()
-						}
-						.accessibilityIdentifier("training.disconnect")
-					}
+					.accessibilityIdentifier("training.disconnect")
 				}
 				.disabled(settings.isSaving)
 			}

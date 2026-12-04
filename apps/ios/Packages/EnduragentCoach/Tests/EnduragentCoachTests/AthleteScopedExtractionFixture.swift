@@ -20,7 +20,7 @@ struct AthleteScopedExtractionFixture {
 			models: ModelService(catalog: .fixture) { _ in transport ?? base.transport },
 			training: .fake { credential, _ in base.peer.client(for: credential) },
 			credits: .fake(FakeCreditsClient()), host: ImmediateExecutionHost(), clock: base.clock,
-			support: .inMemory(app: .fixture))
+			support: .inMemory(app: .fixture), intervalsSignIn: base.peer.signIn.service())
 		ports.watchdogSleep = HeldClock().sleep
 		return await consentingCoach(
 			Coach(

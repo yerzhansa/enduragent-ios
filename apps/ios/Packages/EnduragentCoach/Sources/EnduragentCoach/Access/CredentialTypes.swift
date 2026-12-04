@@ -23,14 +23,7 @@ public struct CreditsAccount: Codable, Equatable, Sendable {
 
 public enum IntervalsCredential: Sendable, Equatable {
 	case apiKey(String)
-	case oauth(access: String, refresh: String)
-
-	var keySuffix: String {
-		switch self {
-		case .apiKey(let key): String(key.suffix(4))
-		case .oauth(let access, _): String(access.suffix(4))
-		}
-	}
+	case oauth(access: String)
 }
 
 public struct IntervalsConnection: Sendable, Equatable {
@@ -49,6 +42,11 @@ public struct IntervalsConnection: Sendable, Equatable {
 		self.credential = credential
 		self.selection = selection
 		self.resolvedAthlete = resolvedAthlete
+	}
+
+	var requiresSignIn: Bool {
+		if case .apiKey = credential { return true }
+		return false
 	}
 
 	func matches(_ other: IntervalsConnection) -> Bool {
@@ -74,27 +72,26 @@ public enum AthleteSelection: Sendable, Equatable {
 
 public enum IntervalsConnectionChange: Sendable, Equatable {
 	case keep
-	case replace(apiKey: String, athlete: AthleteSelection)
-	case replaceConfirmingAthleteSwitch(apiKey: String, athlete: AthleteSelection)
+	case signIn
+	case confirmAthleteSwitch
 	case disconnect
 }
 
 public enum CredentialOutcome<Summary: Sendable & Equatable>: Sendable, Equatable {
 	case kept(Summary?)
 	case replaced(Summary, authority: AccountAuthority?)
-	case disconnected
+	case disconnected(IntervalsRevocation?)
 	case refused(CredentialRefusal)
 	case failedPreviousKept(CredentialFailure, previous: Summary?)
 }
 
 public enum CredentialRefusal: Sendable, Equatable {
-	case blankConnection
-	case blankReplacementKeepsCurrent
 	case differentAthlete(current: IntervalsAthleteID, new: IntervalsAthleteID)
 }
 
 public enum CredentialFailure: Error, Sendable, Equatable {
 	case secureStorage(AccessUnavailable)
+	case signIn(IntervalsSignInFailure)
 }
 
 public struct CreditsIdentity: Sendable, Equatable {

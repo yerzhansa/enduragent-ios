@@ -61,7 +61,10 @@
 			} else {
 				throw FixtureLaunchError.nativeProofBuildRequired
 			}
-			let peer = FixtureTrainingPeer(secrets: peerSecrets, athleteA: intervals)
+			let signIn = FakeIntervalsSignIn(
+				next: launch.signIn.outcome, revocation: launch.revocation)
+			let peer = FixtureTrainingPeer(
+				secrets: peerSecrets, athleteA: intervals, signIn: signIn)
 			let credits = FakeCreditsClient()
 			FirstWeekFixture.install(on: credits)
 			FirstWeekFixture.install(launch.creditsOutcome, on: credits)
@@ -105,7 +108,8 @@
 					clock: clock,
 					support: .fixture(
 						directory: launch.directory, app: identity, server: feedback,
-						journal: launch.journal)
+						journal: launch.journal),
+					intervalsSignIn: signIn.service()
 				),
 				builtInModel: builtInModel,
 				displayLocale: displayLocale,
@@ -169,6 +173,9 @@
 			fixture.backing.unavailable = launch.keychain == .unavailable
 			if launch.keychain == .malformedIntervals {
 				try fixture.backing.corruptIntervalsConnection()
+			}
+			if launch.keychain == .oldIntervalsKey, launch.store != .keep {
+				try FirstWeekFixture.installOldIntervalsKey(on: fixture.store)
 			}
 			fixture.backing.failNextWrite = launch.credentialWriteFault == .failOnce
 			return (fixture.store, fixture.backing, nil)

@@ -340,9 +340,11 @@ struct LiveCoachBench: Sendable {
 		case .connected, .reviewing, .approving:
 			try secrets.storeIntervalsConnection(
 				IntervalsConnection(
-					id: ConnectionID(), credential: .apiKey(intervalsKey), selection: .keyOwner,
+					id: ConnectionID(), credential: testConnection.credential, selection: .keyOwner,
 					resolvedAthlete: athlete))
-			reads = accountReads
+			reads = { [accountReads, intervalsKey] _, selection in
+				accountReads(.apiKey(intervalsKey), selection)
+			}
 		case .notConnected:
 			let unused = FakeIntervalsClient(athleteName: "Unconnected athlete", ftp: 250)
 			reads = { _, _ in unused }
@@ -373,7 +375,8 @@ struct LiveCoachBench: Sendable {
 						approvals: approvals)
 				},
 				credits: .fake(FakeCreditsClient()), host: ImmediateExecutionHost(),
-				clock: SystemClock(), support: .inMemory(app: .fixture)),
+				clock: SystemClock(), support: .inMemory(app: .fixture),
+				intervalsSignIn: FakeIntervalsSignIn().service()),
 			builtInModel: model, displayLocale: testDisplayLocale)
 		if case .required(let challenge) = await coach.vault.accessConsent(
 			builtInModel: coach.builtInModel, recorded: nil)

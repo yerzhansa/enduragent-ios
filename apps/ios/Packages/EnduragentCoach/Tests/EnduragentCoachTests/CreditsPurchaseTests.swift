@@ -236,7 +236,8 @@ import Testing
 					host: ImmediateExecutionHost(),
 					clock: FixedClock(
 						now: "1998-06-13T08:00:00+02:00", timeZone: "Europe/Amsterdam"),
-					support: .inMemory(app: .fixture)),
+					support: .inMemory(app: .fixture),
+					intervalsSignIn: FakeIntervalsSignIn().service()),
 				builtInModel: testModel, displayLocale: testDisplayLocale))
 		return (coach, credits, store, secrets)
 	}

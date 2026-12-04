@@ -54,7 +54,7 @@
 			guard app.state == .runningForeground, !app.alerts.firstMatch.exists,
 				!springboard.alerts.firstMatch.exists, element("chat.composer").exists,
 				![
-					"consent.accept", "consent.resume", "notice.continue", "connect.apiKey",
+					"consent.accept", "consent.resume", "notice.continue", "connect.signIn",
 					"starter.start",
 				]
 				.contains(where: { element($0).exists })

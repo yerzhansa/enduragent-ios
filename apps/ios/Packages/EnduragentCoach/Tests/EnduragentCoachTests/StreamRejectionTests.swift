@@ -44,7 +44,6 @@ extension IntervalsRESTClientTests {
 			(403, #"{"status":403,"error":"Access denied"}"#),
 			(404, #"{"status":404,"error":"Activity i1234567 not found"}"#),
 			(400, #"{"status":400,"error":"Invalid stream type [watts]"}"#),
-			(429, #"{"status":429,"error":"Too many requests"}"#),
 			(500, #"{"status":500,"error":"Invalid stream type [watts]"}"#),
 			(503, ""),
 			(422, #"{"status":422,"error":"Invalid activity"}"#),

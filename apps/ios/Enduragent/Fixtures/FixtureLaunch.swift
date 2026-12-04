@@ -83,6 +83,8 @@
 		static let accessArgumentKey = "EnduragentFixtureAccess"
 		static let catalogArgumentKey = "EnduragentFixtureCatalog"
 		static let creditsArgumentKey = "EnduragentFixtureCredits"
+		static let signInArgumentKey = "EnduragentFixtureSignIn"
+		static let revocationArgumentKey = "EnduragentFixtureRevocation"
 		static let feedbackArgumentKey = "EnduragentFixtureFeedback"
 		static let journalArgumentKey = "EnduragentFixtureJournal"
 		static let erasureArgumentKey = "EnduragentFixtureErasure"
@@ -115,6 +117,8 @@
 		var credentialWriteFault: FixtureCredentialWriteFault?
 		var accessMethod = FixtureAccessMethod.credits
 		var creditsOutcome = FixtureCreditsOutcome.ready
+		var signIn = FixtureSignInOutcome.athleteA
+		var revocation = FakeIntervalsSignIn.Revocation.answers
 		var catalogResponse = FixtureCatalogResponse.offline
 		var feedback: FixtureFeedbackScript?
 		var journal = FixtureJournal.saving
@@ -147,6 +151,8 @@
 				credentialWriteFault: try policy(arguments, key: credentialWriteArgumentKey),
 				accessMethod: try policy(arguments, key: accessArgumentKey) ?? .credits,
 				creditsOutcome: try policy(arguments, key: creditsArgumentKey) ?? .ready,
+				signIn: try policy(arguments, key: signInArgumentKey) ?? .athleteA,
+				revocation: try policy(arguments, key: revocationArgumentKey) ?? .answers,
 				catalogResponse: try policy(arguments, key: catalogArgumentKey) ?? .offline,
 				feedback: try policy(arguments, key: feedbackArgumentKey),
 				journal: try policy(arguments, key: journalArgumentKey) ?? .saving,

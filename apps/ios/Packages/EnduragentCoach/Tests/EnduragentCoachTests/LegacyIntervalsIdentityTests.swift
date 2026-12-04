@@ -7,7 +7,7 @@ import Testing
 
 extension CredentialVaultTests {
 	@Test func legacyTrainingStaysConnectedWhenWritesFail() async throws {
-		let legacy = Data(#"{"apiKey":{"_0":"icu-test-key"}}"#.utf8)
+		let legacy = Data(#"{"credential":{"oauth":{"access":"icu-test-key"}}}"#.utf8)
 		let backing = legacyIntervalsBacking(legacy)
 		backing.failWrites(CredentialSlot.intervalsConnection.rawValue, with: errSecNotAvailable)
 		let store = ICloudKeychainStore(backing: backing)
@@ -19,7 +19,6 @@ extension CredentialVaultTests {
 		}
 		let connection = try #require(try store.intervalsConnection())
 		#expect(summary.profile == adaSummary.profile)
-		#expect(summary.keySuffix == adaSummary.keySuffix)
 		#expect(
 			account
 				== .intervals(connection: connection.id, athlete: testConnection.resolvedAthlete))

@@ -7,6 +7,7 @@ import Testing
 @Suite struct ConnectionResultTests {
 	let client = FakeIntervalsClient(athleteName: "Ada", ftp: 250)
 	let backing = FixtureSecretStoreBacking()
+	let signIn = FakeIntervalsSignIn()
 	let secrets: ICloudKeychainStore
 
 	init() throws {
@@ -17,7 +18,7 @@ import Testing
 	func coach() async -> Coach {
 		await makeCoach(
 			transport: FakeModelTransport(), intervals: client, store: InMemoryRecordLog(),
-			secrets: secrets)
+			secrets: secrets, signIn: signIn)
 	}
 
 	func failure(_ status: Int) -> IntervalsError {
@@ -42,16 +43,19 @@ import Testing
 				}))
 	}
 
-	@Test func blankAndFailedWriteHaveSeparateSaveGuidanceAndKeepConnection() async throws {
+	@Test func deniedSignInAndFailedWriteHaveSeparateSaveGuidanceAndKeepConnection() async throws {
 		try secrets.storeIntervalsConnection(testConnection)
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		let blank = await coach.changeTraining(.replace(apiKey: " \n ", athlete: .keyOwner))
-		#expect(blank == .refused(.blankReplacementKeepsCurrent))
-		#expect(blank.saveNotice?.key.rawValue == "connect.error.blank")
+		signIn.next = .denied
+		let denied = await coach.changeTraining(.signIn)
+		guard case .failedPreviousKept(.signIn(.denied), _) = denied else {
+			Issue.record("Expected the denied sign-in to keep the connection, got \(denied)")
+			return
+		}
+		#expect(denied.saveNotice?.key.rawValue == "connect.error.signInDenied")
 		backing.failNextWrite = true
-		let failed = await coach.changeTraining(
-			.replace(apiKey: "synthetic-new", athlete: .keyOwner))
+		let failed = await coach.signIn(as: "synthetic-new", through: signIn)
 		#expect(failed.saveNotice?.key.rawValue == "connect.error.notSaved")
 		guard case .failedPreviousKept = failed else {
 			Issue.record("Expected the previous connection to survive")
@@ -77,8 +81,7 @@ import Testing
 		client.fail(.profile, with: failure(status))
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "synthetic-key", through: signIn)
 		guard case .replaced(let receipt, _) = outcome else {
 			Issue.record("Expected the nonempty key to be saved")
 			return
@@ -90,9 +93,8 @@ import Testing
 		#expect(display.profile == .failed(expected))
 		#expect(display.athleteName == nil)
 		#expect(display.today == nil)
-		#expect(
-			display.action
-				== (expected == .temporarilyUnavailable ? .retry(active.id) : .reviewConnection))
+		#expect(display.action == (expected == .temporarilyUnavailable ? .retry(active.id) : nil))
+		#expect(display.needsSignIn == (expected != .temporarilyUnavailable))
 		#expect(
 			display.notice?.key
 				== (expected == .temporarilyUnavailable
@@ -107,7 +109,7 @@ import Testing
 		client.fail(.profile, with: IntervalsError.unreachable(URLError(.notConnectedToInternet)))
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-key", through: signIn)
 		let failed = try await landed(in: statuses)
 		#expect(failed.profile == .failed(.noConnection))
 		#expect(failed.notice?.key == Catalog.connectErrorProfileUnavailable)
@@ -134,8 +136,7 @@ import Testing
 		client.fail(.wellness, with: failure(403))
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		let outcome = await coach.changeTraining(
-			.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		let outcome = await coach.signIn(as: "synthetic-key", through: signIn)
 		guard case .replaced = outcome else {
 			Issue.record("Expected a saved connection")
 			return
@@ -144,7 +145,8 @@ import Testing
 		#expect(display.athleteName == "Ada")
 		#expect(display.today == nil)
 		#expect(display.notice?.key.rawValue == "connect.error.wellnessRejected")
-		#expect(display.action == .reviewConnection)
+		#expect(display.action == nil)
+		#expect(display.needsSignIn)
 		#expect(client.count(of: .profile) == 1)
 	}
 
@@ -153,7 +155,7 @@ import Testing
 		client.fail(.wellness, with: failure(503))
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-key", through: signIn)
 		let failed = try await landed(in: statuses)
 		#expect(failed.notice?.key.rawValue == "connect.error.wellnessUnavailable")
 		let active = try #require(try secrets.intervalsConnection())
@@ -184,7 +186,7 @@ import Testing
 		client.fail(.wellness, with: failure(503))
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-key", through: signIn)
 		let failed = try await landed(in: statuses)
 		client.wellness = days
 		client.restore(.wellness)
@@ -208,7 +210,7 @@ import Testing
 		client.wellness = [.on("1998-06-13", [.fitness: fitness, .fatigue: fatigue])]
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-key", through: signIn)
 		let today = try #require(try await landed(in: statuses).today)
 		#expect(displayLocale().number(today.form, precision: .whole) == shown)
 	}
@@ -217,7 +219,7 @@ import Testing
 		client.athlete = .cyclist(id: "0", name: "Unknown", ftp: 250)
 		let coach = await coach()
 		let statuses = await coach.observeStatus()
-		_ = await coach.changeTraining(.replace(apiKey: "synthetic-key", athlete: .keyOwner))
+		_ = await coach.signIn(as: "synthetic-key", through: signIn)
 		let display = try await landed(in: statuses)
 		#expect(display.profile == .failed(.temporarilyUnavailable))
 		#expect(client.count(of: .wellness) == 0)

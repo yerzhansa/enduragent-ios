@@ -11,7 +11,6 @@ extension ShellModel {
 			await askAppleForRefund(purchase)
 		case .connectTraining:
 			open(.training)
-			trainingSettings.edit()
 		}
 	}
 

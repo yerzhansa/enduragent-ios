@@ -37,8 +37,7 @@ struct IntervalsRESTClientTests {
 	}
 
 	@Test func oauthSendsBearer() async throws {
-		let client = try makeClient(
-			credential: .oauth(access: "access-token", refresh: "refresh-token"))
+		let client = try makeClient(credential: .oauth(access: "access-token"))
 		_ = try await client.profile()
 		#expect(
 			IntervalsURLProtocolStub.lastRequest?.value(forHTTPHeaderField: "Authorization")
@@ -113,19 +112,20 @@ struct IntervalsRESTClientTests {
 		#expect(IntervalsURLProtocolStub.lastRequest?.url?.path == "/api/v1/athlete/0")
 	}
 
-	@Test func vaultReadsTheSelectedAthleteThroughREST() async throws {
+	@Test func signedInTokenReadsTheKeyOwnerThroughREST() async throws {
 		let secrets = ICloudKeychainStore(backing: FixtureSecretStoreBacking())
-		let vault = testVault(secrets, training: .rest(session: try stubSession()))
-		let coached = try #require(IntervalsAthleteID(rawValue: "i2002"))
-		let outcome = await vault.change(.replace(apiKey: "test-key", athlete: .athlete(coached))) {
-			false
-		}
+		let signIn = FakeIntervalsSignIn(next: .grants(access: "test-access"))
+		let vault = testVault(
+			secrets, training: .rest(session: try stubSession()), signIn: signIn)
+		let outcome = await vault.change(.signIn) { false }
 		guard case .replaced(let summary, _) = outcome else {
 			Issue.record("Expected a saved connection")
 			return
 		}
 		#expect(summary.wellness == .waiting)
-		#expect(IntervalsURLProtocolStub.lastRequest?.url?.path == "/api/v1/athlete/i2002")
+		let profileRead = try #require(IntervalsURLProtocolStub.lastRequest)
+		#expect(profileRead.url?.path == "/api/v1/athlete/0")
+		#expect(profileRead.value(forHTTPHeaderField: "Authorization") == "Bearer test-access")
 		let displayed = Mutex<TrainingStatus?>(nil)
 		await vault.refreshTrainingDisplay(
 			from: summary, isCurrent: { true },
@@ -138,14 +138,14 @@ struct IntervalsRESTClientTests {
 		}
 		#expect(refreshed.wellness != .waiting)
 		#expect(
-			IntervalsURLProtocolStub.lastRequest?.url?.path == "/api/v1/athlete/i2002/wellness")
-		#expect(try secrets.intervalsConnection()?.selection == .athlete(coached))
+			IntervalsURLProtocolStub.lastRequest?.url?.path == "/api/v1/athlete/0/wellness")
+		#expect(try secrets.intervalsConnection()?.credential == .oauth(access: "test-access"))
 		guard case .connected(let training) = try await vault.trainingConnection() else {
 			Issue.record("Expected the saved connection to reach coaching")
 			return
 		}
 		_ = try await training.client.profile()
-		#expect(IntervalsURLProtocolStub.lastRequest?.url?.path == "/api/v1/athlete/i2002")
+		#expect(IntervalsURLProtocolStub.lastRequest?.url?.path == "/api/v1/athlete/0")
 	}
 
 	@Test(arguments: [

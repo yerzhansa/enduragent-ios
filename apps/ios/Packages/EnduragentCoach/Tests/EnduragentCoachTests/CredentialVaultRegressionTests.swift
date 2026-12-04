@@ -126,12 +126,12 @@ extension CredentialVaultTests {
 			athlete: .cyclist(id: "i1001", name: "Ada Kovač", ftp: 250))
 		let gate = delayed.hold(.profile)
 		let service = TrainingService { credential, _ in
-			if credential == .apiKey("test-delayed-key") { return delayed }
+			if credential == .oauth(access: "test-delayed-key") { return delayed }
 			return self.ada
 		}
 		let coach = await coach(secrets, training: service)
 		let replacement = Task {
-			await coach.changeTraining(.replace(apiKey: "test-delayed-key", athlete: .keyOwner))
+			await coach.signIn(as: "test-delayed-key", through: signIn)
 		}
 		try #require(
 			try await beforeDeadline(within: .hangGuard, onTimeout: { replacement.cancel() }) {
@@ -141,7 +141,7 @@ extension CredentialVaultTests {
 		try await Task.sleep(for: .milliseconds(150))
 		await gate.release()
 		_ = await replacement.value
-		#expect(await disconnect.value == .disconnected)
+		#expect(await disconnect.value == .disconnected(.revoked))
 		#expect(try secrets.intervalsConnection() == nil)
 		#expect(try await coach.refreshedStatus().training == .unconnected)
 		#expect(try await claimAccount(after: "Is Thursday on?", on: coach) == .unconnected)
@@ -151,12 +151,12 @@ extension CredentialVaultTests {
 		let secrets = keyedSecrets()
 		try secrets.storeIntervalsConnection(
 			IntervalsConnection(
-				id: testConnection.id, credential: .apiKey("test-unresolved"),
+				id: testConnection.id, credential: .oauth(access: "test-unresolved"),
 				selection: .keyOwner, resolvedAthlete: nil))
 		let ada = self.ada
 		let gate = ada.hold(.profile)
 		let service = TrainingService { credential, _ in
-			if credential == .apiKey("test-unresolved") { return ada }
+			if credential == .oauth(access: "test-unresolved") { return ada }
 			return self.bo
 		}
 		let coach = await coach(secrets, training: service)
@@ -165,7 +165,7 @@ extension CredentialVaultTests {
 			try await beforeDeadline(within: .hangGuard, onTimeout: { status.cancel() }) {
 				await gate.waitUntilEntered()
 			} != nil)
-		_ = await coach.changeTraining(.replace(apiKey: "other-athlete", athlete: .keyOwner))
+		_ = await coach.signIn(as: "other-athlete", through: signIn)
 		let replacement = try #require(try secrets.intervalsConnection())
 		await gate.release()
 		_ = try await status.value

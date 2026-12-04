@@ -528,15 +528,18 @@
     "training": {
       "section": "Connessione di allenamento",
       "title": "intervals.icu",
-      "replace": "Sostituisci chiave",
-      "keep": "Mantieni la connessione attuale",
       "disconnect": "Disconnetti",
       "disconnectTitle": "Disconnettere intervals.icu?",
-      "disconnectDetail": "La conversazione e la cronologia restano disponibili.",
+      "disconnectDetail": "L’autorizzazione di Enduragent viene revocata su intervals.icu. La conversazione e la cronologia restano disponibili.",
       "switchTitle": "Usare un altro atleta?",
-      "switchDetail": "Questa chiave appartiene all’atleta {{new}}. La tua conversazione, la cronologia e la memoria restano salvate per l’atleta {{current}} e non vengono usate per l’atleta {{new}}. Cambiare per usare questa chiave?",
+      "switchDetail": "Hai effettuato l’accesso come atleta {{new}}. La tua conversazione, la cronologia e la memoria restano salvate per l’atleta {{current}} e non vengono usate per l’atleta {{new}}. Cambiare atleta?",
       "switch": "Cambia atleta",
-      "athlete": "Atleta {{id}}"
+      "athlete": "Atleta {{id}}",
+      "disconnected": {
+        "revoked": "Disconnesso. L’autorizzazione di Enduragent su intervals.icu è stata revocata.",
+        "notRevoked": "Disconnesso su questo iPhone, ma Enduragent non è riuscito a raggiungere intervals.icu per revocare la sua autorizzazione. Puoi comunque revocarla su intervals.icu.",
+        "keyRemoved": "Disconnesso. La vecchia chiave API è stata rimossa da questo iPhone. Continua a funzionare su intervals.icu finché non la elimini lì."
+      }
     },
     "support": {
       "title": "Assistenza"
@@ -2678,7 +2681,7 @@
       "refused": "Non è cambiato nulla: {{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}} ha rifiutato la richiesta. Controlla la connessione a {{service}} o la chiave API.",
+      "intervalsCredentials": "{{service}} ha rifiutato la richiesta. Accedi di nuovo con {{service}} nelle Impostazioni.",
       "intervalsTransient": "Non riesco a raggiungere {{service}} in questo momento. Riprova tra poco.",
       "noConnection": "Nessuna connessione. Il tuo messaggio è conservato. Riprova quando sei online.",
       "providerCredentials": "Il fornitore del modello ha rifiutato la chiave API. Controlla le credenziali del fornitore.",
@@ -3033,7 +3036,6 @@
   "onboarding": {
     "connect": {
       "action": "Collega",
-      "apiKey": "Chiave API di intervals.icu",
       "fatigue": "Fatica {{value}}",
       "fitness": "Forma fisica {{value}}",
       "form": "Forma {{value}}",
@@ -3073,27 +3075,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icu non ha accettato quella chiave.",
-      "blank": "Inserisci una chiave API di intervals.icu. La connessione attuale non è cambiata.",
-      "notSaved": "La sostituzione non è stata salvata. La connessione precedente non è cambiata. Riprova.",
+      "rejected": "intervals.icu non accetta più l’accesso. Accedi di nuovo per continuare la sincronizzazione.",
+      "notSaved": "L’accesso non è stato salvato su questo iPhone. Riprova.",
       "profileUnavailable": "Il tuo profilo atleta è temporaneamente non disponibile. Riprova.",
-      "wellnessRejected": "intervals.icu non ha consentito la lettura dei dati di benessere di oggi. Controlla la connessione.",
+      "wellnessRejected": "intervals.icu non ha consentito la lettura dei dati di benessere di oggi. Accedi di nuovo per consentirla.",
       "wellnessUnavailable": "I dati di benessere di oggi sono temporaneamente non disponibili. Riprova.",
-      "blankConnection": "Inserisci una chiave API di intervals.icu.",
       "connectionNotSaved": "La connessione non è stata salvata. Riprova.",
       "storageLocked": "Sblocca il tuo iPhone per leggere la tua connessione intervals.icu. Poi riprova.",
       "storageUnavailable": "La tua connessione intervals.icu è temporaneamente indisponibile perché non è stato possibile leggere l'archivio sicuro. Riprova.",
-      "storageMalformed": "Non è stato possibile leggere la connessione intervals.icu salvata. Sostituisci la chiave per connetterti di nuovo."
+      "storageMalformed": "Non è stato possibile leggere la connessione intervals.icu salvata. Accedi di nuovo per connetterti.",
+      "signInRequired": "intervals.icu ora ti chiede di accedere. La vecchia chiave API non viene più usata. La tua conversazione, la cronologia e la memoria restano salvate.",
+      "signInDenied": "L’accesso non è stato consentito su intervals.icu. Non è stato salvato nulla.",
+      "signInFailed": "L’accesso con intervals.icu non è stato completato. Non è stato salvato nulla. Riprova.",
+      "signInUnreachable": "Enduragent non ha potuto raggiungere intervals.icu per completare l’accesso. Controlla la connessione, poi riprova."
     },
     "wellness": {
       "empty": "Nessun dato di benessere per oggi.",
       "waiting": "Lettura dei dati di benessere di oggi…"
     },
-    "review": "Controlla connessione",
     "profile": {
       "waiting": "Lettura del profilo atleta…"
     },
-    "missing": "intervals.icu non è connesso. Connettilo per aggiungere allenamenti al calendario."
+    "missing": "intervals.icu non è connesso. Connettilo per aggiungere allenamenti al calendario.",
+    "signIn": "Accedi con intervals.icu",
+    "disclosure": {
+      "data": "Enduragent legge le tue attività, i dati di benessere e le impostazioni atleta da intervals.icu. Aggiunge o modifica gli allenamenti nel tuo calendario solo quando li approvi.",
+      "ai": "Per scrivere le risposte del tuo coach, i dati di allenamento necessari a ogni risposta vengono inviati a un fornitore di modelli di IA. Enduragent non addestra mai modelli di IA sui tuoi dati.",
+      "revoke": "Disconnettiti nelle Impostazioni in qualsiasi momento per revocare l’autorizzazione di Enduragent."
+    }
   },
   "workouts": {
     "blocked": {

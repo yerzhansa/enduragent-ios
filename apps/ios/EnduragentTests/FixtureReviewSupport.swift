@@ -9,9 +9,7 @@ extension FixtureLaunchTests {
 		asking request: String = TutorialCopy.rideRequest
 	) async throws -> ReviewControlToken {
 		if connect {
-			model.trainingSettings.edit()
-			model.connectKey = "fixture"
-			await model.connect()
+			await model.trainingSettings.signIn()
 			try #require(model.didConnect)
 		}
 		model.draft.text = request

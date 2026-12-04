@@ -233,14 +233,16 @@ final class ShellLanguageTests {
 				key: "sk-or-test-shell-language"))
 		try secrets.storeIntervalsConnection(
 			IntervalsConnection(
-				id: ConnectionID(), credential: .apiKey("icu-test-key"), selection: .keyOwner,
+				id: ConnectionID(), credential: .oauth(access: "icu-test-key"),
+				selection: .keyOwner,
 				resolvedAthlete: IntervalsAthleteID(rawValue: "i1001")))
 		let coach = Coach(
 			sport: .cycling,
 			ports: CoachPorts(
 				records: records, secrets: secrets, models: .scripted(transport),
 				training: .fake { _, _ in intervals }, credits: .fake(credits),
-				host: ImmediateExecutionHost(), clock: clock, support: .inMemory(app: .fixture)),
+				host: ImmediateExecutionHost(), clock: clock, support: .inMemory(app: .fixture),
+				intervalsSignIn: FakeIntervalsSignIn().service()),
 			builtInModel: ModelID(rawValue: "test/coach-model"), displayLocale: displayLocale,
 			coalescing: CoalescingPolicy(window: .milliseconds(20)))
 		return AppTestFixture.active.own(

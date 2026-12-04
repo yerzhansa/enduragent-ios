@@ -528,15 +528,18 @@
     "training": {
       "section": "Trainingsverbindung",
       "title": "intervals.icu",
-      "replace": "Schlüssel ersetzen",
-      "keep": "Aktuelle Verbindung behalten",
       "disconnect": "Trennen",
       "disconnectTitle": "intervals.icu trennen?",
-      "disconnectDetail": "Deine Unterhaltung und dein Verlauf bleiben verfügbar.",
+      "disconnectDetail": "Der Zugriff von Enduragent auf intervals.icu wird widerrufen. Dein Gespräch und dein Verlauf bleiben verfügbar.",
       "switchTitle": "Anderen Athleten verwenden?",
-      "switchDetail": "Dieser Schlüssel gehört Athlet {{new}}. Dein Gespräch, dein Verlauf und dein Coaching-Gedächtnis bleiben für Athlet {{current}} gespeichert und werden nicht für Athlet {{new}} verwendet. Wechseln, um diesen Schlüssel zu verwenden?",
+      "switchDetail": "Du hast dich als Athlet {{new}} angemeldet. Dein Gespräch, dein Verlauf und dein Coaching-Gedächtnis bleiben für Athlet {{current}} gespeichert und werden nicht für Athlet {{new}} verwendet. Athleten wechseln?",
       "switch": "Athleten wechseln",
-      "athlete": "Athlet {{id}}"
+      "athlete": "Athlet {{id}}",
+      "disconnected": {
+        "revoked": "Getrennt. Der Zugriff von Enduragent auf intervals.icu wurde widerrufen.",
+        "notRevoked": "Auf diesem iPhone getrennt, aber Enduragent konnte intervals.icu nicht erreichen, um den Zugriff zu widerrufen. Du kannst ihn weiterhin auf intervals.icu widerrufen.",
+        "keyRemoved": "Getrennt. Der alte API-Schlüssel wurde von diesem iPhone entfernt. Er funktioniert auf intervals.icu weiter, bis du ihn dort löschst."
+      }
     },
     "support": {
       "title": "Support"
@@ -2678,7 +2681,7 @@
       "refused": "Es wurde nichts geändert: {{message}}"
     },
     "error": {
-      "intervalsCredentials": "{{service}} hat die Anfrage abgelehnt. Prüfe deine Verbindung zu {{service}} oder deinen API-Schlüssel.",
+      "intervalsCredentials": "{{service}} hat die Anfrage abgelehnt. Melde dich in den Einstellungen erneut mit {{service}} an.",
       "intervalsTransient": "Ich kann {{service}} gerade nicht erreichen. Versuche es gleich noch einmal.",
       "noConnection": "Keine Verbindung. Deine Nachricht bleibt erhalten. Versuche es erneut, wenn du online bist.",
       "providerCredentials": "Der Modellanbieter hat den API-Schlüssel abgelehnt. Prüfe deine Zugangsdaten beim Anbieter.",
@@ -3033,7 +3036,6 @@
   "onboarding": {
     "connect": {
       "action": "Verbinden",
-      "apiKey": "intervals.icu-API-Schlüssel",
       "fatigue": "Ermüdung {{value}}",
       "fitness": "Fitness {{value}}",
       "form": "Form {{value}}",
@@ -3073,27 +3075,34 @@
   },
   "connect": {
     "error": {
-      "rejected": "intervals.icu hat diesen Schlüssel nicht akzeptiert.",
-      "blank": "Gib einen intervals.icu API-Schlüssel ein. Deine aktuelle Verbindung bleibt unverändert.",
-      "notSaved": "Der Ersatz wurde nicht gespeichert. Deine bisherige Verbindung bleibt unverändert. Versuche es erneut.",
+      "rejected": "intervals.icu akzeptiert die Anmeldung nicht mehr. Melde dich erneut an, damit weiter synchronisiert wird.",
+      "notSaved": "Die Anmeldung wurde auf diesem iPhone nicht gespeichert. Versuche es erneut.",
       "profileUnavailable": "Dein Athletenprofil ist vorübergehend nicht verfügbar. Versuche es erneut.",
-      "wellnessRejected": "intervals.icu hat das Lesen der heutigen Wellnessdaten nicht erlaubt. Prüfe deine Verbindung.",
+      "wellnessRejected": "intervals.icu hat das Lesen der heutigen Wellnessdaten nicht erlaubt. Melde dich erneut an, um es zu erlauben.",
       "wellnessUnavailable": "Die heutigen Wellnessdaten sind vorübergehend nicht verfügbar. Versuche es erneut.",
-      "blankConnection": "Gib einen intervals.icu-API-Schlüssel ein.",
       "connectionNotSaved": "Die Verbindung wurde nicht gespeichert. Versuche es erneut.",
       "storageLocked": "Entsperre dein iPhone, um deine intervals.icu-Verbindung zu lesen. Versuche es dann erneut.",
       "storageUnavailable": "Deine intervals.icu-Verbindung ist vorübergehend nicht verfügbar, weil der sichere Speicher nicht gelesen werden konnte. Versuche es erneut.",
-      "storageMalformed": "Die gespeicherte intervals.icu-Verbindung konnte nicht gelesen werden. Ersetze den Schlüssel, um dich erneut zu verbinden."
+      "storageMalformed": "Die gespeicherte intervals.icu-Verbindung konnte nicht gelesen werden. Melde dich erneut an, um dich zu verbinden.",
+      "signInRequired": "intervals.icu verlangt jetzt, dass du dich anmeldest. Der alte API-Schlüssel wird nicht mehr verwendet. Dein Gespräch, dein Verlauf und dein Coaching-Gedächtnis bleiben gespeichert.",
+      "signInDenied": "Auf intervals.icu wurde der Zugriff nicht erlaubt. Es wurde nichts gespeichert.",
+      "signInFailed": "Die Anmeldung mit intervals.icu wurde nicht abgeschlossen. Es wurde nichts gespeichert. Versuche es erneut.",
+      "signInUnreachable": "Enduragent konnte intervals.icu nicht erreichen, um die Anmeldung abzuschließen. Prüfe deine Verbindung und versuche es dann erneut."
     },
     "wellness": {
       "empty": "Keine Wellnessdaten für heute.",
       "waiting": "Heutige Wellnessdaten werden gelesen…"
     },
-    "review": "Verbindung prüfen",
     "profile": {
       "waiting": "Athletenprofil wird gelesen…"
     },
-    "missing": "intervals.icu ist nicht verbunden. Verbinde es, um Trainingseinheiten zum Kalender hinzuzufügen."
+    "missing": "intervals.icu ist nicht verbunden. Verbinde es, um Trainingseinheiten zum Kalender hinzuzufügen.",
+    "signIn": "Mit intervals.icu anmelden",
+    "disclosure": {
+      "data": "Enduragent liest deine Aktivitäten, Wellnessdaten und Athleteneinstellungen aus intervals.icu. Es fügt Trainingseinheiten nur dann zu deinem Kalender hinzu oder ändert sie, wenn du ihnen zustimmst.",
+      "ai": "Um die Antworten deines Coaches zu schreiben, werden die Trainingsdaten, die jede Antwort braucht, an einen KI-Modellanbieter gesendet. Enduragent trainiert niemals KI-Modelle mit deinen Daten.",
+      "revoke": "Trenne die Verbindung jederzeit in den Einstellungen, um den Zugriff von Enduragent zu widerrufen."
+    }
   },
   "workouts": {
     "blocked": {
