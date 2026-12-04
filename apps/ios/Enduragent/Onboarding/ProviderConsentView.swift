@@ -27,7 +27,7 @@ struct ProviderConsentView: View {
 				} header: {
 					Text(say(Catalog.onboardingConsentTitle))
 						.font(.title.bold())
-						.foregroundStyle(.primary)
+						.foregroundStyle(Color.primary)
 						.textCase(nil)
 						.accessibilityAddTraits(.isHeader)
 				}
