@@ -5,7 +5,7 @@ import Observation
 @MainActor
 @Observable
 final class ShellModel {
-	var route: ShellRoute = .onboarding(.notice) {
+	var route: ShellRoute = .onboarding(.connect) {
 		didSet {
 			if route != .chat { navigation.removeAll() }
 		}
@@ -147,10 +147,6 @@ final class ShellModel {
 		navigation.append(destination)
 	}
 
-	func continueNotice() {
-		route = .onboarding(.connect)
-	}
-
 	func continueConnect() {
 		guard didConnect, !trainingSettings.isSaving else { return }
 		trainingSettings.dismiss()
@@ -205,7 +201,7 @@ final class ShellModel {
 				route = .chat
 				observeChat()
 			}
-		case .onboarding(.notice), .onboarding(.connect), .onboarding(.starter), .erasing:
+		case .onboarding(.connect), .onboarding(.starter), .erasing:
 			break
 		}
 	}

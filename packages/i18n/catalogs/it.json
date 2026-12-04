@@ -3048,12 +3048,10 @@
       "added_one": "{{formattedCount}} credito aggiunto",
       "added_other": "{{formattedCount}} crediti aggiunti"
     },
-    "notice": {
-      "health": "Suggerimenti per l’allenamento, non consigli medici. Consulta un medico prima di apportare grandi cambiamenti."
-    },
     "consent": {
       "title": "Il tuo coach usa l’IA",
-      "body": "Per rispondere, Enduragent invia i tuoi messaggi, la memoria del coaching e i dati di allenamento collegati da intervals.icu a OpenRouter, che li trasmette a {{provider}} per eseguire {{model}}. Questi dati vengono usati solo per generare le risposte del tuo coach. Nulla viene inviato finché non acconsenti.",
+      "body": "Affinché {{model}} possa scrivere le risposte del tuo coach, Enduragent invia a OpenRouter e a {{provider}} i tuoi messaggi, la memoria del coaching e i dati di allenamento collegati. Nulla viene inviato finché non acconsenti.",
+      "health": "Suggerimenti per l’allenamento, non consigli medici.",
       "accept": "Acconsenti e continua",
       "decline": "Non ora",
       "saveFailed": "Impossibile salvare il tuo consenso. Riprova."

@@ -10,8 +10,6 @@ struct RootView: View {
 			switch model.route {
 			case .loading:
 				ProgressView()
-			case .onboarding(.notice):
-				NoticeView(model: model)
 			case .onboarding(.connect):
 				ConnectView(model: model)
 			case .onboarding(.starter):

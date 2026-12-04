@@ -37,7 +37,6 @@ struct AccessSettingsTests {
 		launch.creditsOutcome = credits
 		let services = try fixtureServices(launch, defaults: harness.defaults)
 		let model = await harness.model(services)
-		model.continueNotice()
 		await model.trainingSettings.signIn()
 		try #require(model.didConnect)
 		await model.agreeAndStartChatting()

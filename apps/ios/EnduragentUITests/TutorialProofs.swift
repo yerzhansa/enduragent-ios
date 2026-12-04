@@ -20,8 +20,6 @@ final class StarterCreditsProof: XCTestCase {
 	func testStarterCredits() {
 		let app = XCUIApplication()
 		TutorialHarness.launch(app)
-		TutorialHarness.waitForLabel(app, TutorialHarness.notice)
-		TutorialHarness.named(app, "notice.continue").tap()
 		let signIn = TutorialHarness.named(app, "connect.signIn")
 		TutorialHarness.wait(signIn, until: .hittable)
 		signIn.tap()
@@ -206,7 +204,7 @@ final class RelaunchKeepsChatProof: XCTestCase {
 		TutorialHarness.wait(TutorialHarness.named(app, "chat.composer"))
 		TutorialHarness.waitForLabel(app, TutorialHarness.weekQuestion)
 		TutorialHarness.waitForLabel(app, TutorialHarness.weekReply)
-		XCTAssertFalse(app.staticTexts[TutorialHarness.notice].exists)
+		XCTAssertFalse(TutorialHarness.isOnConnectStep(app))
 		TutorialHarness.attach(self, name: "relaunch-keeps-chat", app: app)
 	}
 }

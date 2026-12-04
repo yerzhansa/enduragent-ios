@@ -16,8 +16,6 @@ final class IntervalsSignInProof: XCTestCase {
 	func testDisclosureShowsBeforeAnySignIn() throws {
 		let app = XCUIApplication()
 		TutorialHarness.launch(app)
-		TutorialHarness.waitForLabel(app, TutorialHarness.notice)
-		TutorialHarness.named(app, "notice.continue").tap()
 		OnboardingConnectionProofScreen.assertDisclosure(app, prefix: "connect")
 		TutorialHarness.attach(self, name: "sign-in-disclosure-onboarding-light", app: app)
 		let skip = TutorialHarness.named(app, "connect.skip")

@@ -3048,12 +3048,10 @@
       "added_one": "Lisätty {{formattedCount}} krediitti",
       "added_other": "Lisätty {{formattedCount}} krediittiä"
     },
-    "notice": {
-      "health": "Harjoitteluehdotuksia, ei lääketieteellisiä neuvoja. Keskustele lääkärin kanssa ennen suuria muutoksia."
-    },
     "consent": {
       "title": "Valmentajasi käyttää tekoälyä",
-      "body": "Vastatakseen Enduragent lähettää viestisi, valmennusmuistisi ja intervals.icu-palvelusta yhdistämäsi harjoitustiedot OpenRouterille, joka välittää ne palveluntarjoajalle {{provider}} mallin {{model}} suorittamista varten. Tietoja käytetään vain valmentajasi vastausten tuottamiseen. Mitään ei lähetetä ennen hyväksyntääsi.",
+      "body": "Jotta malli {{model}} voi kirjoittaa valmentajasi vastaukset, Enduragent lähettää viestisi, valmennusmuistisi ja yhdistämäsi harjoitustiedot OpenRouterille ja palveluntarjoajalle {{provider}}. Mitään ei lähetetä ennen hyväksyntääsi.",
+      "health": "Harjoitteluehdotuksia, ei lääketieteellisiä neuvoja.",
       "accept": "Hyväksy ja jatka",
       "decline": "Ei nyt",
       "saveFailed": "Suostumustasi ei voitu tallentaa. Yritä uudelleen."

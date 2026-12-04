@@ -19,7 +19,6 @@ struct TrainingStorageTests {
 			let services = try harness.services()
 			let model = await harness.model(services)
 			await model.appear()
-			model.continueNotice()
 			if policy == .unlocked {
 				model.skipConnect()
 			} else {
@@ -107,7 +106,6 @@ struct TrainingStorageTests {
 		let fixture = try #require(services.fixture)
 		let model = await harness.model(services)
 		await model.appear()
-		model.continueNotice()
 		model.skipConnect()
 		await model.agreeAndStartChatting()
 		try await harness.observed(model)

@@ -1078,9 +1078,6 @@
     "continue": "Continue"
   },
   "onboarding": {
-    "notice": {
-      "health": "Training suggestions, not medical advice. Check with a doctor before big changes."
-    },
     "connect": {
       "action": "Connect",
       "fatigue": "Fatigue {{value}}",
@@ -1097,7 +1094,8 @@
     },
     "consent": {
       "title": "Your coach uses AI",
-      "body": "To reply, Enduragent sends your messages, your coaching memory, and the training data you connect from intervals.icu to OpenRouter, which passes them to {{provider}} to run {{model}}. They use this data only to generate your coach's replies. Nothing is sent until you agree.",
+      "body": "To let {{model}} write your coach's replies, Enduragent sends your messages, coaching memory and connected training data to OpenRouter and {{provider}}. Nothing is sent until you agree.",
+      "health": "Training suggestions, not medical advice.",
       "accept": "Agree and continue",
       "decline": "Not now",
       "saveFailed": "Couldn't save your agreement. Try again."

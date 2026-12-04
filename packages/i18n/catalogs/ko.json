@@ -3009,12 +3009,10 @@
       "alreadyGranted": "이 기기는 이미 시작 크레딧을 사용했습니다.",
       "added_other": "{{formattedCount}} 크레딧 추가됨"
     },
-    "notice": {
-      "health": "훈련 제안이며 의학적 조언이 아닙니다. 큰 변화를 주기 전에 의사와 상담하세요."
-    },
     "consent": {
       "title": "코치는 AI를 사용해요",
-      "body": "답변을 위해 Enduragent는 메시지, 코칭 메모리, intervals.icu에서 연결한 훈련 데이터를 OpenRouter로 보냅니다. OpenRouter는 {{model}}을 실행하기 위해 이 데이터를 {{provider}}에 전달합니다. 데이터는 코치의 답변을 생성하는 데에만 사용됩니다. 동의하기 전에는 아무것도 전송되지 않습니다.",
+      "body": "{{model}} 모델이 코치의 답변을 작성할 수 있도록 Enduragent는 메시지, 코칭 메모리, 연결한 훈련 데이터를 OpenRouter와 {{provider}}에 보냅니다. 동의하기 전에는 아무것도 전송되지 않습니다.",
+      "health": "훈련 제안이며 의학적 조언이 아닙니다.",
       "accept": "동의하고 계속하기",
       "decline": "나중에",
       "saveFailed": "동의를 저장하지 못했어요. 다시 시도해 주세요."

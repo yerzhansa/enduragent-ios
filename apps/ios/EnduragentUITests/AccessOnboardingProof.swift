@@ -54,8 +54,6 @@ final class AccessOnboardingProof: XCTestCase {
 			app,
 			arguments: FixtureArguments(
 				credentialWriteFault: writeFault, accessMethod: access, creditsOutcome: credits))
-		TutorialHarness.wait(TutorialHarness.named(app, "notice.continue"))
-		TutorialHarness.named(app, "notice.continue").tap()
 		TutorialHarness.wait(TutorialHarness.named(app, "connect.skip"))
 		TutorialHarness.named(app, "connect.skip").tap()
 		TutorialHarness.wait(TutorialHarness.named(app, "starter.start"), until: .hittable)

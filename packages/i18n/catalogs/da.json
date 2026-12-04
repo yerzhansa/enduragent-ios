@@ -3048,12 +3048,10 @@
       "added_one": "Tilføjede {{formattedCount}} kredit",
       "added_other": "Tilføjede {{formattedCount}} kreditter"
     },
-    "notice": {
-      "health": "Træningsforslag, ikke lægelig rådgivning. Tal med en læge før større ændringer."
-    },
     "consent": {
       "title": "Din coach bruger AI",
-      "body": "For at svare sender Enduragent dine beskeder, din coachinghukommelse og de træningsdata, du forbinder fra intervals.icu, til OpenRouter, som sender dem videre til {{provider}} for at køre {{model}}. De bruger kun disse data til at generere din coachs svar. Intet sendes, før du accepterer.",
+      "body": "For at {{model}} kan skrive din coachs svar, sender Enduragent dine beskeder, din coachinghukommelse og dine tilknyttede træningsdata til OpenRouter og {{provider}}. Intet sendes, før du accepterer.",
+      "health": "Træningsforslag, ikke lægelig rådgivning.",
       "accept": "Acceptér og fortsæt",
       "decline": "Ikke nu",
       "saveFailed": "Dit samtykke kunne ikke gemmes. Prøv igen."

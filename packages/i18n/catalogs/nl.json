@@ -3048,12 +3048,10 @@
       "added_one": "{{formattedCount}} tegoedpunt toegevoegd",
       "added_other": "{{formattedCount}} tegoedpunten toegevoegd"
     },
-    "notice": {
-      "health": "Trainingssuggesties, geen medisch advies. Overleg met een arts voordat je grote veranderingen aanbrengt."
-    },
     "consent": {
       "title": "Je coach gebruikt AI",
-      "body": "Om te antwoorden stuurt Enduragent je berichten, je coachingsgeheugen en de trainingsgegevens die je via intervals.icu koppelt naar OpenRouter. OpenRouter geeft ze door aan {{provider}} om {{model}} uit te voeren. Deze gegevens worden alleen gebruikt om de antwoorden van je coach te genereren. Er wordt niets verzonden totdat je akkoord gaat.",
+      "body": "Om {{model}} de antwoorden van je coach te laten schrijven, stuurt Enduragent je berichten, je coachingsgeheugen en je gekoppelde trainingsgegevens naar OpenRouter en {{provider}}. Er wordt niets verzonden totdat je akkoord gaat.",
+      "health": "Trainingssuggesties, geen medisch advies.",
       "accept": "Akkoord en doorgaan",
       "decline": "Niet nu",
       "saveFailed": "Je toestemming kon niet worden opgeslagen. Probeer het opnieuw."

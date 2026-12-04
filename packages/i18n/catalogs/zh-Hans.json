@@ -3009,12 +3009,10 @@
       "alreadyGranted": "此设备已使用过初始积分。",
       "added_other": "已添加 {{formattedCount}} 积分"
     },
-    "notice": {
-      "health": "仅提供训练建议，不构成医疗建议。进行重大调整前，请咨询医生。"
-    },
     "consent": {
       "title": "你的教练使用 AI",
-      "body": "为了回复，Enduragent 会将你的消息、教练记忆以及从 intervals.icu 连接的训练数据发送给 OpenRouter，后者会将数据传递给 {{provider}} 以运行 {{model}}。这些数据仅用于生成教练的回复。在你同意之前，不会发送任何内容。",
+      "body": "为了让 {{model}} 生成教练的回复，Enduragent 会将你的消息、教练记忆和已连接的训练数据发送给 OpenRouter 和 {{provider}}。在你同意之前，不会发送任何内容。",
+      "health": "仅提供训练建议，不构成医疗建议。",
       "accept": "同意并继续",
       "decline": "暂不",
       "saveFailed": "无法保存你的同意。请重试。"

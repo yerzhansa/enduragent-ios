@@ -9,7 +9,6 @@ enum ShellRoute: Equatable {
 }
 
 enum OnboardingStep: Equatable {
-	case notice
 	case connect
 	case starter
 	case consent

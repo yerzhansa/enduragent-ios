@@ -20,7 +20,6 @@ struct BillingRouteTests {
 		let fixture = try #require(model.services.fixture)
 		let saved = try keychainItems(fixture)
 		await model.appear()
-		model.continueNotice()
 		model.skipConnect()
 		await model.loadStarter()
 		#expect(model.route == .onboarding(.starter))
