@@ -50,7 +50,6 @@ struct AccessOnboardingTests {
 		let services = try fixtureServices(launch, defaults: harness.defaults, language: .en)
 		let model = await harness.model(services)
 		await model.appear()
-		model.continueNotice()
 		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			if case .connected = $0.training { return true }

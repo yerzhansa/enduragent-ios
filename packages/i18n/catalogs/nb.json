@@ -3048,12 +3048,10 @@
       "added_one": "La til {{formattedCount}} kreditt",
       "added_other": "La til {{formattedCount}} kreditter"
     },
-    "notice": {
-      "health": "Treningsforslag, ikke medisinske råd. Snakk med en lege før store endringer."
-    },
     "consent": {
       "title": "Treneren din bruker KI",
-      "body": "For å svare sender Enduragent meldingene dine, trenerminnet og treningsdataene du kobler til fra intervals.icu, til OpenRouter, som videresender dem til {{provider}} for å kjøre {{model}}. De bruker bare disse dataene til å generere trenerens svar. Ingenting sendes før du godtar.",
+      "body": "For at {{model}} skal kunne skrive trenerens svar, sender Enduragent meldingene dine, trenerminnet og de tilkoblede treningsdataene dine til OpenRouter og {{provider}}. Ingenting sendes før du godtar.",
+      "health": "Treningsforslag, ikke medisinske råd.",
       "accept": "Samtykk og fortsett",
       "decline": "Ikke nå",
       "saveFailed": "Samtykket ditt kunne ikke lagres. Prøv igjen."

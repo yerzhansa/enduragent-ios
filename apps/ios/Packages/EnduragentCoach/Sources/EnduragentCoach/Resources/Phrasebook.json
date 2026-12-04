@@ -135426,14 +135426,14 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To reply, Enduragent sends your messages, your coaching memory, and the training data you connect from intervals.icu to OpenRouter, which passes them to %#@provider@ to run %#@model@. They use this data only to generate your coach's replies. Nothing is sent until you agree."
+            "value": "To let %#@model@ write your coach's replies, Enduragent sends your messages, coaching memory and connected training data to OpenRouter and %#@provider@. Nothing is sent until you agree."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135442,14 +135442,14 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para responder, Enduragent envía tus mensajes, tu memoria de entrenamiento y los datos de entrenamiento que conectas desde intervals.icu a OpenRouter, que los pasa a %#@provider@ para ejecutar %#@model@. Solo usan estos datos para generar las respuestas de tu entrenador. No se envía nada hasta que aceptes."
+            "value": "Para que %#@model@ escriba las respuestas de tu entrenador, Enduragent envía a OpenRouter y a %#@provider@ tus mensajes, la memoria de tu entrenador y tus datos de entrenamiento conectados. No se envía nada hasta que aceptes."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135458,14 +135458,14 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour répondre, Enduragent envoie vos messages, votre mémoire de coaching et les données d'entraînement connectées depuis intervals.icu à OpenRouter, qui les transmet à %#@provider@ pour exécuter %#@model@. Ces données servent uniquement à générer les réponses de votre coach. Rien n'est envoyé avant votre accord."
+            "value": "Pour que %#@model@ rédige les réponses de ton coach, Enduragent envoie à OpenRouter et à %#@provider@ tes messages, ta mémoire de coaching et tes données d’entraînement connectées. Rien n’est envoyé avant ton accord."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135474,14 +135474,14 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per rispondere, Enduragent invia i tuoi messaggi, la memoria del coaching e i dati di allenamento collegati da intervals.icu a OpenRouter, che li trasmette a %#@provider@ per eseguire %#@model@. Questi dati vengono usati solo per generare le risposte del tuo coach. Nulla viene inviato finché non acconsenti."
+            "value": "Affinché %#@model@ possa scrivere le risposte del tuo coach, Enduragent invia a OpenRouter e a %#@provider@ i tuoi messaggi, la memoria del coaching e i dati di allenamento collegati. Nulla viene inviato finché non acconsenti."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135490,14 +135490,14 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um zu antworten, sendet Enduragent deine Nachrichten, dein Coaching-Gedächtnis und die über intervals.icu verbundenen Trainingsdaten an OpenRouter. OpenRouter leitet sie an %#@provider@ weiter, um %#@model@ auszuführen. Diese Daten werden nur verwendet, um die Antworten deines Coaches zu erzeugen. Nichts wird gesendet, bevor du zustimmst."
+            "value": "Damit %#@model@ die Antworten deines Coaches schreiben kann, sendet Enduragent deine Nachrichten, dein Coaching-Gedächtnis und deine verbundenen Trainingsdaten an OpenRouter und %#@provider@. Nichts wird gesendet, bevor du zustimmst."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135506,14 +135506,14 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Om te antwoorden stuurt Enduragent je berichten, je coachingsgeheugen en de trainingsgegevens die je via intervals.icu koppelt naar OpenRouter. OpenRouter geeft ze door aan %#@provider@ om %#@model@ uit te voeren. Deze gegevens worden alleen gebruikt om de antwoorden van je coach te genereren. Er wordt niets verzonden totdat je akkoord gaat."
+            "value": "Om %#@model@ de antwoorden van je coach te laten schrijven, stuurt Enduragent je berichten, je coachingsgeheugen en je gekoppelde trainingsgegevens naar OpenRouter en %#@provider@. Er wordt niets verzonden totdat je akkoord gaat."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135522,14 +135522,14 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "For at svare sender Enduragent dine beskeder, din coachinghukommelse og de træningsdata, du forbinder fra intervals.icu, til OpenRouter, som sender dem videre til %#@provider@ for at køre %#@model@. De bruger kun disse data til at generere din coachs svar. Intet sendes, før du accepterer."
+            "value": "For at %#@model@ kan skrive din coachs svar, sender Enduragent dine beskeder, din coachinghukommelse og dine tilknyttede træningsdata til OpenRouter og %#@provider@. Intet sendes, før du accepterer."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135538,14 +135538,14 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "För att svara skickar Enduragent dina meddelanden, ditt tränarminne och träningsdata som du ansluter från intervals.icu till OpenRouter, som skickar dem vidare till %#@provider@ för att köra %#@model@. De använder bara dessa data för att generera din tränares svar. Inget skickas innan du godkänner."
+            "value": "För att %#@model@ ska kunna skriva din tränares svar, skickar Enduragent dina meddelanden, ditt tränarminne och dina anslutna träningsdata till OpenRouter och %#@provider@. Inget skickas innan du godkänner."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135554,14 +135554,14 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "For å svare sender Enduragent meldingene dine, trenerminnet og treningsdataene du kobler til fra intervals.icu, til OpenRouter, som videresender dem til %#@provider@ for å kjøre %#@model@. De bruker bare disse dataene til å generere trenerens svar. Ingenting sendes før du godtar."
+            "value": "For at %#@model@ skal kunne skrive trenerens svar, sender Enduragent meldingene dine, trenerminnet og de tilkoblede treningsdataene dine til OpenRouter og %#@provider@. Ingenting sendes før du godtar."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135570,14 +135570,14 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vastatakseen Enduragent lähettää viestisi, valmennusmuistisi ja intervals.icu-palvelusta yhdistämäsi harjoitustiedot OpenRouterille, joka välittää ne palveluntarjoajalle %#@provider@ mallin %#@model@ suorittamista varten. Tietoja käytetään vain valmentajasi vastausten tuottamiseen. Mitään ei lähetetä ennen hyväksyntääsi."
+            "value": "Jotta malli %#@model@ voi kirjoittaa valmentajasi vastaukset, Enduragent lähettää viestisi, valmennusmuistisi ja yhdistämäsi harjoitustiedot OpenRouterille ja palveluntarjoajalle %#@provider@. Mitään ei lähetetä ennen hyväksyntääsi."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135586,14 +135586,14 @@
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para responder, o Enduragent envia as suas mensagens, a memória de acompanhamento e os dados de treino ligados do intervals.icu ao OpenRouter, que os transmite a %#@provider@ para executar %#@model@. Estes dados são usados apenas para gerar as respostas do seu treinador. Nada é enviado até concordar."
+            "value": "Para que %#@model@ escreva as respostas do teu treinador, o Enduragent envia para o OpenRouter e para %#@provider@ as tuas mensagens, a memória de acompanhamento e os dados de treino ligados. Nada é enviado até concordares."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135602,14 +135602,14 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Para responder, o Enduragent envia suas mensagens, sua memória de coaching e os dados de treino conectados do intervals.icu ao OpenRouter, que os repassa para %#@provider@ executar %#@model@. Esses dados são usados apenas para gerar as respostas do seu treinador. Nada é enviado até você concordar."
+            "value": "Para que %#@model@ escreva as respostas do seu treinador, o Enduragent envia para o OpenRouter e para %#@provider@ suas mensagens, sua memória de coaching e seus dados de treino conectados. Nada é enviado até você concordar."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135618,14 +135618,14 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aby odpowiedzieć, Enduragent wysyła Twoje wiadomości, pamięć trenerską i dane treningowe połączone z intervals.icu do OpenRouter, który przekazuje je do %#@provider@, aby uruchomić %#@model@. Dane te służą wyłącznie do generowania odpowiedzi trenera. Nic nie jest wysyłane bez Twojej zgody."
+            "value": "Aby model %#@model@ mógł pisać odpowiedzi trenera, Enduragent wysyła Twoje wiadomości, pamięć trenerską i połączone dane treningowe do OpenRouter i %#@provider@. Nic nie jest wysyłane bez Twojej zgody."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135634,14 +135634,14 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "답변을 위해 Enduragent는 메시지, 코칭 메모리, intervals.icu에서 연결한 훈련 데이터를 OpenRouter로 보냅니다. OpenRouter는 %#@model@을 실행하기 위해 이 데이터를 %#@provider@에 전달합니다. 데이터는 코치의 답변을 생성하는 데에만 사용됩니다. 동의하기 전에는 아무것도 전송되지 않습니다."
+            "value": "%#@model@ 모델이 코치의 답변을 작성할 수 있도록 Enduragent는 메시지, 코칭 메모리, 연결한 훈련 데이터를 OpenRouter와 %#@provider@에 보냅니다. 동의하기 전에는 아무것도 전송되지 않습니다."
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135650,14 +135650,14 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "返信するために、Enduragent はあなたのメッセージ、コーチングの記憶、intervals.icu から接続したトレーニングデータを OpenRouter に送信します。OpenRouter は %#@model@ を実行するために、そのデータを %#@provider@ に渡します。データはコーチの返信を生成するためにのみ使用されます。同意するまで何も送信されません。"
+            "value": "%#@model@ がコーチの返信を作成できるよう、Enduragent はあなたのメッセージ、コーチングの記憶、接続したトレーニングデータを OpenRouter と %#@provider@ に送信します。同意するまで何も送信されません。"
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135666,14 +135666,14 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为了回复，Enduragent 会将你的消息、教练记忆以及从 intervals.icu 连接的训练数据发送给 OpenRouter，后者会将数据传递给 %#@provider@ 以运行 %#@model@。这些数据仅用于生成教练的回复。在你同意之前，不会发送任何内容。"
+            "value": "为了让 %#@model@ 生成教练的回复，Enduragent 会将你的消息、教练记忆和已连接的训练数据发送给 OpenRouter 和 %#@provider@。在你同意之前，不会发送任何内容。"
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135682,14 +135682,14 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "為了回覆，Enduragent 會將你的訊息、教練記憶以及從 intervals.icu 連接的訓練資料傳送給 OpenRouter，後者會將資料傳遞給 %#@provider@ 以執行 %#@model@。這些資料僅用於產生教練的回覆。在你同意之前，不會傳送任何內容。"
+            "value": "為了讓 %#@model@ 產生教練的回覆，Enduragent 會將你的訊息、教練記憶和已連接的訓練資料傳送給 OpenRouter 和 %#@provider@。在你同意之前，不會傳送任何內容。"
           },
           "substitutions": {
-            "provider": {
+            "model": {
               "argNum": 1,
               "formatSpecifier": "@"
             },
-            "model": {
+            "provider": {
               "argNum": 2,
               "formatSpecifier": "@"
             }
@@ -135799,6 +135799,112 @@
           "stringUnit": {
             "state": "translated",
             "value": "暫不"
+          }
+        }
+      }
+    },
+    "onboarding.consent.health": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training suggestions, not medical advice."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencias de entrenamiento, no asesoramiento médico."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des suggestions d’entraînement, pas des conseils médicaux."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggerimenti per l’allenamento, non consigli medici."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trainingsempfehlungen, keine medizinische Beratung."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trainingssuggesties, geen medisch advies."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Træningsforslag, ikke lægelig rådgivning."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Träningsförslag, inte medicinska råd."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treningsforslag, ikke medisinske råd."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harjoitteluehdotuksia, ei lääketieteellisiä neuvoja."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões de treino, não aconselhamento médico."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugestões de treino, não orientações médicas."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To sugestie treningowe, nie porady medyczne."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "훈련 제안이며 의학적 조언이 아닙니다."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トレーニングの提案であり、医療上の助言ではありません。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅提供训练建议，不构成医疗建议。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅提供訓練建議，不構成醫療建議。"
           }
         }
       }
@@ -136011,112 +136117,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的教練使用 AI"
-          }
-        }
-      }
-    },
-    "onboarding.notice.health": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Training suggestions, not medical advice. Check with a doctor before big changes."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugerencias de entrenamiento, no asesoramiento médico. Consulta con un médico antes de hacer grandes cambios."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Des suggestions d’entraînement, pas des conseils médicaux. Consulte un médecin avant tout changement important."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suggerimenti per l’allenamento, non consigli medici. Consulta un medico prima di apportare grandi cambiamenti."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trainingsempfehlungen, keine medizinische Beratung. Sprich vor größeren Änderungen mit einem Arzt."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trainingssuggesties, geen medisch advies. Overleg met een arts voordat je grote veranderingen aanbrengt."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Træningsforslag, ikke lægelig rådgivning. Tal med en læge før større ændringer."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Träningsförslag, inte medicinska råd. Rådgör med en läkare före stora förändringar."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Treningsforslag, ikke medisinske råd. Snakk med en lege før store endringer."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Harjoitteluehdotuksia, ei lääketieteellisiä neuvoja. Keskustele lääkärin kanssa ennen suuria muutoksia."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestões de treino, não aconselhamento médico. Consulta um médico antes de fazer grandes alterações."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sugestões de treino, não orientações médicas. Consulte um médico antes de fazer grandes mudanças."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To sugestie treningowe, nie porady medyczne. Przed dużymi zmianami skonsultuj się z lekarzem."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "훈련 제안이며 의학적 조언이 아닙니다. 큰 변화를 주기 전에 의사와 상담하세요."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "トレーニングの提案であり、医療上の助言ではありません。大きな変更を行う前に医師に相談してください。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅提供训练建议，不构成医疗建议。进行重大调整前，请咨询医生。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "僅提供訓練建議，不構成醫療建議。進行重大調整前，請諮詢醫師。"
           }
         }
       }

@@ -3048,12 +3048,10 @@
       "added_one": "Lade till {{formattedCount}} kredit",
       "added_other": "Lade till {{formattedCount}} krediter"
     },
-    "notice": {
-      "health": "Träningsförslag, inte medicinska råd. Rådgör med en läkare före stora förändringar."
-    },
     "consent": {
       "title": "Din coach använder AI",
-      "body": "För att svara skickar Enduragent dina meddelanden, ditt tränarminne och träningsdata som du ansluter från intervals.icu till OpenRouter, som skickar dem vidare till {{provider}} för att köra {{model}}. De använder bara dessa data för att generera din tränares svar. Inget skickas innan du godkänner.",
+      "body": "För att {{model}} ska kunna skriva din tränares svar, skickar Enduragent dina meddelanden, ditt tränarminne och dina anslutna träningsdata till OpenRouter och {{provider}}. Inget skickas innan du godkänner.",
+      "health": "Träningsförslag, inte medicinska råd.",
       "accept": "Godkänn och fortsätt",
       "decline": "Inte nu",
       "saveFailed": "Det gick inte att spara ditt samtycke. Försök igen."

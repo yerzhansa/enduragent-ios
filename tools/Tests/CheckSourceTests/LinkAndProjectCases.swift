@@ -218,8 +218,8 @@ extension SourceCases {
 				navigationRoot: boundNavigation,
 				navigationChild:
 					#"struct SettingsView: View { var body: some View { Text("NavigationStack { RecordsView() }") } }"#,
-				"apps/ios/Enduragent/Onboarding/NoticeView.swift":
-					"struct NoticeView: View { var body: some View { NavigationStack { Text(title) } } }",
+				"apps/ios/Enduragent/Onboarding/StarterView.swift":
+					"struct StarterView: View { var body: some View { NavigationStack { Text(title) } } }",
 			]),
 	]
 }

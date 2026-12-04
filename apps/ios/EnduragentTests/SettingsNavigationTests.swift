@@ -9,7 +9,6 @@ extension FixtureLaunchTests {
 		let draft: Draft
 		do {
 			let first = await model(try services())
-			first.continueNotice()
 			if connected {
 				await first.trainingSettings.signIn()
 				try #require(first.didConnect)
@@ -46,7 +45,6 @@ extension FixtureLaunchTests {
 		do {
 			let services = try services()
 			let first = await model(services)
-			first.continueNotice()
 			if connected {
 				await first.trainingSettings.signIn()
 				try #require(first.didConnect)

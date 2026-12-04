@@ -4,8 +4,6 @@ final class ProviderConsentProof: XCTestCase {
 	func testDecliningKeepsChatClosedAndRelaunchAsksAgain() {
 		let app = XCUIApplication()
 		TutorialHarness.launch(app)
-		TutorialHarness.wait(TutorialHarness.named(app, "notice.continue"))
-		TutorialHarness.named(app, "notice.continue").tap()
 		TutorialHarness.wait(TutorialHarness.named(app, "connect.skip"))
 		TutorialHarness.named(app, "connect.skip").tap()
 		TutorialHarness.wait(TutorialHarness.named(app, "starter.start"))

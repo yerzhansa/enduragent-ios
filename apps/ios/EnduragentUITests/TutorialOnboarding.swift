@@ -6,9 +6,6 @@ extension TutorialHarness {
 		_ app: XCUIApplication, language: LanguageTag = .en, captureSetup: () -> Void = {}
 	) {
 		let phrasebook = CatalogPhrasebook(tag: language)
-		let notice = text(app, containing: phrasebook.say(Catalog.onboardingNoticeHealth))
-		guard wait(notice) else { return }
-		named(app, "notice.continue").tap()
 		let signIn = named(app, "connect.signIn")
 		guard waitForProgress(app, to: "the connect step opening", until: { signIn.exists }) else {
 			return
@@ -41,9 +38,11 @@ extension TutorialHarness {
 		wait(named(app, "chat.welcome"))
 	}
 
+	static func isOnConnectStep(_ app: XCUIApplication) -> Bool {
+		named(app, "connect.skip").exists || named(app, "connect.continue").exists
+	}
+
 	static func startUnconnected(_ app: XCUIApplication) {
-		waitForLabel(app, notice)
-		named(app, "notice.continue").tap()
 		let skip = named(app, "connect.skip")
 		wait(skip)
 		skip.tap()
@@ -67,6 +66,10 @@ extension TutorialHarness {
 			named(app, "consent.body").label,
 			phrasebook.say(Catalog.onboardingConsentBody, variables))
 		XCTAssertEqual(accept.label, phrasebook.say(Catalog.onboardingConsentAccept))
+		XCTAssertEqual(
+			named(app, "consent.health").label, phrasebook.say(Catalog.onboardingConsentHealth))
+		XCTAssertEqual(
+			named(app, "consent.privacy").label, phrasebook.say(Catalog.aboutPrivacyPolicy))
 		XCTAssertTrue(named(app, "consent.decline").exists)
 		accept.tap()
 		wait(named(app, "chat.composer"))
