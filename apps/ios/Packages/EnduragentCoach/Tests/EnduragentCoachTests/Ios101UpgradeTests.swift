@@ -67,8 +67,8 @@ extension SwiftDataSuites {
 			}
 			#expect(try mirrored.rowCounts() == mirroredRows)
 
-			let reopened = try RecordStore.onDevice(deviceId: Self.device, directory: directory)
-			let coach = await turns.coach(over: reopened.chain)
+			let reopened = try UpgradeStore(reopening: directory, device: Self.device.rawValue)
+			let coach = await turns.coach(over: reopened.log)
 			let shown = try #require(await coach.currentSnapshot(.main))
 			#expect(shown.turns.map(\.athleteText) == Self.seededTurns + [Self.question])
 			#expect(shown.turns.last.map { replyText($0.state) } == Self.answer)
