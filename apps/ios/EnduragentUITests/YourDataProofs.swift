@@ -7,6 +7,7 @@ final class YourDataProof: XCTestCase {
 	func testDeleteEverythingOpensOnboardingAsAFreshInstall() {
 		let app = YourDataScreen.chatWithOneReply(.erased)
 		YourDataScreen.openScreen(app)
+		YourDataScreen.assertWhereEverythingIsKept(app)
 		TutorialHarness.attach(self, name: "your-data-screen-light", app: app)
 		YourDataScreen.confirm(app, attaching: self)
 		YourDataScreen.outcome(app, Catalog.yourDataDone)
@@ -106,6 +107,19 @@ enum YourDataScreen {
 		XCTAssertEqual(
 			TutorialHarness.named(app, "yourData.delete").label,
 			SupportScreen.say(Catalog.yourDataDeleteEverything))
+	}
+
+	static func assertWhereEverythingIsKept(_ app: XCUIApplication) {
+		let tops = [
+			("yourData.stored", Catalog.yourDataStored), ("yourData.keeps", Catalog.yourDataKeeps),
+			("yourData.iCloudCopy", Catalog.yourDataICloudCopy),
+		].map { identifier, key in
+			let line = TutorialHarness.named(app, identifier)
+			TutorialHarness.wait(line)
+			XCTAssertEqual(line.label, SupportScreen.say(key))
+			return line.frame.minY
+		}
+		XCTAssertEqual(tops, tops.sorted(), "the first section reads stored, keeps, iCloud copy")
 	}
 
 	static func confirm(_ app: XCUIApplication, attaching test: XCTestCase? = nil) {

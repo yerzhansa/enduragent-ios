@@ -158,10 +158,12 @@ The history and review upgrade proofs use committed stores and must pass with ze
 
 ```sh
 swift run --quiet --package-path tools sim build
-swift run --quiet --package-path tools sim test <run id> UpgradeHistoryProof ReviewUpgradeProof
+swift run --quiet --package-path tools sim test <run id> UpgradeHistoryProof ReviewUpgradeProof Ios101UpgradeProof
 ```
 
-Require `4 passed, 0 failed, 0 skipped`. `TutorialHarness.launchUpgrade` uses `FixtureArguments` with an upgrade store policy and completed onboarding, then accepts AI-provider consent. Debug fixture preparation copies the corresponding synced and local databases from `apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/Fixtures/v1-upgrade` or `Fixtures/build-6833d90f` into the app's fixture directory before the store opens.
+Require `5 passed, 0 failed, 0 skipped`. `TutorialHarness.launchUpgrade` uses `FixtureArguments` with an upgrade store policy and completed onboarding, then accepts AI-provider consent. Debug fixture preparation copies the corresponding synced and local databases from `apps/ios/Packages/EnduragentCoach/Tests/EnduragentCoachTests/Fixtures/v1-upgrade` or `Fixtures/build-6833d90f` into the app's fixture directory before the store opens.
+
+`Ios101UpgradeProof` opens the 1.0.1 store that `swift run --quiet --package-path tools upgrade-stores ios-1.0.1` seeded at `ea536aa3` and then opened in that build's app until CloudKit mirrored it. The records open without CloudKit, keep the conversation ongoing and keep the memory, daily note and saved plan.
 
 `UpgradeHistoryProof` opens the history fixture on the welcome and asserts two archived conversations labeled `Earlier chat`. It opens an archive and checks the saved question and reply, the read-only notice, and the absence of composer controls.
 
