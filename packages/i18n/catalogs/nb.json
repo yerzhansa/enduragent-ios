@@ -3208,7 +3208,7 @@
       "title": "Slette alt?",
       "body": "Dette kan ikke angres. Det sletter samtalen, minnet, den lagrede planen og innstillingene dine fra denne iPhonen, nøklene dine fra iCloud-nøkkelring og kredittoppføringen din. Ubrukte kreditter går tapt, også kjøpte, og startkreditter gis bare én gang per iPhone. Bare Apple kan refundere et kjøp."
     },
-    "stored": "Samtalen, minnet, den lagrede planen og innstillingene dine lagres bare på denne iPhonen. Nøklene dine lagres i iCloud-nøkkelring.",
+    "stored": "Samtalen, minnet, den lagrede planen og innstillingene dine lagres på denne iPhonen og i sikkerhetskopiene av den. De synkroniseres ikke til de andre enhetene dine. Nøklene dine lagres i iCloud-nøkkelring.",
     "keeps": "intervals.icu-kontoen og øktene dine blir værende på intervals.icu.",
     "iCloudCopy": "Hvis du brukte Enduragent 1.0 eller 1.0.1 mens du var logget på iCloud, ligger det fortsatt en kopi i iCloud. Denne versjonen bruker den ikke lenger. Du kan slette den i Innstillinger i iOS under iCloud-lagring.",
     "progress": "Sletter…",

@@ -3208,7 +3208,7 @@
       "title": "¿Eliminar todo?",
       "body": "No se puede deshacer. Esto elimina tu conversación, memoria, plan guardado y ajustes de este iPhone, tus claves del Llavero de iCloud y tu registro de Créditos. Los Créditos no usados se pierden, incluidos los comprados, y los Créditos iniciales solo se dan una vez por iPhone. Solo Apple puede reembolsar una compra."
     },
-    "stored": "Tu conversación, memoria, plan guardado y ajustes se guardan solo en este iPhone. Tus claves se guardan en el Llavero de iCloud.",
+    "stored": "Tu conversación, memoria, plan guardado y ajustes se guardan en este iPhone y en sus copias de seguridad. No se sincronizan con tus otros dispositivos. Tus claves se guardan en el Llavero de iCloud.",
     "keeps": "Tu cuenta de intervals.icu y tus entrenamientos se quedan en intervals.icu.",
     "iCloudCopy": "Si usaste Enduragent 1.0 o 1.0.1 con la sesión iniciada en iCloud, todavía hay una copia en tu iCloud. Esta versión ya no la usa. Puedes eliminarla en Ajustes de iOS, en Almacenamiento de iCloud.",
     "progress": "Eliminando…",

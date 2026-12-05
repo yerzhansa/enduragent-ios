@@ -3208,7 +3208,7 @@
       "title": "Poistetaanko kaikki?",
       "body": "Tätä ei voi perua. Tämä poistaa keskustelusi, muistin, tallennetun suunnitelman ja asetukset tästä iPhonesta, avaimesi iCloud-avainnipusta sekä krediittitietosi. Käyttämättömät krediitit menetetään, myös ostetut, ja aloituskrediitit annetaan vain kerran iPhonea kohden. Vain Apple voi hyvittää ostoksen."
     },
-    "stored": "Keskustelusi, muisti, tallennettu suunnitelma ja asetukset tallennetaan vain tähän iPhoneen. Avaimesi tallennetaan iCloud-avainnippuun.",
+    "stored": "Keskustelusi, muisti, tallennettu suunnitelma ja asetukset tallennetaan tähän iPhoneen ja sen varmuuskopioihin. Niitä ei synkronoida muihin laitteisiisi. Avaimesi tallennetaan iCloud-avainnippuun.",
     "keeps": "intervals.icu-tilisi ja harjoituksesi jäävät intervals.icuun.",
     "iCloudCopy": "Jos käytit Enduragentin versiota 1.0 tai 1.0.1 ollessasi kirjautuneena iCloudiin, iCloudissasi on yhä kopio. Tämä versio ei enää käytä sitä. Voit poistaa sen iOS:n Asetuksista kohdasta iCloud-tallennustila.",
     "progress": "Poistetaan…",

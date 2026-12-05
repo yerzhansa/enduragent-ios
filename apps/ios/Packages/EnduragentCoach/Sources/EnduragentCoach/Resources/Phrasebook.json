@@ -393778,103 +393778,103 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your conversation, memory, saved plan and settings are saved only on this iPhone. Your keys are saved in iCloud Keychain."
+            "value": "Your conversation, memory, saved plan and settings are saved on this iPhone and in its backups. They don't sync to your other devices. Your keys are saved in iCloud Keychain."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu conversación, memoria, plan guardado y ajustes se guardan solo en este iPhone. Tus claves se guardan en el Llavero de iCloud."
+            "value": "Tu conversación, memoria, plan guardado y ajustes se guardan en este iPhone y en sus copias de seguridad. No se sincronizan con tus otros dispositivos. Tus claves se guardan en el Llavero de iCloud."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta conversation, ta mémoire, ton plan enregistré et tes réglages sont enregistrés uniquement sur cet iPhone. Tes clés sont enregistrées dans le trousseau iCloud."
+            "value": "Ta conversation, ta mémoire, ton plan enregistré et tes réglages sont enregistrés sur cet iPhone et dans ses sauvegardes. Ils ne sont pas synchronisés avec tes autres appareils. Tes clés sont enregistrées dans le trousseau iCloud."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La conversazione, la memoria, il piano salvato e le impostazioni sono salvati solo su questo iPhone. Le tue chiavi sono salvate nel Portachiavi iCloud."
+            "value": "La conversazione, la memoria, il piano salvato e le impostazioni sono salvati su questo iPhone e nei suoi backup. Non vengono sincronizzati con i tuoi altri dispositivi. Le tue chiavi sono salvate nel Portachiavi iCloud."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Gespräch, dein Gedächtnis, dein gespeicherter Plan und deine Einstellungen werden nur auf diesem iPhone gespeichert. Deine Schlüssel werden im iCloud-Schlüsselbund gespeichert."
+            "value": "Dein Gespräch, dein Gedächtnis, dein gespeicherter Plan und deine Einstellungen werden auf diesem iPhone und in seinen Backups gespeichert. Sie werden nicht mit deinen anderen Geräten synchronisiert. Deine Schlüssel werden im iCloud-Schlüsselbund gespeichert."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je gesprek, geheugen, opgeslagen plan en instellingen worden alleen op deze iPhone bewaard. Je sleutels worden bewaard in de iCloud-sleutelhanger."
+            "value": "Je gesprek, geheugen, opgeslagen plan en instellingen worden op deze iPhone en in de back-ups daarvan bewaard. Ze worden niet gesynchroniseerd met je andere apparaten. Je sleutels worden bewaard in de iCloud-sleutelhanger."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din samtale, hukommelse, gemte plan og indstillinger gemmes kun på denne iPhone. Dine nøgler gemmes i iCloud-nøglering."
+            "value": "Din samtale, hukommelse, gemte plan og indstillinger gemmes på denne iPhone og i dens backupper. De synkroniseres ikke til dine andre enheder. Dine nøgler gemmes i iCloud-nøglering."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din konversation, ditt minne, din sparade plan och dina inställningar sparas bara på den här iPhonen. Dina nycklar sparas i iCloud-nyckelring."
+            "value": "Din konversation, ditt minne, din sparade plan och dina inställningar sparas på den här iPhonen och i säkerhetskopiorna av den. De synkroniseras inte till dina andra enheter. Dina nycklar sparas i iCloud-nyckelring."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Samtalen, minnet, den lagrede planen og innstillingene dine lagres bare på denne iPhonen. Nøklene dine lagres i iCloud-nøkkelring."
+            "value": "Samtalen, minnet, den lagrede planen og innstillingene dine lagres på denne iPhonen og i sikkerhetskopiene av den. De synkroniseres ikke til de andre enhetene dine. Nøklene dine lagres i iCloud-nøkkelring."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keskustelusi, muisti, tallennettu suunnitelma ja asetukset tallennetaan vain tähän iPhoneen. Avaimesi tallennetaan iCloud-avainnippuun."
+            "value": "Keskustelusi, muisti, tallennettu suunnitelma ja asetukset tallennetaan tähän iPhoneen ja sen varmuuskopioihin. Niitä ei synkronoida muihin laitteisiisi. Avaimesi tallennetaan iCloud-avainnippuun."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tua conversa, memória, plano guardado e definições ficam guardados apenas neste iPhone. As tuas chaves ficam guardadas no Porta-chaves em iCloud."
+            "value": "A tua conversa, memória, plano guardado e definições ficam guardados neste iPhone e nas cópias de segurança dele. Não são sincronizados com os teus outros dispositivos. As tuas chaves ficam guardadas no Porta-chaves em iCloud."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua conversa, memória, plano salvo e ajustes ficam salvos só neste iPhone. Suas chaves ficam salvas nas Chaves do iCloud."
+            "value": "Sua conversa, memória, plano salvo e ajustes ficam salvos neste iPhone e nos backups dele. Eles não são sincronizados com seus outros dispositivos. Suas chaves ficam salvas nas Chaves do iCloud."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twoja rozmowa, pamięć, zapisany plan i ustawienia są zapisane tylko na tym iPhonie. Twoje klucze są zapisane w pęku kluczy iCloud."
+            "value": "Twoja rozmowa, pamięć, zapisany plan i ustawienia są zapisane na tym iPhonie i w jego kopiach zapasowych. Nie są synchronizowane z twoimi innymi urządzeniami. Twoje klucze są zapisane w pęku kluczy iCloud."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "대화, 메모리, 저장된 계획, 설정은 이 iPhone에만 저장됩니다. 키는 iCloud 키체인에 저장됩니다."
+            "value": "대화, 메모리, 저장된 계획, 설정은 이 iPhone과 이 iPhone의 백업에 저장됩니다. 다른 기기로 동기화되지 않습니다. 키는 iCloud 키체인에 저장됩니다."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "会話、メモリ、保存したプラン、設定はこのiPhoneにのみ保存されます。キーはiCloudキーチェーンに保存されます。"
+            "value": "会話、メモリ、保存したプラン、設定はこのiPhoneとそのバックアップに保存されます。ほかのデバイスには同期されません。キーはiCloudキーチェーンに保存されます。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的对话、记忆、已保存的计划和设置只保存在此 iPhone 上。你的密钥保存在 iCloud 钥匙串中。"
+            "value": "你的对话、记忆、已保存的计划和设置保存在此 iPhone 及其备份中。它们不会同步到你的其他设备。你的密钥保存在 iCloud 钥匙串中。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的對話、記憶、已儲存的計畫和設定只會儲存在此 iPhone 上。你的金鑰儲存在 iCloud 鑰匙圈中。"
+            "value": "你的對話、記憶、已儲存的計畫和設定會儲存在此 iPhone 及其備份中。它們不會同步到你的其他裝置。你的金鑰儲存在 iCloud 鑰匙圈中。"
           }
         }
       }

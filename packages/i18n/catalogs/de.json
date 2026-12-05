@@ -3208,7 +3208,7 @@
       "title": "Alles löschen?",
       "body": "Das kann nicht rückgängig gemacht werden. Dadurch werden dein Gespräch, dein Gedächtnis, dein gespeicherter Plan und deine Einstellungen von diesem iPhone gelöscht, deine Schlüssel aus dem iCloud-Schlüsselbund und dein Guthabenpunkte-Konto. Nicht genutzte Guthabenpunkte verfallen, auch gekaufte, und Startguthaben gibt es nur einmal pro iPhone. Nur Apple kann einen Kauf erstatten."
     },
-    "stored": "Dein Gespräch, dein Gedächtnis, dein gespeicherter Plan und deine Einstellungen werden nur auf diesem iPhone gespeichert. Deine Schlüssel werden im iCloud-Schlüsselbund gespeichert.",
+    "stored": "Dein Gespräch, dein Gedächtnis, dein gespeicherter Plan und deine Einstellungen werden auf diesem iPhone und in seinen Backups gespeichert. Sie werden nicht mit deinen anderen Geräten synchronisiert. Deine Schlüssel werden im iCloud-Schlüsselbund gespeichert.",
     "keeps": "Dein intervals.icu-Konto und deine Trainings bleiben auf intervals.icu.",
     "iCloudCopy": "Wenn du Enduragent 1.0 oder 1.0.1 verwendet hast, während du bei iCloud angemeldet warst, liegt noch eine Kopie in deiner iCloud. Diese Version verwendet sie nicht mehr. Du kannst sie in den iOS-Einstellungen unter „iCloud-Speicher“ löschen.",
     "progress": "Wird gelöscht…",
