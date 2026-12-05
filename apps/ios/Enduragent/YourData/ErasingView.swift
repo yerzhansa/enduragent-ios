@@ -35,7 +35,7 @@ struct ErasingView: View {
 		switch model.yourData.phase {
 		case .idle, .deleting:
 			EmptyView()
-		case .finished(.done), .finished(.iCloudLater):
+		case .finished(.done):
 			Section {
 				action(Catalog.commonContinue, "yourData.continue") { model.yourData.finish() }
 			}

@@ -24,7 +24,6 @@ final class InterleavingChainLog: ChainForwardingLog {
 
 	var chainStore: any ReviewChainLog { inner }
 	var deviceId: DeviceID { inner.deviceId }
-	var imports: AsyncStream<Void> { inner.imports }
 	var interleaved: Int { armed.withLock { $0?.ran ?? 0 } }
 
 	func interleave(on query: RecordQuery, times: Int, _ step: @escaping Step) {

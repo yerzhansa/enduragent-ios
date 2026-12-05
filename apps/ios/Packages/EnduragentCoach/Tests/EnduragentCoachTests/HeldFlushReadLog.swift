@@ -41,5 +41,4 @@ final class HeldFlushReadLog: ChainForwardingLog, Sendable {
 
 	func release() { gate.release() }
 
-	var imports: AsyncStream<Void> { inner.imports }
 }

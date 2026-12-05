@@ -3206,22 +3206,22 @@
     "deleteEverything": "Elimina tutto",
     "confirm": {
       "title": "Eliminare tutto?",
-      "body": "L’operazione non si può annullare. Elimina la conversazione, la memoria, il piano salvato, le impostazioni e le chiavi da questo iPhone e dal tuo iCloud, oltre al tuo record dei Crediti. I Crediti non usati vanno persi, compresi quelli acquistati, e i Crediti iniziali vengono dati una sola volta per iPhone. Solo Apple può rimborsare un acquisto."
+      "body": "L’operazione non si può annullare. Elimina la conversazione, la memoria, il piano salvato e le impostazioni da questo iPhone, le tue chiavi dal Portachiavi iCloud e il tuo record dei Crediti. I Crediti non usati vanno persi, compresi quelli acquistati, e i Crediti iniziali vengono dati una sola volta per iPhone. Solo Apple può rimborsare un acquisto."
     },
+    "stored": "La conversazione, la memoria, il piano salvato e le impostazioni sono salvati su questo iPhone e nei suoi backup. Non vengono sincronizzati con i tuoi altri dispositivi. Le tue chiavi sono salvate nel Portachiavi iCloud.",
     "keeps": "Il tuo account intervals.icu e i tuoi allenamenti restano su intervals.icu.",
+    "iCloudCopy": "Se hai usato Enduragent 1.0 o 1.0.1 mentre avevi effettuato l’accesso a iCloud, una copia è ancora nel tuo iCloud. Questa versione non la usa più. Puoi eliminarla in Impostazioni di iOS, alla voce Spazio iCloud.",
     "progress": "Eliminazione…",
-    "done": "Tutto è stato eliminato da questo iPhone, dal tuo iCloud e dal servizio Crediti.",
+    "done": "Tutto è stato eliminato da questo iPhone, dal Portachiavi iCloud e dal servizio Crediti.",
     "notStarted": "Non è stato eliminato nulla. Connettiti a internet e riprova.",
-    "iCloudLater": "Eliminato da questo iPhone e dal servizio Crediti. La tua copia su iCloud verrà eliminata la prossima volta che apri Enduragent mentre questo iPhone è online e ha effettuato l’accesso a iCloud. Se elimini l’app prima di allora, elimina i suoi dati in Impostazioni di iOS, alla voce Spazio iCloud.",
     "busy": "Aspetta che il coach finisca, poi riprova.",
     "notFinished": "Non tutto è stato eliminato da questo iPhone. Riprova.",
     "progressTime": "Può richiedere fino a un minuto.",
-    "tryLater": "Non è stato eliminato nulla da questo iPhone né dal tuo iCloud. Il servizio Crediti è occupato in questo momento. Riprova più tardi.",
-    "creditsUnconfirmed": "Non è stato eliminato nulla. Il servizio Crediti non ha potuto confermare che questo iPhone possiede il tuo record dei Crediti, quindi il record resta lì. Puoi comunque eliminare tutto da questo iPhone e dal tuo iCloud.",
-    "deleteHere": "Elimina da iPhone e iCloud",
+    "tryLater": "Non è stato eliminato nulla. Il servizio Crediti è occupato in questo momento. Riprova più tardi.",
+    "creditsUnconfirmed": "Non è stato eliminato nulla. Il servizio Crediti non ha potuto confermare che questo iPhone possiede il tuo record dei Crediti, quindi il record resta lì. Puoi comunque eliminare tutto il resto da questo iPhone e dal Portachiavi iCloud.",
+    "deleteHere": "Elimina tutto il resto",
     "creditsKept": {
-      "done": "Tutto è stato eliminato da questo iPhone e dal tuo iCloud. Il tuo record dei Crediti resta nel servizio Crediti. Nessuno ha la sua chiave, quindi nessuno può usarlo.",
-      "iCloudLater": "Eliminato da questo iPhone. La tua copia su iCloud verrà eliminata la prossima volta che apri Enduragent mentre questo iPhone è online e ha effettuato l’accesso a iCloud. Se elimini l’app prima di allora, elimina i suoi dati in Impostazioni di iOS, alla voce Spazio iCloud. Il tuo record dei Crediti resta nel servizio Crediti. Nessuno ha la sua chiave, quindi nessuno può usarlo."
+      "done": "Tutto il resto è stato eliminato da questo iPhone e dal Portachiavi iCloud. Il tuo record dei Crediti resta nel servizio Crediti. Nessuno ha la sua chiave, quindi nessuno può usarlo."
     }
   }
 }

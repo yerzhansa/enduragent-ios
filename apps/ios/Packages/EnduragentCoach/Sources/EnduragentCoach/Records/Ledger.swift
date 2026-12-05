@@ -37,13 +37,12 @@ package actor Ledger {
 		log.deviceId
 	}
 
-	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws -> Int
-	{
-		try await log.erase(locality, writtenBefore: cutoff)
+	package func erase(_ locality: RecordLocality) async throws -> Int {
+		try await log.erase(locality)
 	}
 
-	package func confirmSyncedExport(after saved: Date) async throws -> Bool {
-		try await log.confirmSyncedExport(after: saved)
+	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		try await log.erase(locality, writtenBefore: cutoff)
 	}
 
 	package nonisolated func report(_ unsaved: DiagnosticsEvent) {
@@ -151,10 +150,6 @@ package actor Ledger {
 				diagnostics.record(.skippedRecord(skipped))
 			}
 		}
-	}
-
-	package nonisolated var imports: AsyncStream<Void> {
-		log.imports
 	}
 
 	private func append(_ bodies: [RecordBody], locality: RecordLocality, stamp: OperationStamp)

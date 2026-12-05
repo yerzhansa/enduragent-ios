@@ -3206,22 +3206,22 @@
     "deleteEverything": "Slett alt",
     "confirm": {
       "title": "Slette alt?",
-      "body": "Dette kan ikke angres. Det sletter samtalen, minnet, den lagrede planen, innstillingene og nøklene dine fra denne iPhonen og iCloud, i tillegg til kredittoppføringen din. Ubrukte kreditter går tapt, også kjøpte, og startkreditter gis bare én gang per iPhone. Bare Apple kan refundere et kjøp."
+      "body": "Dette kan ikke angres. Det sletter samtalen, minnet, den lagrede planen og innstillingene dine fra denne iPhonen, nøklene dine fra iCloud-nøkkelring og kredittoppføringen din. Ubrukte kreditter går tapt, også kjøpte, og startkreditter gis bare én gang per iPhone. Bare Apple kan refundere et kjøp."
     },
+    "stored": "Samtalen, minnet, den lagrede planen og innstillingene dine lagres på denne iPhonen og i sikkerhetskopiene av den. De synkroniseres ikke til de andre enhetene dine. Nøklene dine lagres i iCloud-nøkkelring.",
     "keeps": "intervals.icu-kontoen og øktene dine blir værende på intervals.icu.",
+    "iCloudCopy": "Hvis du brukte Enduragent 1.0 eller 1.0.1 mens du var logget på iCloud, ligger det fortsatt en kopi i iCloud. Denne versjonen bruker den ikke lenger. Du kan slette den i Innstillinger i iOS under iCloud-lagring.",
     "progress": "Sletter…",
-    "done": "Alt er slettet fra denne iPhonen, iCloud og kreditttjenesten.",
+    "done": "Alt er slettet fra denne iPhonen, iCloud-nøkkelring og kreditttjenesten.",
     "notStarted": "Ingenting ble slettet. Koble til internett og prøv igjen.",
-    "iCloudLater": "Slettet fra denne iPhonen og kreditttjenesten. iCloud-kopien slettes neste gang du åpner Enduragent mens denne iPhonen er tilkoblet internett og logget på iCloud. Hvis du sletter appen før det, sletter du dataene dens i Innstillinger i iOS under iCloud-lagring.",
     "busy": "Vent til coachen er ferdig, og prøv igjen.",
     "notFinished": "Ikke alt ble slettet fra denne iPhonen. Prøv igjen.",
     "progressTime": "Dette kan ta opptil ett minutt.",
-    "tryLater": "Ingenting ble slettet fra denne iPhonen eller iCloud. Kreditttjenesten er opptatt akkurat nå. Prøv igjen senere.",
-    "creditsUnconfirmed": "Ingenting ble slettet. Kreditttjenesten kunne ikke bekrefte at denne iPhonen eier kredittoppføringen din, så oppføringen blir værende der. Du kan likevel slette alt på denne iPhonen og i iCloud.",
-    "deleteHere": "Slett fra iPhone og iCloud",
+    "tryLater": "Ingenting ble slettet. Kreditttjenesten er opptatt akkurat nå. Prøv igjen senere.",
+    "creditsUnconfirmed": "Ingenting ble slettet. Kreditttjenesten kunne ikke bekrefte at denne iPhonen eier kredittoppføringen din, så oppføringen blir værende der. Du kan likevel slette alt annet fra denne iPhonen og iCloud-nøkkelring.",
+    "deleteHere": "Slett alt annet",
     "creditsKept": {
-      "done": "Alt er slettet fra denne iPhonen og iCloud. Kredittoppføringen din blir værende i kreditttjenesten. Ingen har nøkkelen til den, så ingen kan bruke den.",
-      "iCloudLater": "Slettet fra denne iPhonen. iCloud-kopien slettes neste gang du åpner Enduragent mens denne iPhonen er tilkoblet internett og logget på iCloud. Hvis du sletter appen før det, sletter du dataene dens i Innstillinger i iOS under iCloud-lagring. Kredittoppføringen din blir værende i kreditttjenesten. Ingen har nøkkelen til den, så ingen kan bruke den."
+      "done": "Alt annet er slettet fra denne iPhonen og iCloud-nøkkelring. Kredittoppføringen din blir værende i kreditttjenesten. Ingen har nøkkelen til den, så ingen kan bruke den."
     }
   }
 }

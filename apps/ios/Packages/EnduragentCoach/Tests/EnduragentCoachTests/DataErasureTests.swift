@@ -13,7 +13,7 @@ import Testing
 		#expect(rig.device.erasureRun?.progress == .askingCredits)
 		#expect(await coach.continueErasure(run) == .done(.erased))
 
-		try await rig.expectEverythingErased(iCloudPending: false)
+		try await rig.expectEverythingErased()
 		#expect(rig.credits.calls == [.erase])
 	}
 
@@ -32,14 +32,14 @@ import Testing
 
 		#expect(await coach.continueErasure(try await rig.begin(coach)) == outcome)
 
-		#expect(rig.device.erasure == nil)
+		#expect(rig.device.erasureRun == nil)
 		try await rig.expectNothingErased()
 		#expect(
 			coach.diagnostics.entries.map(\.event).contains(
 				.erasureNotStarted(FailureCode(failure))))
 	}
 
-	@Test func anAthleteWhoseRecordIsNotConfirmedCanDeleteThisPhoneAndICloudAndIsToldWhatStayed()
+	@Test func anAthleteWhoseRecordIsNotConfirmedCanDeleteEverythingElseAndIsToldWhatStayed()
 		async throws
 	{
 		let rig = try await ErasureRig()
@@ -47,7 +47,7 @@ import Testing
 		let first = rig.launch()
 		#expect(await first.continueErasure(try await rig.begin(first)) == .creditsUnconfirmed)
 
-		let kept = try await rig.begin(first, .thisPhoneAndICloud)
+		let kept = try await rig.begin(first, .keepingCreditsRecord)
 		try rig.fail(.keychain)
 		guard case .notFinished(.keychain, _) = await first.continueErasure(kept) else {
 			Issue.record("the stopped run did not report the Keychain step")
@@ -57,11 +57,11 @@ import Testing
 
 		let resumed = try #require(rig.device.erasureRun)
 		#expect(await rig.launch().continueErasure(resumed) == .done(.kept))
-		try await rig.expectEverythingErased(iCloudPending: false)
+		try await rig.expectEverythingErased()
 		#expect(rig.credits.calls == [.erase])
 	}
 
-	@Test(arguments: [ErasureStep.iCloud, .deviceRecords, .files, .keychain])
+	@Test(arguments: ErasureStep.allCases)
 	func aRunStoppedAtAStepResumesAfterRelaunchWithoutAskingCreditsAgain(_ step: ErasureStep)
 		async throws
 	{
@@ -81,7 +81,7 @@ import Testing
 
 		try rig.recover(step)
 		#expect(await rig.launch().continueErasure(saved) == .done(.erased))
-		try await rig.expectEverythingErased(iCloudPending: false)
+		try await rig.expectEverythingErased()
 		#expect(rig.credits.calls == [.erase])
 	}
 
@@ -91,94 +91,52 @@ import Testing
 
 		let resumed = try #require(rig.device.erasureRun)
 		#expect(await rig.launch().continueErasure(resumed) == .done(.erased))
-		try await rig.expectEverythingErased(iCloudPending: false)
+		try await rig.expectEverythingErased()
 		#expect(rig.credits.calls == [.erase])
 	}
 
-	@Test func anUnconfirmedExportFinishesOnThisPhoneAndKeepsTheICloudMarker() async throws {
+	@Test(arguments: [
+		DeadMarker(["step": "iCloudPending"], dated: false),
+		DeadMarker(["step": "iCloudConfirmed"], dated: true),
+		DeadMarker(["step": "erasingLocally"], dated: true),
+	])
+	func aMarkerThatDecodesToNothingIsDroppedAtLaunchWithoutErasingAnything(_ dead: DeadMarker)
+		async throws
+	{
 		let rig = try await ErasureRig()
-		rig.records.export = .noAccount
-		let coach = rig.launch()
+		var marker: [String: Any] = dead.fields
+		if dead.dated { marker["began"] = ErasureRig.began }
+		rig.storeMarker(marker)
+		#expect(rig.device.erasureRun == nil)
 
-		#expect(await coach.continueErasure(try await rig.begin(coach)) == .iCloudLater(.erased))
-		try await rig.expectEverythingErased(iCloudPending: true)
+		await rig.launch().finishUnconfirmedErasure(rig.device)
+
+		#expect(rig.storedMarker == nil)
+		try await rig.expectNothingErased()
 	}
 
 	@Test(arguments: [
-		(FixtureExport.noAccount, ErasureOutcome.iCloudLater(.erased)),
-		(.confirmed, .done(.erased)),
+		LegacyRun(["step": "askingCredits"], resumes: .askingCredits, ends: .done(.erased)),
+		LegacyRun.erasingLocally(.erased, iCloud: "notErased"),
+		LegacyRun.erasingLocally(.erased, iCloud: "erasedUnconfirmed"),
+		LegacyRun.erasingLocally(.erased, iCloud: "confirmed"),
+		LegacyRun.erasingLocally(.kept, iCloud: "notErased"),
+		LegacyRun.erasingLocally(.kept, iCloud: "erasedUnconfirmed"),
+		LegacyRun.erasingLocally(.kept, iCloud: "confirmed"),
 	])
-	func aRunResumedAfterTheSyncedDeleteWaitsForAnExportAgain(
-		_ export: FixtureExport, _ outcome: ErasureOutcome
-	) async throws {
+	func aRunLeftBy101ResumesAndConvergesWhenRunTwice(_ legacy: LegacyRun) async throws {
 		let rig = try await ErasureRig()
-		rig.records.export = .held
-		let first = rig.launch()
-		let run = try await rig.begin(first)
-		let killed = Task { await first.continueErasure(run) }
-		try await rig.waitUntilSyncedRowsAreGone()
-		killed.cancel()
-		_ = await killed.value
+		var marker: [String: Any] = legacy.fields
+		marker["began"] = ErasureRig.began
+		rig.storeMarker(marker)
+		await rig.launch().finishUnconfirmedErasure(rig.device)
 
-		rig.records.export = export
 		let resumed = try #require(rig.device.erasureRun)
-		#expect(await rig.launch().continueErasure(resumed) == outcome)
-		try await rig.expectEverythingErased(iCloudPending: outcome == .iCloudLater(.erased))
-	}
-
-	@Test func aRunThatFindsNoSyncedRowsDoesNotReportICloudAsDeleted() async throws {
-		let rig = try await ErasureRig()
-		_ = try await rig.records.erase(.synced, writtenBefore: nil)
-		let coach = rig.launch()
-
-		#expect(await coach.continueErasure(try await rig.begin(coach)) == .iCloudLater(.erased))
-		try await rig.expectEverythingErased(iCloudPending: true)
-	}
-
-	@Test(arguments: [FixtureExport.noAccount, .confirmed])
-	func theNextLaunchDeletesOnlyRowsWrittenBeforeTheErasureAndClearsTheMarkerAfterAnExport(
-		_ export: FixtureExport
-	) async throws {
-		let rig = try await ErasureRig()
-		let began = Date(timeIntervalSince1970: 1)
-		rig.device.mark(.iCloudPending(began: began))
-		let fresh = DeviceID(rawValue: "phone-after-erasure")
-		let records = FaultInjectingRecordLog(wrapping: InMemoryRecordLog(deviceId: fresh))
-		records.export = export
-		try await records.append(
-			[
-				storedRecord(
-					device: ErasureRig.phone, wall: 500,
-					body: .synced(sampleUser(chatId: .main, text: "returning"))),
-				storedRecord(
-					device: DeviceID(rawValue: "other-phone"), wall: 2_000,
-					body: .synced(sampleUser(chatId: .main, text: "written after"))),
-				storedRecord(
-					device: fresh, wall: 3_000,
-					body: .synced(sampleUser(chatId: .main, text: "new"))),
-			], locality: .synced)
-		let coach = rig.launch(records: records)
-
-		await coach.eraseReturningRows(rig.device)
-		await coach.pendingErasure?.value
-
-		let left = try await records.fetch(RecordQuery(scope: .everySynced)).records
-		#expect(left.map(messageText) == ["written after", "new"])
-		#expect(rig.device.erasure == (export == .confirmed ? nil : .iCloudPending(began: began)))
-	}
-
-	@Test func theSweepLeavesANewerRunsMarker() async throws {
-		let rig = try await ErasureRig()
-		rig.device.mark(.iCloudPending(began: Date(timeIntervalSince1970: 1)))
-		rig.records.export = .held
-		let coach = rig.launch()
-		await coach.eraseReturningRows(rig.device)
-
-		_ = try await rig.begin(coach)
-		rig.records.export = .confirmed
-		await coach.pendingErasure?.value
-
-		#expect(rig.device.erasureRun?.progress == .askingCredits)
+		#expect(resumed.progress == legacy.resumes)
+		#expect(resumed.began == ErasureRig.began)
+		#expect(await rig.launch().continueErasure(resumed) == legacy.ends)
+		#expect(await rig.launch().continueErasure(resumed) == legacy.ends)
+		try await rig.expectEverythingErased()
 	}
 
 	@Test func aRunningTurnOrAnOpenMessageWindowRefusesToBegin() async throws {
@@ -196,7 +154,7 @@ import Testing
 		window.release(quickWindow.window)
 		try await waitForArrival(at: gate)
 		#expect(await coach.beginErasure(rig.device, .everything) == .busy)
-		#expect(rig.device.erasure == nil)
+		#expect(rig.device.erasureRun == nil)
 
 		await gate.release()
 		_ = try #require(await coach.settledState(of: turn, in: .main))
@@ -232,10 +190,39 @@ private enum ErasureRigFailure: Error {
 	case busy
 }
 
+struct DeadMarker: Sendable {
+	let fields: [String: String]
+	let dated: Bool
+
+	init(_ fields: [String: String], dated: Bool) {
+		self.fields = fields
+		self.dated = dated
+	}
+}
+
+struct LegacyRun: Sendable {
+	let fields: [String: String]
+	let resumes: ErasureProgress
+	let ends: ErasureOutcome
+
+	init(_ fields: [String: String], resumes: ErasureProgress, ends: ErasureOutcome) {
+		self.fields = fields
+		self.resumes = resumes
+		self.ends = ends
+	}
+
+	static func erasingLocally(_ credits: CreditsRecordFate, iCloud: String) -> LegacyRun {
+		LegacyRun(
+			["step": "erasingLocally", "credits": credits.rawValue, "iCloud": iCloud],
+			resumes: .erasingLocally(LocalErasure(credits: credits)), ends: .done(credits))
+	}
+}
+
 private final class ErasureRig: Sendable {
 	static let phone = DeviceID(rawValue: "phone-before-erasure")
 	static let now = "1998-06-13T08:00:00+02:00"
 	static let began = FixedClock(now: now, timeZone: "Europe/Amsterdam").now
+	static let markerKey = "enduragent.erasure"
 	let directory: URL
 	let suite: String
 	let device: DeviceDefaults
@@ -325,19 +312,16 @@ private final class ErasureRig: Sendable {
 		return run
 	}
 
-	func waitUntilSyncedRowsAreGone() async throws {
-		let deadline = ContinuousClock.now + TestWaitLimit.hangGuard.duration
-		while try await !records.fetch(RecordQuery(scope: .everySynced)).records.isEmpty,
-			ContinuousClock.now < deadline
-		{
-			try await Task.sleep(for: .milliseconds(10))
-		}
-		try #require(try await records.fetch(RecordQuery(scope: .everySynced)).records.isEmpty)
+	func storeMarker(_ marker: [String: Any]) {
+		UserDefaults(suiteName: suite)?.set(marker, forKey: Self.markerKey)
+	}
+
+	var storedMarker: Any? {
+		UserDefaults(suiteName: suite)?.object(forKey: Self.markerKey)
 	}
 
 	func fail(_ step: ErasureStep) throws {
 		switch step {
-		case .iCloud: records.failErasures = [.synced]
 		case .deviceRecords: records.failErasures = [.deviceLocal]
 		case .files:
 			try FileManager.default.setAttributes(
@@ -353,7 +337,7 @@ private final class ErasureRig: Sendable {
 			[.posixPermissions: 0o700], ofItemAtPath: directory.path)
 	}
 
-	func expectEverythingErased(iCloudPending: Bool) async throws {
+	func expectEverythingErased() async throws {
 		#expect(try await records.fetch(RecordQuery(scope: .everySynced)).records.isEmpty)
 		#expect(try await records.fetch(RecordQuery(scope: .everyDeviceLocal)).records.isEmpty)
 		let store = ICloudKeychainStore(backing: backing)
@@ -368,7 +352,7 @@ private final class ErasureRig: Sendable {
 		#expect(defaults.string(forKey: "enduragent.deviceId") == nil)
 		#expect(defaults.object(forKey: "enduragent.onboardingCompleted") == nil)
 		#expect(defaults.string(forKey: "other.setting") == "other")
-		#expect(device.erasure == (iCloudPending ? .iCloudPending(began: Self.began) : nil))
+		#expect(storedMarker == nil)
 	}
 
 	func expectNothingErased() async throws {

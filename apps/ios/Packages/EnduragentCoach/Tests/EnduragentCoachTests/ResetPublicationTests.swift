@@ -51,7 +51,6 @@ private struct ResetPublicationLog: ChainForwardingLog {
 
 	init(inner: any ReviewChainLog) { self.inner = HeldFlushReadLog(inner: inner) }
 	var deviceId: DeviceID { inner.deviceId }
-	var imports: AsyncStream<Void> { inner.imports }
 	var reached: AsyncStream<Void> { inner.reached }
 	func release() { inner.release() }
 

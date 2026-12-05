@@ -34,7 +34,7 @@ extension SwiftDataSuites {
 			try await log.append(records, locality: .synced)
 
 			let rows = try ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "synced.store")
 				)
 				.container
@@ -98,7 +98,7 @@ extension SwiftDataSuites {
 
 			let rows = try ["synced.store", "local.store"].flatMap { file in
 				try ModelContext(
-					try ModelContainerHandle.withoutCloudKit(
+					try ModelContainerHandle.uncached(
 						storeURL: root.appending(path: file)
 					)
 					.container

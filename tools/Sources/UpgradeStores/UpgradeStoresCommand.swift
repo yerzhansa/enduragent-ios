@@ -12,24 +12,27 @@ struct UpgradeStoreSeed {
 	let destinationVariable: String
 	let scenarios: [String]
 	let appFixtures: [String]
+	let cloudKitDevice: String?
 
 	static let all = [
 		UpgradeStoreSeed(
 			fixture: "v1-upgrade", commit: "82254bbda75ba79b0156d7efd3deac223489b2b0",
 			seed: "V1UpgradeStoreSeed", destinationVariable: "V1_UPGRADE_DESTINATION",
-			scenarios: ["history", "review"], appFixtures: [UpgradeStoresCommand.firstWeek]),
+			scenarios: ["history", "review"], appFixtures: [UpgradeStoresCommand.firstWeek],
+			cloudKitDevice: nil),
 		UpgradeStoreSeed(
 			fixture: "pre-vault-5de5c782", commit: "5de5c782689764543b6d12aa30690912b21f53ee",
 			seed: "PreVaultStoreSeed", destinationVariable: "UPGRADE_STORE_DESTINATION",
-			scenarios: [""], appFixtures: [UpgradeStoresCommand.firstWeek]),
+			scenarios: [""], appFixtures: [UpgradeStoresCommand.firstWeek], cloudKitDevice: nil),
 		UpgradeStoreSeed(
 			fixture: "build-2bbe2ee", commit: "2bbe2ee52bb7e8e0df277ae978a89c39d780acf8",
 			seed: "Build2bbe2eeStoreSeed", destinationVariable: "UPGRADE_STORE_DESTINATION",
-			scenarios: [""], appFixtures: [UpgradeStoresCommand.firstWeek]),
+			scenarios: [""], appFixtures: [UpgradeStoresCommand.firstWeek], cloudKitDevice: nil),
 		UpgradeStoreSeed(
 			fixture: "build-6833d90f", commit: "6833d90fcc1f98cc34feb4a6a7c7d30eff92d830",
 			seed: "Build6833d90fStoreSeed", destinationVariable: "UPGRADE_STORE_DESTINATION",
-			scenarios: ["open-review", "unknown-write", "completed"], appFixtures: []),
+			scenarios: ["open-review", "unknown-write", "completed"], appFixtures: [],
+			cloudKitDevice: nil),
 		UpgradeStoreSeed(
 			fixture: "build-d6f89d9b", commit: "d6f89d9b5ea7cb3ba196bd41bbb9bd9f865ca51f",
 			seed: "BuildD6f89d9bStoreSeed", destinationVariable: "UPGRADE_STORE_DESTINATION",
@@ -37,11 +40,15 @@ struct UpgradeStoreSeed {
 				"waiting-review", "reprinted-numbers", "reprinted-authored-steps",
 				"misread-intervals-number",
 			],
-			appFixtures: []),
+			appFixtures: [], cloudKitDevice: nil),
 		UpgradeStoreSeed(
 			fixture: "build-0f943324", commit: "0f94332400e29b9c256e046ee262f4e2672c764f",
 			seed: "Build0f943324StoreSeed", destinationVariable: "UPGRADE_STORE_DESTINATION",
-			scenarios: ["filled"], appFixtures: []),
+			scenarios: ["filled"], appFixtures: [], cloudKitDevice: nil),
+		UpgradeStoreSeed(
+			fixture: "ios-1.0.1", commit: "ea536aa33b621ad5093a7c22b62872dd2d5c8a3d",
+			seed: "Ios101StoreSeed", destinationVariable: "UPGRADE_STORE_DESTINATION",
+			scenarios: ["filled"], appFixtures: [], cloudKitDevice: "ios-1.0.1"),
 	]
 }
 
@@ -49,7 +56,8 @@ struct UpgradeStoreSeed {
 struct UpgradeStoresCommand {
 	static let package = "apps/ios/Packages/EnduragentCoach"
 	static let firstWeek = "apps/ios/Enduragent/Fixtures/FirstWeekFixture.swift"
-	static let stores = ["synced-records.store", "local-records.store"]
+	static let syncedStore = "synced-records.store"
+	static let stores = [syncedStore, "local-records.store"]
 
 	let root: String
 	let files = FileManager.default
@@ -92,7 +100,7 @@ struct UpgradeStoresCommand {
 		try require(
 			"git",
 			["-C", root, "archive", "--output", archive, seed.commit, Self.package]
-				+ seed.appFixtures)
+				+ seed.appFixtures + (seed.cloudKitDevice == nil ? [] : Self.appSources))
 		try require("tar", ["-x", "-C", scratch, "-f", archive])
 		let package = NodePath.join(scratch, Self.package)
 		let tests = NodePath.join(package, "Tests/EnduragentCoachTests")
@@ -113,20 +121,29 @@ struct UpgradeStoresCommand {
 			"swift",
 			["test", "--disable-sandbox", "--package-path", package, "--filter", seed.seed],
 			environment: environment)
+		let stores =
+			try seed.cloudKitDevice.map {
+				try touchWithCloudKit(generated, scenarios: seed.scenarios, as: $0, in: scratch)
+			} ?? generated
 		let fixtures = NodePath.join(root, Self.package, "Tests/EnduragentCoachTests/Fixtures")
 		for scenario in seed.scenarios {
-			let destination = NodePath.join(fixtures, seed.fixture, scenario)
-			if files.fileExists(atPath: destination) { try files.removeItem(atPath: destination) }
-			try files.createDirectory(atPath: destination, withIntermediateDirectories: true)
-			for store in Self.stores {
-				let source = NodePath.join(generated, scenario, store)
-				try require("sqlite3", [source, "PRAGMA wal_checkpoint(TRUNCATE);"])
-				try files.copyItem(atPath: source, toPath: NodePath.join(destination, store))
-			}
+			try copyStores(
+				from: NodePath.join(stores, scenario),
+				to: NodePath.join(fixtures, seed.fixture, scenario))
 		}
 	}
 
-	private func require(
+	func copyStores(from source: String, to destination: String) throws {
+		if files.fileExists(atPath: destination) { try files.removeItem(atPath: destination) }
+		try files.createDirectory(atPath: destination, withIntermediateDirectories: true)
+		for store in Self.stores {
+			let path = NodePath.join(source, store)
+			try require("sqlite3", [path, "PRAGMA wal_checkpoint(TRUNCATE);"])
+			try files.copyItem(atPath: path, toPath: NodePath.join(destination, store))
+		}
+	}
+
+	func require(
 		_ command: String, _ arguments: [String], environment: [String: String]? = nil
 	) throws {
 		let end = try Subprocess(environment: environment).run(

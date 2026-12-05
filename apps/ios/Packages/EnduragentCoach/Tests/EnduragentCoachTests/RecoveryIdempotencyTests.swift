@@ -320,5 +320,4 @@ final class DeviceAliasLog: ChainForwardingLog, Sendable {
 		try await inner.fetch(query)
 	}
 
-	var imports: AsyncStream<Void> { inner.imports }
 }

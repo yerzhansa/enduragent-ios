@@ -69,7 +69,6 @@ package enum DiagnosticsEvent: Sendable, Equatable {
 	case replyObservedUnsaved(AttemptID, FailureCode)
 	case skippedRecord(SkippedRow)
 	case recoveryUnavailable(LedgerFailure)
-	case importsUnavailable(ChatID, LedgerFailure)
 	case secureStorageFailed(CredentialSlot, failure: KeychainStoreError)
 	case preferencesUnavailable(LedgerFailure)
 	case snapshotReadFailed(AttemptID, SnapshotLineKind, TrainingFailure)
@@ -86,7 +85,6 @@ package enum DiagnosticsEvent: Sendable, Equatable {
 	case diagnosticsFileFailed(DiagnosticsFileFailure, FailureCode)
 	case erasureNotStarted(FailureCode)
 	case erasureNotFinished(ErasureStep, FailureCode)
-	case erasureUnconfirmed(FailureCode)
 	case purchaseNotFinished(PurchaseStep, FailureCode)
 }
 

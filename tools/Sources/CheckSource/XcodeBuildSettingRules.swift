@@ -17,6 +17,7 @@ extension SourceChecker {
 		let shared = try configurations(project).map {
 			(name: try $0.member("name"), settings: try $0.member("buildSettings"))
 		}
+		var appEntitlements: [String] = []
 		for id in try project.member("targets").elements() {
 			let target = try objects.member(id)
 			for configuration in try configurations(target) {
@@ -40,10 +41,15 @@ extension SourceChecker {
 					try findings.report(file, "xcode-shared-build-settings")
 				}
 				guard
-					try target.member("productType").isString("com.apple.product-type.application"),
-					name.isString("DebugKeychainProof")
+					try target.member("productType").isString("com.apple.product-type.application")
 				else { continue }
 				let entitlementPath = try setting("CODE_SIGN_ENTITLEMENTS")
+				if case .string(let relativePath) = entitlementPath,
+					!appEntitlements.contains(where: { $0.hasSameUnits(as: relativePath) })
+				{
+					appEntitlements.append(relativePath)
+				}
+				guard name.isString("DebugKeychainProof") else { continue }
 				guard entitlementPath.isTruthy else {
 					try findings.report(file, "keychain-proof-storage-isolation")
 					continue
@@ -59,15 +65,26 @@ extension SourceChecker {
 				}
 			}
 		}
+		for relativePath in appEntitlements {
+			let entitlements = try readPlist(
+				NodePath.resolve(NodePath.dirname(path), "..", relativePath))
+			if try hasICloudEntitlement(entitlements) {
+				try findings.report(file, "app-entitlements-without-icloud", key: relativePath)
+			}
+		}
 	}
 
 	private func isIsolatedProof(_ entitlements: JSONValue, bundle: JSONValue) throws -> Bool {
 		let groups = try entitlements.member("keychain-access-groups")
-		guard bundle.isString("icu.enduragent.keychainproof"), case .array(let list) = groups,
-			list.count == 1, list[0].isString("$(AppIdentifierPrefix)icu.enduragent.keychainproof")
+		guard bundle.isString("icu.enduragent.keychainproof"), case .array(let list) = groups
 		else { return false }
-		guard case .object(let members) = entitlements else { return true }
-		return try !members.contains {
+		return list.count == 1
+			&& list[0].isString("$(AppIdentifierPrefix)icu.enduragent.keychainproof")
+	}
+
+	private func hasICloudEntitlement(_ entitlements: JSONValue) throws -> Bool {
+		guard case .object(let members) = entitlements else { return false }
+		return try members.contains {
 			try patterns.test(#"^com\.apple\.developer\.(?:icloud|ubiquity)-"#, $0.key)
 		}
 	}

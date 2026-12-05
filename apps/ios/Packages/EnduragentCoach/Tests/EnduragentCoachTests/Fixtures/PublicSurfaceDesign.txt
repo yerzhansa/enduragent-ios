@@ -149,7 +149,6 @@ Coach.creditsIdentity()
 Coach.creditsOffers(in:)
 Coach.decide(_:in:)
 Coach.decide(_:in:)
-Coach.eraseReturningRows(_:)
 Coach.history()
 Coach.init(sport:ports:builtInModel:displayLocale:coalescing:)
 Coach.languagePreference()
@@ -306,7 +305,6 @@ DraftID.init(rawValue:)
 DraftID.rawValue
 ErasureOutcome
 ErasureOutcome.done
-ErasureOutcome.iCloudLater
 ErasureOutcome.notFinished
 ErasureOutcome.notStarted
 ErasureStart
@@ -315,7 +313,6 @@ ErasureStart.busy
 ErasureStep
 ErasureStep.deviceRecords
 ErasureStep.files
-ErasureStep.iCloud
 ErasureStep.keychain
 ExecutionHost
 ExecutionHost.beginLease(_:onExpiry:)
@@ -1004,6 +1001,7 @@ AccessConsent.required
 AccessConsent.accepted
 AccessConsent.unavailable
 Coach.beginErasure(_:_:)
+Coach.finishUnconfirmedErasure(_:)
 ConsentTarget
 ConsentTarget.method
 ConsentTarget.entry
@@ -1023,4 +1021,4 @@ ErasureOutcome.tryLater
 ErasureRun
 ErasureScope
 ErasureScope.everything
-ErasureScope.thisPhoneAndICloud
+ErasureScope.keepingCreditsRecord

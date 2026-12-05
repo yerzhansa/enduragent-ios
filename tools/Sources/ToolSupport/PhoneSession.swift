@@ -98,13 +98,6 @@ public enum PhoneDriver: Sendable, Equatable, Decodable {
 
 public enum PhoneBuild: String, Sendable, Equatable {
 	case testFlight, debug
-
-	public var cloudKitEnvironment: String {
-		switch self {
-		case .testFlight: "Production"
-		case .debug: "Development"
-		}
-	}
 }
 
 public struct RunnerTest: Sendable, Equatable, Decodable {

@@ -95,13 +95,11 @@ struct SkippingLog: RecordLog {
 		try await base.latest(locality: locality, writtenBy: writtenBy)
 	}
 
-	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws -> Int {
+	func erase(_ locality: RecordLocality) async throws -> Int {
+		try await base.erase(locality)
+	}
+
+	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
 		try await base.erase(locality, writtenBefore: cutoff)
 	}
-
-	func confirmSyncedExport(after saved: Date) async throws -> Bool {
-		try await base.confirmSyncedExport(after: saved)
-	}
-
-	var imports: AsyncStream<Void> { base.imports }
 }

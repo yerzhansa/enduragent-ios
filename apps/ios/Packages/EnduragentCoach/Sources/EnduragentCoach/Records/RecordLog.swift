@@ -102,9 +102,8 @@ package protocol RecordLog: Sendable {
 	func append(_ batch: [AthleteRecord], locality: RecordLocality) async throws
 	func fetch(_ query: RecordQuery) async throws -> RecordPage
 	func latest(locality: RecordLocality, writtenBy: DeviceID) async throws -> RecordCursor?
-	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws -> Int
-	func confirmSyncedExport(after saved: Date) async throws -> Bool
-	var imports: AsyncStream<Void> { get }
+	func erase(_ locality: RecordLocality) async throws -> Int
+	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int
 }
 
 package struct RecordCursor: Sendable, Equatable {
@@ -146,7 +145,7 @@ package struct RecordDecodeFailure: Error, Sendable, Equatable {
 package struct SwiftDataRecordLog: RecordLog {
 	package static let erasePage = 200
 	package let deviceId: DeviceID
-	let synced: ModelContainerHandle
+	private let synced: ModelContainerHandle
 	private let local: ModelContainerHandle
 
 	package init(deviceId: DeviceID, synced: ModelContainerHandle, local: ModelContainerHandle) {
@@ -244,15 +243,24 @@ package struct SwiftDataRecordLog: RecordLog {
 		return RecordPage(records: records.sorted { $0.hlc < $1.hlc }, skipped: skipped)
 	}
 
-	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws
-		-> Int
-	{
+	package func erase(_ locality: RecordLocality) async throws -> Int {
+		try erase(locality, matching: FetchDescriptor<StoredAthleteRecord>())
+	}
+
+	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		let cutoffMs = wallMs(cutoff)
+		return try erase(
+			locality,
+			matching: FetchDescriptor<StoredAthleteRecord>(
+				predicate: #Predicate { $0.hlcWallMs < cutoffMs }))
+	}
+
+	private func erase(
+		_ locality: RecordLocality, matching descriptor: FetchDescriptor<StoredAthleteRecord>
+	) throws -> Int {
 		let context = ModelContext(container(for: locality))
 		context.autosaveEnabled = false
-		let bounded = cutoff != nil
-		let cutoffMs = cutoff.map(wallMs) ?? 0
-		var descriptor = FetchDescriptor<StoredAthleteRecord>(
-			predicate: #Predicate { !bounded || $0.hlcWallMs < cutoffMs })
+		var descriptor = descriptor
 		descriptor.fetchLimit = Self.erasePage
 		var erased = 0
 		while true {
@@ -329,12 +337,10 @@ extension SwiftDataRecordLog: ReviewChainLog {
 
 package final class ModelContainerHandle: Sendable {
 	let container: ModelContainer
-	let cloudKitContainer: String?
 	let chain = Mutex(())
 
-	init(container: ModelContainer, cloudKitContainer: String?) {
+	init(container: ModelContainer) {
 		self.container = container
-		self.cloudKitContainer = cloudKitContainer
 	}
 }
 

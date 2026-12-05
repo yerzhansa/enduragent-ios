@@ -56,24 +56,19 @@ package final class InMemoryRecordLog: ReviewChainLog, @unchecked Sendable {
 		records.filter { recordMatches($0, query) }.max { $0.hlc < $1.hlc }
 	}
 
-	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws
-		-> Int
-	{
-		let cutoffMs = cutoff.map(wallMs)
-		return records.withLock { records in
-			let before = records.count
-			records.removeAll { record in
-				guard record.locality == locality else { return false }
-				guard let cutoffMs else { return true }
-				return record.hlc.wallMs < cutoffMs
-			}
-			return before - records.count
-		}
+	package func erase(_ locality: RecordLocality) async throws -> Int {
+		remove { $0.locality == locality }
 	}
 
-	package func confirmSyncedExport(after saved: Date) async throws -> Bool { true }
+	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		remove { $0.locality == locality && $0.hlc.wallMs < wallMs(cutoff) }
+	}
 
-	package var imports: AsyncStream<Void> {
-		AsyncStream { _ in }
+	private func remove(_ matches: (AthleteRecord) -> Bool) -> Int {
+		records.withLock { records in
+			let before = records.count
+			records.removeAll(where: matches)
+			return before - records.count
+		}
 	}
 }

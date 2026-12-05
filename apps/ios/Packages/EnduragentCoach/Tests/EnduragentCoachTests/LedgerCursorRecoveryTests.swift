@@ -111,9 +111,9 @@ extension SwiftDataSuites {
 		private func fixture() throws -> (log: SwiftDataRecordLog, context: ModelContext) {
 			let root = try TestTemporaryFolders.make()
 			try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-			let synced = try ModelContainerHandle.withoutCloudKit(
+			let synced = try ModelContainerHandle.uncached(
 				storeURL: root.appending(path: "synced.store"))
-			let local = try ModelContainerHandle.withoutCloudKit(
+			let local = try ModelContainerHandle.uncached(
 				storeURL: root.appending(path: "local.store"))
 			let context = ModelContext(synced.container)
 			context.autosaveEnabled = false

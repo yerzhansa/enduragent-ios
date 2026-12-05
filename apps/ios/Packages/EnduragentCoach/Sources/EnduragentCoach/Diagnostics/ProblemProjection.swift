@@ -8,7 +8,6 @@ package enum ProblemKind: String, Sendable, Codable, CaseIterable {
 	case replyObservedUnsaved
 	case skippedRecord
 	case recoveryUnavailable
-	case importsUnavailable
 	case secureStorageFailed
 	case preferencesUnavailable
 	case snapshotReadFailed
@@ -25,7 +24,6 @@ package enum ProblemKind: String, Sendable, Codable, CaseIterable {
 	case diagnosticsFileFailed
 	case erasureNotStarted
 	case erasureNotFinished
-	case erasureUnconfirmed
 	case purchaseNotFinished
 }
 
@@ -50,10 +48,6 @@ extension DiagnosticsEvent {
 			ProblemLine(.skippedRecord, cause: row.code, row: row.text)
 		case .recoveryUnavailable(let failure):
 			ProblemLine(.recoveryUnavailable, cause: FailureCode.ledger(failure).code)
-		case .importsUnavailable(let chat, let failure):
-			ProblemLine(
-				.importsUnavailable, subject: Self.subject(chat),
-				cause: FailureCode.ledger(failure).code)
 		case .secureStorageFailed(let slot, let failure):
 			ProblemLine(
 				.secureStorageFailed, subject: .slot(CredentialSlotCode(slot)),
@@ -98,8 +92,6 @@ extension DiagnosticsEvent {
 			ProblemLine(.erasureNotStarted, cause: failure.code)
 		case .erasureNotFinished(let step, let failure):
 			ProblemLine(.erasureNotFinished, cause: failure.code, detail: ProblemCode(caseOf: step))
-		case .erasureUnconfirmed(let failure):
-			ProblemLine(.erasureUnconfirmed, cause: failure.code)
 		case .purchaseNotFinished(let step, let failure):
 			ProblemLine(
 				.purchaseNotFinished, cause: failure.code, detail: ProblemCode(caseOf: step))

@@ -23,7 +23,7 @@ extension SwiftDataSuites {
 			#expect(
 				SavedPlans(owned: read.records).newest?.value == PlanDocumentTests.base)
 			let rows = try ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "synced.store")
 				)
 				.container
@@ -39,7 +39,7 @@ extension SwiftDataSuites {
 				device: phone, wall: 1, ulid: fixedUlid(9),
 				body: try SavedPlanRows.body(PlanDocumentTests.base))
 			let context = ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "synced.store")
 				)
 				.container)

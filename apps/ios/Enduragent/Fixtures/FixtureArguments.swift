@@ -12,6 +12,7 @@
 		case openReviewBeforeUpgrade = "build-6833d90f-open-review"
 		case unknownWriteBeforeUpgrade = "build-6833d90f-unknown-write"
 		case completedBeforeUpgrade = "build-6833d90f-completed"
+		case ios101Filled = "ios-1.0.1-filled"
 
 		static let reviewSeedDevice = "build-6833d90f"
 		static let reviewSeedConnection = UUID(
@@ -32,6 +33,7 @@
 				(Self.reviewSeedDevice, "unknown-write", Self.reviewSeedDevice)
 			case .completedBeforeUpgrade:
 				(Self.reviewSeedDevice, "completed", Self.reviewSeedDevice)
+			case .ios101Filled: ("ios-1.0.1", "filled", "ios-1.0.1")
 			case .fresh, .keep, .unreadable: nil
 			}
 		}
@@ -39,7 +41,7 @@
 		var keepsSeedConnection: Bool {
 			switch self {
 			case .openReviewBeforeUpgrade, .unknownWriteBeforeUpgrade, .completedBeforeUpgrade: true
-			case .fresh, .keep, .unreadable, .v1History, .v1Review, .preVault: false
+			case .fresh, .keep, .unreadable, .v1History, .v1Review, .preVault, .ios101Filled: false
 			}
 		}
 	}
@@ -164,10 +166,8 @@
 	enum FixtureErasure: String, CaseIterable {
 		case erased
 		case unreachable
-		case iCloudLater = "icloud-later"
-		case exportHeld = "export-held"
+		case deviceRecordsHeld = "device-records-held"
 		case refused
-		case refusedICloudLater = "refused-icloud-later"
 		case rateLimited = "rate-limited"
 	}
 

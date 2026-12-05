@@ -51,11 +51,15 @@ public struct RecordStore: Sendable {
 	}
 
 	public static func onDevice(deviceId: DeviceID) throws -> RecordStore {
-		let directory = try ModelContainerHandle.applicationSupportDirectory()
-		return RecordStore(
+		try onDevice(
+			deviceId: deviceId, directory: try ModelContainerHandle.applicationSupportDirectory())
+	}
+
+	package static func onDevice(deviceId: DeviceID, directory: URL) throws -> RecordStore {
+		RecordStore(
 			log: SwiftDataRecordLog(
 				deviceId: deviceId,
-				synced: try ModelContainerHandle.syncedCloudKit(directory: directory),
+				synced: try ModelContainerHandle.synced(directory: directory),
 				local: try ModelContainerHandle.deviceLocal(directory: directory)))
 	}
 }

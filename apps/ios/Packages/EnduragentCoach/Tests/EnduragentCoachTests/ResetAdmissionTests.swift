@@ -172,36 +172,4 @@ import Testing
 		}
 		#expect(try #require(opened).turns.map(\.id) == [next])
 	}
-
-	@Test func anImportedReplacementClearsObsoleteWaiting() async throws {
-		let held = HeldAppendLog(inner: InMemoryRecordLog(), holding: "turnSettled", occurrence: 1)
-		defer { held.release() }
-		let importing = ImportingRecordLog(inner: held)
-		let transport = FakeModelTransport()
-		transport.respond = ScriptedReply.sequence(
-			[.text("Old answer"), .finish(reason: .stop)], otherwise: transport.respond)
-		let coach = await makeCoach(transport: transport, store: importing)
-		_ = try await coach.send(draft("Old question"), to: .main)
-		try await held.waitUntilReached()
-		_ = try #require(
-			try await beforeDeadline(within: .hangGuard, onTimeout: held.release) {
-				try await coach.send(draft("/start"), to: .main)
-			})
-		let foreign = InMemoryRecordLog(deviceId: DeviceID(rawValue: "remote-phone"))
-		let ahead = FixedClock(now: "1998-06-13T12:02:00+02:00", timeZone: "Europe/Amsterdam")
-		let remote = await makeCoach(transport: FakeModelTransport(), store: foreign, clock: ahead)
-		#expect(await remote.resetAndSettle(in: .main) == .started(memory: .saved))
-		let replacement = try #require(await remote.currentSnapshot(.main)).opening
-		try await seed(importing, try await foreign.fetch(RecordQuery(scope: .everySynced)).records)
-		importing.notifyImport()
-		let replaced = try await firstSnapshot(in: await coach.observe(.main), within: .hangGuard) {
-			$0.reset == .idle && $0.opening == replacement
-		}
-		try #require(replaced != nil)
-		held.release()
-		try await waitForRecords(
-			.synced([.windowStart]), count: 2, in: importing, within: .hangGuard)
-		#expect(await coach.currentSnapshot(.main)?.opening == replacement)
-		#expect(await coach.currentSnapshot(.main)?.reset == .idle)
-	}
 }

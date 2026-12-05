@@ -34,21 +34,15 @@ public actor Coach {
 	var trainingReadID: TrainingDisplayReadID?
 	var trainingGeneration: UInt64 = 0
 	var accessObservation: Task<Void, Never>?
-	var importObservation: Task<Void, Never>?
 	var reviewObservation: Task<Void, Never>?
 	var planObservation: Task<Void, Never>?
-	var pendingImportRefresh: Task<Void, Never>?
-	package var pendingErasure: Task<Void, Never>?
 	private let process: ProcessID
 
 	deinit {
 		accessObservation?.cancel()
 		catalogObservation?.cancel()
-		importObservation?.cancel()
 		reviewObservation?.cancel()
 		planObservation?.cancel()
-		pendingImportRefresh?.cancel()
-		pendingErasure?.cancel()
 	}
 
 	public init(
@@ -144,23 +138,13 @@ public actor Coach {
 			let access = accessObservation
 			accessObservation?.cancel()
 			accessObservation = nil
-			let observation = importObservation
-			let refresh = pendingImportRefresh
 			let reviewing = reviewObservation
 			let planning = planObservation
-			importObservation?.cancel()
-			importObservation = nil
 			reviewObservation?.cancel()
 			reviewObservation = nil
 			planObservation?.cancel()
 			planObservation = nil
-			pendingImportRefresh?.cancel()
-			pendingImportRefresh = nil
-			pendingErasure?.cancel()
-			pendingErasure = nil
 			await access?.value
-			await observation?.value
-			await refresh?.value
 			await reviewing?.value
 			await planning?.value
 			_ = await recovery?.value
@@ -306,12 +290,9 @@ public actor Coach {
 		return slot.feed
 	}
 
-	func openedMailboxes() async -> [ChatMailbox] {
-		for (chat, slot) in mailboxSlots {
-			guard let opening = slot.opening else { continue }
-			if case .failure(let error) = await opening.value {
-				diagnostics.record(.importsUnavailable(chat, error))
-			}
+	private func openedMailboxes() async -> [ChatMailbox] {
+		for slot in mailboxSlots.values {
+			_ = await slot.opening?.value
 		}
 		return Array(mailboxes.values)
 	}
@@ -319,7 +300,6 @@ public actor Coach {
 	private func makeMailbox(for chatId: ChatID, recoveryRecords: [AthleteRecord]? = nil)
 		async throws(LedgerFailure) -> ChatMailbox
 	{
-		observeImports()
 		observeReviews()
 		observePlans()
 		if let existing = mailboxSlots[chatId]?.mailbox { return existing }

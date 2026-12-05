@@ -20,7 +20,7 @@ enum SharedChainStore: String, CaseIterable, CustomTestStringConvertible {
 			return (log, log)
 		case .twoSwiftDataLogsOnOneDirectory:
 			let directory = try TestTemporaryFolders.make()
-			let synced = try ModelContainerHandle.withoutCloudKit(
+			let synced = try ModelContainerHandle.uncached(
 				storeURL: directory.appending(path: ModelContainerHandle.syncedStoreFileName))
 			let open = {
 				SwiftDataRecordLog(
@@ -182,7 +182,7 @@ extension SwiftDataSuites {
 
 		@Test func onlyTheOutcomeOfAReviewReachesAnotherDevice() async throws {
 			let directory = try TestTemporaryFolders.make()
-			let synced = try ModelContainerHandle.withoutCloudKit(
+			let synced = try ModelContainerHandle.uncached(
 				storeURL: directory.appending(path: ModelContainerHandle.syncedStoreFileName))
 			let device = { (name: String) in
 				SwiftDataRecordLog(
@@ -223,7 +223,7 @@ extension SwiftDataSuites {
 			let local = try ModelContainerHandle.deviceLocal(directory: directory)
 			let log = SwiftDataRecordLog(
 				deviceId: phone,
-				synced: try ModelContainerHandle.withoutCloudKit(
+				synced: try ModelContainerHandle.uncached(
 					storeURL: directory.appending(path: ModelContainerHandle.syncedStoreFileName)),
 				local: local)
 			let writer = ledger(log)
@@ -251,7 +251,7 @@ extension SwiftDataSuites {
 			let local = try ModelContainerHandle.deviceLocal(directory: directory)
 			let log = SwiftDataRecordLog(
 				deviceId: phone,
-				synced: try ModelContainerHandle.withoutCloudKit(
+				synced: try ModelContainerHandle.uncached(
 					storeURL: directory.appending(path: ModelContainerHandle.syncedStoreFileName)),
 				local: local)
 			let approval = try reviewFixture("workout-review-approval")
@@ -271,7 +271,7 @@ extension SwiftDataSuites {
 
 		@Test func anUnreadableNewestOutcomeStillTakesTheNextOutcome() async throws {
 			let directory = try TestTemporaryFolders.make()
-			let synced = try ModelContainerHandle.withoutCloudKit(
+			let synced = try ModelContainerHandle.uncached(
 				storeURL: directory.appending(path: ModelContainerHandle.syncedStoreFileName))
 			let log = SwiftDataRecordLog(
 				deviceId: phone, synced: synced,

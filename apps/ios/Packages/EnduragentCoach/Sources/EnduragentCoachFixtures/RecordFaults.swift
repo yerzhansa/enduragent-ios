@@ -12,7 +12,7 @@ public final class RecordFaults: Sendable {
 			FaultInjectingRecordLog(
 				wrapping: SwiftDataRecordLog(
 					deviceId: deviceId,
-					synced: try ModelContainerHandle.withoutCloudKit(
+					synced: try ModelContainerHandle.uncached(
 						storeURL: directory.appending(
 							path: ModelContainerHandle.syncedStoreFileName)),
 					local: try ModelContainerHandle.deviceLocal(directory: directory)),
@@ -40,9 +40,8 @@ public final class RecordFaults: Sendable {
 		set { log.failErasures = newValue }
 	}
 
-	public var export: FixtureExport {
-		get { log.export }
-		set { log.export = newValue }
+	public func holdDeviceRecordErasure() {
+		log.holdErasures = [.deviceLocal]
 	}
 
 	public var failSyncedAppends: Bool {

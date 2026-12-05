@@ -186,17 +186,6 @@ package actor ChatMailbox {
 		await records.refreshPlans()
 	}
 
-	package func refreshImports() async throws(LedgerFailure) {
-		defer { publish() }
-		try await records.refresh()
-		work.reconcileResets(on: self)
-		if let window = work.window,
-			!conversation.current.turns.contains(where: { $0.turn == window.turn })
-		{
-			closeWindow()
-		}
-	}
-
 	func stamp(for turn: TurnID) async -> OperationStamp {
 		.turn(turn, attempt: AttemptID(ulid: await ledger.nextULID()), clock: clock)
 	}

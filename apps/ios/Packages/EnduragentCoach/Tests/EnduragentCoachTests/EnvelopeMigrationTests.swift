@@ -232,15 +232,15 @@ extension SwiftDataSuites {
 		func open(deviceId: DeviceID) throws -> SwiftDataRecordLog {
 			SwiftDataRecordLog(
 				deviceId: deviceId,
-				synced: try ModelContainerHandle.withoutCloudKit(
+				synced: try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "synced.store")),
-				local: try ModelContainerHandle.withoutCloudKit(
+				local: try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store"))
 			)
 		}
 
 		func insertRaw(kind: String, bodyVersion: Int, ulid: String) throws {
-			let handle = try ModelContainerHandle.withoutCloudKit(
+			let handle = try ModelContainerHandle.uncached(
 				storeURL: root.appending(path: "synced.store"))
 			let context = ModelContext(handle.container)
 			let row = try StoredAthleteRecord(

@@ -36,6 +36,7 @@ enum SourceCases {
 		+ reviewOutcomeWriter + chainAppendCallerRule + singleChangePathDeleted + planningPure
 		+ planRecordsPrivate + planSaveSeparate + planMintedInOneFile + failureCodeCoversErrors
 		+ diagnosticsLogOneMaker + releaseRules + feedbackFakeOnly + phoneFeedbackSendGate
+		+ recordsWithoutCloudKit + appEntitlementsWithoutICloud
 }
 
 enum Link: Sendable {

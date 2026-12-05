@@ -27,7 +27,6 @@ import Testing
 			return .skippedRecord(
 				.newerVersion(kind: "sk-or-v1-abc", version: 4, ulid: "Bearer xyz"))
 		case .recoveryUnavailable: return .recoveryUnavailable(.unavailable)
-		case .importsUnavailable: return .importsUnavailable(.main, .rejectedBatch)
 		case .secureStorageFailed:
 			return .secureStorageFailed(.creditsAccount, failure: .keychain(-25_300))
 		case .preferencesUnavailable: return .preferencesUnavailable(.unavailable)
@@ -53,7 +52,6 @@ import Testing
 		case .diagnosticsFileFailed: return .diagnosticsFileFailed(.couldNotWrite, .cocoa(513))
 		case .erasureNotStarted: return .erasureNotStarted(.url(-1009))
 		case .erasureNotFinished: return .erasureNotFinished(.files, .cocoa(513))
-		case .erasureUnconfirmed: return .erasureUnconfirmed(.url(-1009))
 		case .purchaseNotFinished: return .purchaseNotFinished(.claimLater, .url(-1009))
 		}
 	}

@@ -28,9 +28,9 @@ enum RecordLogKind: String, Sendable, CaseIterable {
 		try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
 		return SwiftDataRecordLog(
 			deviceId: deviceId,
-			synced: try ModelContainerHandle.withoutCloudKit(
+			synced: try ModelContainerHandle.uncached(
 				storeURL: root.appending(path: "synced.store")),
-			local: try ModelContainerHandle.withoutCloudKit(
+			local: try ModelContainerHandle.uncached(
 				storeURL: root.appending(path: "local.store"))
 		)
 	}

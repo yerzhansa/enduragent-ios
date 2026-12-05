@@ -252,4 +252,60 @@ extension SourceCases {
 					"# Proof map\nChatProof StopProof/testStop LaunchProbe",
 			]),
 	]
+
+	static let containerFactory = "\(coachSources)/Records/ModelContainerFactory.swift"
+	static let withoutCloudKit = "records-without-cloudkit"
+
+	static let recordsWithoutCloudKit: [SourceCase] =
+		[
+			("import CloudKit in the app", screen, "import CloudKit"),
+			("a CloudKit container", containerFactory, "let container = CKContainer.default()"),
+			(
+				"a CloudKit-mirrored persistent container", containerFactory,
+				"let container = NSPersistentCloudKitContainer(name: \"Records\")"
+			),
+			(
+				"an automatic CloudKit database", containerFactory,
+				"ModelConfiguration(url: url, cloudKitDatabase: .automatic)"
+			),
+			(
+				"a private CloudKit database", "apps/ios/Enduragent/App/AppServices.swift",
+				"ModelConfiguration(url: url, cloudKitDatabase: .private(\"iCloud.x\"))"
+			),
+			(
+				"a store left on SwiftData's CloudKit default", containerFactory,
+				"ModelConfiguration(name, schema: schema, url: storeURL)"
+			),
+			(
+				"one store opened without CloudKit and another left on the default",
+				containerFactory,
+				"ModelConfiguration(url: url, cloudKitDatabase: .none)\n"
+					+ "ModelConfiguration(url: other)"
+			),
+		].map { name, file, text in
+			.rejects("rejects \(name)", [file: text], finding: withoutCloudKit)
+		}
+		+ [
+			.accepts(
+				"accepts a record store opened without CloudKit",
+				[containerFactory: "ModelConfiguration(url: url, cloudKitDatabase: .none)"]),
+			.accepts(
+				"accepts a multi-line record store that turns CloudKit off",
+				[
+					containerFactory: """
+					ModelConfiguration(
+						name,
+						schema: schema,
+						url: storeURL,
+						cloudKitDatabase: .none
+					)
+					"""
+				]),
+			.accepts(
+				"accepts a test that watches for CloudKit events to prove there are none",
+				[
+					"\(coachTests)/Ios101UpgradeTests.swift":
+						"import CoreData\nlet name = NSPersistentCloudKitContainer.eventChangedNotification"
+				]),
+		]
 }

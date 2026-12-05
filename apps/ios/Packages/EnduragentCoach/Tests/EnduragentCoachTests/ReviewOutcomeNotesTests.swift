@@ -42,13 +42,13 @@ import Testing
 			(.saved, "Endurance", "1998-09-10"), (.saved, "Endurance", "1998-09-11"),
 		])
 
-		try await coach.mailbox(for: .main).refreshImports()
+		#expect(try await coach.mailbox(for: .main).reviewChanged() == .presentationRecorded)
 		let refreshed = try #require(await coach.currentSnapshot(.main))
 		#expect(Self.sentences(refreshed.notes[turn]) == [note])
 		#expect(refreshed.notes[later] == nil)
 		#expect(refreshed.review == nil)
 		#expect(try await coach.desk.snapshot(chat: .main) == nil)
-		try await coach.mailbox(for: .main).refreshImports()
+		#expect(try await coach.mailbox(for: .main).reviewChanged() == .presentationRecorded)
 		#expect(Self.sentences(await coach.currentSnapshot(.main)?.notes[turn]) == [note])
 		#expect(Self.sentences(try await coach.ledger.conversation(.main).current.notes) == [note])
 
@@ -212,7 +212,7 @@ import Testing
 		#expect(next.stage == .waiting(.approval(.prepared)))
 		#expect(turns.intervals.count(of: .event) == targetReads)
 		#expect(calendar.writes.count == 1)
-		try await coach.mailbox(for: .main).refreshImports()
+		#expect(try await coach.mailbox(for: .main).reviewChanged() == .presentationRecorded)
 		let shown = try #require(await coach.currentSnapshot(.main))
 		#expect(
 			Self.sentences(shown.notes[canceled.origin.turn]) == [
@@ -231,7 +231,7 @@ import Testing
 			return
 		}
 
-		try await coach.mailbox(for: .main).refreshImports()
+		#expect(try await coach.mailbox(for: .main).reviewChanged() == .presentationRecorded)
 
 		let notes = try #require(await coach.currentSnapshot(.main)?.notes[review.origin.turn])
 		let french = displayLocale(.fr, region: "fr_FR")

@@ -23,31 +23,12 @@ extension SwiftDataSuites {
 				[storedRecord(device: phone, wall: 1, body: .deviceLocal(sampleLocal()))],
 				locality: .deviceLocal)
 
-			#expect(try await log.erase(.synced, writtenBefore: nil) == pages)
+			#expect(try await log.erase(.synced) == pages)
 			#expect(try await log.fetch(RecordQuery(scope: .everySynced)).records.isEmpty)
 			#expect(try await log.fetch(RecordQuery(scope: .everyDeviceLocal)).records.count == 1)
-			#expect(try await log.erase(.synced, writtenBefore: nil) == 0)
-			#expect(try await log.erase(.deviceLocal, writtenBefore: nil) == 1)
+			#expect(try await log.erase(.synced) == 0)
+			#expect(try await log.erase(.deviceLocal) == 1)
 			#expect(try await log.fetch(RecordQuery(scope: .everyDeviceLocal)).records.isEmpty)
-		}
-
-		@Test(arguments: RecordLogKind.allCases)
-		func eraseWrittenBeforeACutoffKeepsLaterRows(kind: RecordLogKind) async throws {
-			let log = try SwiftDataSuites.makeRecordLog(kind, deviceId: phone)
-			try await log.append(
-				[
-					storedRecord(
-						device: otherPhone, wall: 1_999,
-						body: .synced(sampleUser(chatId: .main, text: "returning"))),
-					storedRecord(
-						device: otherPhone, wall: 2_000,
-						body: .synced(sampleUser(chatId: .main, text: "written after"))),
-				], locality: .synced)
-
-			let cutoff = Date(timeIntervalSince1970: 2)
-			#expect(try await log.erase(.synced, writtenBefore: cutoff) == 1)
-			let left = try await log.fetch(RecordQuery(scope: .everySynced)).records
-			#expect(left.map(messageText) == ["written after"])
 		}
 
 		@Test func deleteEverythingRemovesEveryKeychainItemOfTheService() throws {
@@ -101,7 +82,7 @@ extension SwiftDataSuites {
 				).isEmpty)
 		}
 
-		@Test func deviceDefaultsEraseEveryAppKeyAndLeaveTheMarkerAsAsked() throws {
+		@Test func deviceDefaultsEraseEveryAppKeyAndTheMarker() throws {
 			let suite = "icu.enduragent.tests.\(UUID().uuidString)"
 			let defaults = try #require(UserDefaults(suiteName: suite))
 			defer { defaults.removePersistentDomain(forName: suite) }
@@ -110,23 +91,20 @@ extension SwiftDataSuites {
 			defaults.set(true, forKey: "enduragent.onboardingCompleted")
 			defaults.set("draft", forKey: "enduragent.draft.main.text")
 			defaults.set("kept", forKey: "other.setting")
-			let began = Date(timeIntervalSince1970: 1_000)
-			let local = LocalErasure(credits: .kept, iCloud: .erasedUnconfirmed)
-			device.mark(.running(.erasingLocally(local), began: began))
-			#expect(device.erasureRun?.progress == .erasingLocally(local))
-			#expect(device.erasureRun?.began == began)
+			let run = ErasureRun(
+				progress: .erasingLocally(LocalErasure(credits: .kept)),
+				began: Date(timeIntervalSince1970: 1_000), device: device)
+			device.mark(run)
+			#expect(device.erasureRun == run)
 
-			device.erase(keeping: .iCloudPending(began: began))
+			device.erase()
 
-			#expect(device.erasure == .iCloudPending(began: began))
 			#expect(device.erasureRun == nil)
+			#expect(defaults.object(forKey: "enduragent.erasure") == nil)
 			#expect(defaults.string(forKey: "enduragent.deviceId") == nil)
 			#expect(defaults.object(forKey: "enduragent.onboardingCompleted") == nil)
 			#expect(defaults.string(forKey: "enduragent.draft.main.text") == nil)
 			#expect(defaults.string(forKey: "other.setting") == "kept")
-
-			device.erase(keeping: nil)
-			#expect(device.erasure == nil)
 		}
 	}
 }

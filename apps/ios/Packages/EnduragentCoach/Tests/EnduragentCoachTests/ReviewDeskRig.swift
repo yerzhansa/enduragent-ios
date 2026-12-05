@@ -117,7 +117,6 @@ final class BarrierChainLog: ChainForwardingLog {
 
 	var chainStore: any ReviewChainLog { inner }
 	var deviceId: DeviceID { inner.deviceId }
-	var imports: AsyncStream<Void> { inner.imports }
 
 	func arm(readers: Int) {
 		barrier.withLock { $0 = Barrier(waiting: readers, arrived: 0) }

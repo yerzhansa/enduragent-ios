@@ -24,12 +24,12 @@ extension ChainForwardingLog {
 		try await chainStore.chats(holding: scope)
 	}
 
-	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws -> Int {
-		try await chainStore.erase(locality, writtenBefore: cutoff)
+	func erase(_ locality: RecordLocality) async throws -> Int {
+		try await chainStore.erase(locality)
 	}
 
-	func confirmSyncedExport(after saved: Date) async throws -> Bool {
-		try await chainStore.confirmSyncedExport(after: saved)
+	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		try await chainStore.erase(locality, writtenBefore: cutoff)
 	}
 }
 
@@ -72,7 +72,6 @@ final class BatchRecordingLog: ChainForwardingLog, @unchecked Sendable {
 		return page
 	}
 
-	var imports: AsyncStream<Void> { inner.imports }
 }
 
 final class HeldConversationReadLog: ChainForwardingLog, Sendable {
@@ -113,7 +112,6 @@ final class HeldConversationReadLog: ChainForwardingLog, Sendable {
 		return try page.get()
 	}
 
-	var imports: AsyncStream<Void> { inner.imports }
 }
 
 final class HeldAppendLog: ChainForwardingLog, Sendable {
@@ -164,7 +162,6 @@ final class HeldAppendLog: ChainForwardingLog, Sendable {
 		try await inner.fetch(query)
 	}
 
-	var imports: AsyncStream<Void> { inner.imports }
 }
 
 extension HeldAppendLog {

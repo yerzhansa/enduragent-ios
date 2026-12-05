@@ -18,10 +18,10 @@ struct FlushCostFixture {
 	init() async throws {
 		root = try TestTemporaryFolders.make()
 		try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-		synced = try ModelContainerHandle.withoutCloudKit(
+		synced = try ModelContainerHandle.uncached(
 			storeURL: root.appending(path: "synced.store"))
 
-		newestLocal = try ModelContainerHandle.withoutCloudKit(
+		newestLocal = try ModelContainerHandle.uncached(
 			storeURL: root.appending(path: "newest.store"))
 
 		let question = String(repeating: "q", count: 200)
@@ -79,7 +79,7 @@ struct FlushCostFixture {
 		let log = SwiftDataRecordLog(
 			deviceId: device, synced: synced,
 			local: oldest
-				? try ModelContainerHandle.withoutCloudKit(
+				? try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "oldest.store"))
 				: newestLocal)
 		var local = settled

@@ -65,21 +65,6 @@ final class MailboxResets {
 		return memory
 	}
 
-	func reconcile(_ conversation: Conversation) {
-		switch progress {
-		case .waiting(let reset), .failed(let reset, _):
-			if let boundary = conversation.current.boundary,
-				!boundary.precedes(.observed(reset.boundary))
-			{
-				progress = .idle
-			}
-		case .started(let reset, _):
-			if conversation.current.openedBy != .reset(reset) { progress = .idle }
-		case .idle:
-			break
-		}
-	}
-
 	func run(
 		_ reset: ReservedReset, on records: ChatRecords,
 		access: @Sendable () async throws(AccessUnavailable) -> ResolvedAccess,

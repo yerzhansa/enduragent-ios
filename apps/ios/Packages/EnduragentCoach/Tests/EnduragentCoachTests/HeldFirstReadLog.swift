@@ -15,7 +15,6 @@ final class HeldFirstReadLog: ChainForwardingLog, Sendable {
 	}
 
 	var deviceId: DeviceID { inner.deviceId }
-	var imports: AsyncStream<Void> { inner.imports }
 
 	func append(_ batch: [AthleteRecord], locality: RecordLocality) async throws {
 		try await inner.append(batch, locality: locality)

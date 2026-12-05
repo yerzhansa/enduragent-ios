@@ -333,7 +333,7 @@ extension SwiftDataSuites {
 			let local = try ModelContainerHandle.deviceLocal(directory: directory)
 			let log = SwiftDataRecordLog(
 				deviceId: turns.store.deviceId,
-				synced: try ModelContainerHandle.withoutCloudKit(
+				synced: try ModelContainerHandle.uncached(
 					storeURL: directory.appending(path: ModelContainerHandle.syncedStoreFileName)),
 				local: local)
 			let foreign = storedRecord(

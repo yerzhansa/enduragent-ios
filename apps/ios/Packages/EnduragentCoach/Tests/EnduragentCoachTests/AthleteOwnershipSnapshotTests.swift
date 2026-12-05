@@ -74,7 +74,7 @@ extension SwiftDataSuites {
 		}
 
 		@Test func importedUnrecoverableAndMixedConversationsStayUnlabeled() async throws {
-			let store = ImportingRecordLog()
+			let store = InMemoryRecordLog()
 			let fixture = try AthleteScopedCoachingFixture(store: store)
 			let coach = await fixture.open()
 			await coach.lifecycle(.becameActive)
@@ -171,7 +171,6 @@ extension SwiftDataSuites {
 							.reviewApplied(
 								ReviewAppliedBody(chatId: noteOnly, summary: .deleteWorkout)))),
 				])
-			store.notifyImport()
 			for chat in [mixed, mixedNote, unresolved, AthleteOwnershipFixture.unknownChat]
 				+ replies.map({ $0.0 })
 			{
@@ -200,7 +199,7 @@ extension SwiftDataSuites {
 		}
 
 		@Test func importedM1SettlementOwnershipMatchesHistoryAndArchive() async throws {
-			let store = ImportingRecordLog()
+			let store = InMemoryRecordLog()
 			let fixture = try AthleteScopedCoachingFixture(store: store)
 			let coach = await fixture.open()
 			await coach.lifecycle(.becameActive)
@@ -223,7 +222,6 @@ extension SwiftDataSuites {
 							sampleReply(chatId: chat, turn: turn, text: "Saved M1 reply")),
 						device: peer),
 				])
-			store.notifyImport()
 			let imported = try await summary(on: coach, chat: chat)
 			#expect(imported.attribution.ownership == .verified(try #require(athleteA)))
 			#expect(line(imported, connected: athleteB) == savedLine)

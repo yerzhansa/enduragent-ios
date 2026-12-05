@@ -41,8 +41,6 @@ final class YourDataModel {
 		case .deleting: Catalog.yourDataProgress
 		case .finished(.done(.erased)): Catalog.yourDataDone
 		case .finished(.done(.kept)): Catalog.yourDataCreditsKeptDone
-		case .finished(.iCloudLater(.erased)): Catalog.yourDataICloudLater
-		case .finished(.iCloudLater(.kept)): Catalog.yourDataCreditsKeptICloudLater
 		case .finished(.notStarted): Catalog.yourDataNotStarted
 		case .finished(.tryLater): Catalog.yourDataTryLater
 		case .finished(.creditsUnconfirmed): Catalog.yourDataCreditsUnconfirmed
@@ -65,8 +63,7 @@ final class YourDataModel {
 			await begin(.everything)
 		case .finished(.notFinished(_, let resume)):
 			phase = .deleting(resume)
-		case .idle, .deleting, .finished(.done), .finished(.iCloudLater),
-			.finished(.creditsUnconfirmed):
+		case .idle, .deleting, .finished(.done), .finished(.creditsUnconfirmed):
 			return
 		}
 		await run()
@@ -74,7 +71,7 @@ final class YourDataModel {
 
 	func deleteKeepingCreditsRecord() async {
 		guard phase == .finished(.creditsUnconfirmed) else { return }
-		await begin(.thisPhoneAndICloud)
+		await begin(.keepingCreditsRecord)
 		await run()
 	}
 
