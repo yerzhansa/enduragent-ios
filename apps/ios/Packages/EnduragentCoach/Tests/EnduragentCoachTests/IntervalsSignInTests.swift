@@ -157,6 +157,7 @@ import Testing
 		await #expect(throws: IntervalsSignInFailure.canceled) {
 			_ = try await exchange.value
 		}
+		#expect(IntervalsTokenStub.lastRequest == nil)
 	}
 
 	@Test func disconnectRevokesTheTokenWithBearerAuthorization() async throws {
