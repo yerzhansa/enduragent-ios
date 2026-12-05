@@ -272,6 +272,16 @@ extension SourceCases {
 				"a private CloudKit database", "apps/ios/Enduragent/App/AppServices.swift",
 				"ModelConfiguration(url: url, cloudKitDatabase: .private(\"iCloud.x\"))"
 			),
+			(
+				"a store left on SwiftData's CloudKit default", containerFactory,
+				"ModelConfiguration(name, schema: schema, url: storeURL)"
+			),
+			(
+				"one store opened without CloudKit and another left on the default",
+				containerFactory,
+				"ModelConfiguration(url: url, cloudKitDatabase: .none)\n"
+					+ "ModelConfiguration(url: other)"
+			),
 		].map { name, file, text in
 			.rejects("rejects \(name)", [file: text], finding: withoutCloudKit)
 		}
@@ -279,6 +289,18 @@ extension SourceCases {
 			.accepts(
 				"accepts a record store opened without CloudKit",
 				[containerFactory: "ModelConfiguration(url: url, cloudKitDatabase: .none)"]),
+			.accepts(
+				"accepts a multi-line record store that turns CloudKit off",
+				[
+					containerFactory: """
+					ModelConfiguration(
+						name,
+						schema: schema,
+						url: storeURL,
+						cloudKitDatabase: .none
+					)
+					"""
+				]),
 			.accepts(
 				"accepts a test that watches for CloudKit events to prove there are none",
 				[

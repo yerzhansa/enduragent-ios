@@ -14,6 +14,8 @@ extension SourceChecker {
 	static let cloudKitUse =
 		#"\bimport\s+CloudKit\b|\bCKContainer\b|\bNSPersistentCloudKitContainer\b"#
 		+ #"|\bcloudKitDatabase\s*:(?!\s*\.none\b)"#
+	static let storeLeftOnCloudKitDefault =
+		#"\bModelConfiguration\s*\((?!\#(argumentText)*?\bcloudKitDatabase\s*:\s*\.none\b)"#
 	static let waitSource =
 		#"^apps\/ios\/(?:Packages\/EnduragentCoach\/Tests\/|EnduragentTests\/).*\.swift$"#
 	static let hangGuardSource =
@@ -208,7 +210,8 @@ extension SourceChecker {
 			try findings.report(file, "lint-disable")
 		}
 		if try patterns.test(Self.iosSource, file) && !patterns.test(Self.testSource, file)
-			&& patterns.test(Self.cloudKitUse, text)
+			&& (patterns.test(Self.cloudKitUse, text)
+				|| patterns.test(Self.storeLeftOnCloudKitDefault, text))
 		{
 			try findings.report(file, "records-without-cloudkit")
 		}
