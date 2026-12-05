@@ -244,8 +244,4 @@ package final class FaultInjectingRecordLog: ReviewChainLog, Sendable {
 			throw RecordStorageFault(operation: .fetch)
 		}
 	}
-
-	package var imports: AsyncStream<Void> {
-		wrapped.imports
-	}
 }

@@ -253,9 +253,6 @@ private struct UnreadableLog: RecordLog {
 
 	func confirmSyncedExport(after saved: Date) async throws -> Bool { true }
 
-	var imports: AsyncStream<Void> {
-		AsyncStream { _ in }
-	}
 }
 
 extension Array {

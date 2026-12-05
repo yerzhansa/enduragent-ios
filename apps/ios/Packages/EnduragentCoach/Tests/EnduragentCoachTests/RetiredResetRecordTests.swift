@@ -112,7 +112,7 @@ extension SwiftDataSuites {
 					))
 			}
 			let context = ModelContext(
-				try ModelContainerHandle.withoutCloudKit(storeURL: synced).container)
+				try ModelContainerHandle.uncached(storeURL: synced).container)
 			for (record, reason) in rows {
 				let row = try StoredAthleteRecord(record: record)
 				if let reason, case .synced(.windowStart(let body)) = record.body {
@@ -125,7 +125,7 @@ extension SwiftDataSuites {
 			try context.save()
 			let staleJob = fixedUlid(35)
 			let local = ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")
 				).container)
 			let pending = try StoredAthleteRecord(
@@ -152,8 +152,8 @@ extension SwiftDataSuites {
 			try local.save()
 			let log = SwiftDataRecordLog(
 				deviceId: phone,
-				synced: try ModelContainerHandle.withoutCloudKit(storeURL: synced),
-				local: try ModelContainerHandle.withoutCloudKit(
+				synced: try ModelContainerHandle.uncached(storeURL: synced),
+				local: try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")))
 			let transport = FakeModelTransport()
 			let coach = await makeCoach(transport: transport, store: log, clock: clock)

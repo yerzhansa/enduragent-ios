@@ -83,51 +83,6 @@ import Testing
 			try canceledClosing(in: shown, after: turn) == "The remaining changes were canceled.")
 	}
 
-	@Test func aRefreshAfterTheCancelShowsTheNoteAndNoCardWhenAnotherReadOvertookIt()
-		async throws
-	{
-		let observer = HeldReadLog(inner: turns.store, holding: .fetch(Self.notes), .beforeReading)
-		let refreshing = HeldReadLog(
-			inner: observer, holding: .fetch(Self.conversation), .beforeReading, armed: false)
-		let decidePath = HeldReadLog(
-			inner: refreshing, holding: .fetch(Self.notes), .afterReading, armed: false)
-		let outcome = HeldAppendLog(inner: decidePath, holding: "reviewOutcome", occurrence: 1)
-		defer {
-			outcome.release()
-			decidePath.release()
-			refreshing.release()
-			observer.release()
-		}
-		let (coach, turn) = try await blockedCoach(over: outcome, observer: observer)
-		let blocked = try #require(try await coach.desk.snapshot(chat: .main))
-		let cancel = try await armedToken(on: coach)
-		let mailbox = try await coach.mailbox(for: .main)
-
-		async let canceling = coach.decide(.cancel(cancel), in: .main)
-		try await outcome.waitUntilReached()
-		refreshing.arm()
-		async let refreshed: Void = mailbox.refreshImports()
-		try await refreshing.waitUntilReached()
-		_ = await coach.decide(.presented(blocked.ref), in: .main)
-		#expect(await coach.currentSnapshot(.main)?.review?.ref.review == blocked.ref.review)
-		decidePath.arm()
-		outcome.release()
-		try await decidePath.waitUntilReached()
-		refreshing.release()
-		try await refreshed
-
-		let shown = try #require(await coach.currentSnapshot(.main))
-		#expect(shown.review == nil)
-		#expect(
-			try canceledClosing(in: shown, after: turn) == "The remaining changes were canceled.")
-		decidePath.release()
-		guard case .canceled = await canceling else {
-			Issue.record("the blocked review was not canceled")
-			return
-		}
-		#expect(await coach.currentSnapshot(.main)?.review == nil)
-	}
-
 	private func blockedCoach(over log: any ReviewChainLog, observer: HeldReadLog) async throws
 		-> (Coach, TurnID)
 	{

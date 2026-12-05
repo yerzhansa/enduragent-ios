@@ -56,10 +56,6 @@ final class MailboxExecution {
 		return resets.memory(for: reset)
 	}
 
-	func reconcileResets(on mailbox: isolated ChatMailbox) {
-		resets.reconcile(records.conversation)
-	}
-
 	func schedule(
 		_ turn: TurnID, policy: CoalescingPolicy,
 		sleep: @escaping @Sendable (Duration) async throws -> Void, on mailbox: isolated ChatMailbox

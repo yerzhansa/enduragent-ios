@@ -102,6 +102,4 @@ struct SkippingLog: RecordLog {
 	func confirmSyncedExport(after saved: Date) async throws -> Bool {
 		try await base.confirmSyncedExport(after: saved)
 	}
-
-	var imports: AsyncStream<Void> { base.imports }
 }

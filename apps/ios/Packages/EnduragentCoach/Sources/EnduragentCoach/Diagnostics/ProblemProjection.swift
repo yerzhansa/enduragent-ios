@@ -8,7 +8,6 @@ package enum ProblemKind: String, Sendable, Codable, CaseIterable {
 	case replyObservedUnsaved
 	case skippedRecord
 	case recoveryUnavailable
-	case importsUnavailable
 	case secureStorageFailed
 	case preferencesUnavailable
 	case snapshotReadFailed
@@ -50,10 +49,6 @@ extension DiagnosticsEvent {
 			ProblemLine(.skippedRecord, cause: row.code, row: row.text)
 		case .recoveryUnavailable(let failure):
 			ProblemLine(.recoveryUnavailable, cause: FailureCode.ledger(failure).code)
-		case .importsUnavailable(let chat, let failure):
-			ProblemLine(
-				.importsUnavailable, subject: Self.subject(chat),
-				cause: FailureCode.ledger(failure).code)
 		case .secureStorageFailed(let slot, let failure):
 			ProblemLine(
 				.secureStorageFailed, subject: .slot(CredentialSlotCode(slot)),

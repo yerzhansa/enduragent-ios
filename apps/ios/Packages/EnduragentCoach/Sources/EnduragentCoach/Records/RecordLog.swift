@@ -104,7 +104,6 @@ package protocol RecordLog: Sendable {
 	func latest(locality: RecordLocality, writtenBy: DeviceID) async throws -> RecordCursor?
 	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws -> Int
 	func confirmSyncedExport(after saved: Date) async throws -> Bool
-	var imports: AsyncStream<Void> { get }
 }
 
 package struct RecordCursor: Sendable, Equatable {
@@ -146,7 +145,7 @@ package struct RecordDecodeFailure: Error, Sendable, Equatable {
 package struct SwiftDataRecordLog: RecordLog {
 	package static let erasePage = 200
 	package let deviceId: DeviceID
-	let synced: ModelContainerHandle
+	private let synced: ModelContainerHandle
 	private let local: ModelContainerHandle
 
 	package init(deviceId: DeviceID, synced: ModelContainerHandle, local: ModelContainerHandle) {
@@ -264,6 +263,10 @@ package struct SwiftDataRecordLog: RecordLog {
 		}
 	}
 
+	package func confirmSyncedExport(after saved: Date) async throws -> Bool {
+		true
+	}
+
 	private func container(for locality: RecordLocality) -> ModelContainer {
 		handle(for: locality).container
 	}
@@ -329,12 +332,10 @@ extension SwiftDataRecordLog: ReviewChainLog {
 
 package final class ModelContainerHandle: Sendable {
 	let container: ModelContainer
-	let cloudKitContainer: String?
 	let chain = Mutex(())
 
-	init(container: ModelContainer, cloudKitContainer: String?) {
+	init(container: ModelContainer) {
 		self.container = container
-		self.cloudKitContainer = cloudKitContainer
 	}
 }
 

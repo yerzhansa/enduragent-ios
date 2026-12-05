@@ -72,7 +72,6 @@ final class BatchRecordingLog: ChainForwardingLog, @unchecked Sendable {
 		return page
 	}
 
-	var imports: AsyncStream<Void> { inner.imports }
 }
 
 final class HeldConversationReadLog: ChainForwardingLog, Sendable {
@@ -113,7 +112,6 @@ final class HeldConversationReadLog: ChainForwardingLog, Sendable {
 		return try page.get()
 	}
 
-	var imports: AsyncStream<Void> { inner.imports }
 }
 
 final class HeldAppendLog: ChainForwardingLog, Sendable {
@@ -164,7 +162,6 @@ final class HeldAppendLog: ChainForwardingLog, Sendable {
 		try await inner.fetch(query)
 	}
 
-	var imports: AsyncStream<Void> { inner.imports }
 }
 
 extension HeldAppendLog {

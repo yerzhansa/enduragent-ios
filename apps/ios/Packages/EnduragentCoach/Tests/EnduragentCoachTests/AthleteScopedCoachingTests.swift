@@ -49,10 +49,7 @@ extension SwiftDataSuites {
 				in: await fixture.read(using: before, question: "A_ONLY_LIVE_QUESTION"))
 			try await fixture.connect(.rotatedA, using: before)
 			await before.lifecycle(.willTerminate)
-			let reopened = ImportingRecordLog(
-				inner: try makeSwiftDataLog(deviceId: phone, directory: directory))
-			let after = await fixture.open(store: reopened)
-			await after.lifecycle(.becameActive)
+			let reopened = try makeSwiftDataLog(deviceId: phone, directory: directory)
 			let peer = DeviceID(rawValue: "scoped-import-phone")
 			let observation = fixture.record(
 				60, account: fixture.accountA,
@@ -95,7 +92,8 @@ extension SwiftDataSuites {
 			#expect(question.account == .unconnected)
 			await sourceCoach.lifecycle(.willTerminate)
 			try await seed(reopened, [observation, imported] + synced)
-			reopened.notifyImport()
+			let after = await fixture.open(store: reopened)
+			await after.lifecycle(.becameActive)
 			try #require(
 				try await firstSnapshot(in: await after.observe(.main), within: .hangGuard) {
 					$0.turns.contains { $0.athleteText == "Imported question" }
@@ -270,7 +268,7 @@ extension SwiftDataSuites {
 		}
 
 		@Test func peerUnboundMemoryRequiresItsOwnOriginBinding() async throws {
-			let store = ImportingRecordLog()
+			let store = InMemoryRecordLog()
 			let fixture = try AthleteScopedCoachingFixture(store: store)
 			let peer = DeviceID(rawValue: "unbound-import-phone")
 			try await seed(
@@ -281,9 +279,9 @@ extension SwiftDataSuites {
 						body: .synced(.dailyNote(DailyNoteBody(note: "PEER_UNBOUND_FACT"))),
 						device: peer)
 				])
-			let coach = await fixture.open()
-			let before = try await fixture.read(using: coach)
-			fixture.assertAbsent("PEER_UNBOUND_FACT", from: before)
+			let unbound = await fixture.open()
+			fixture.assertAbsent("PEER_UNBOUND_FACT", from: try await fixture.read(using: unbound))
+			await unbound.lifecycle(.willTerminate)
 			try await seed(
 				store,
 				[
@@ -291,9 +289,9 @@ extension SwiftDataSuites {
 						2, account: fixture.accountA,
 						body: .synced(.trainingIdentityObserved), device: peer)
 				])
-			store.notifyImport()
-			let after = try await fixture.read(using: coach)
-			#expect(try fixture.toolText("memory_query", in: after).contains("PEER_UNBOUND_FACT"))
+			let coach = await fixture.open()
+			let bound = try await fixture.read(using: coach)
+			#expect(try fixture.toolText("memory_query", in: bound).contains("PEER_UNBOUND_FACT"))
 			try await fixture.connect(.athleteB, using: coach)
 			fixture.assertAbsent("PEER_UNBOUND_FACT", from: try await fixture.read(using: coach))
 			await coach.lifecycle(.willTerminate)

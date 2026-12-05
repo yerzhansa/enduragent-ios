@@ -72,8 +72,4 @@ package final class InMemoryRecordLog: ReviewChainLog, @unchecked Sendable {
 	}
 
 	package func confirmSyncedExport(after saved: Date) async throws -> Bool { true }
-
-	package var imports: AsyncStream<Void> {
-		AsyncStream { _ in }
-	}
 }

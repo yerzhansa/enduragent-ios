@@ -44,9 +44,9 @@ extension SwiftDataSuites {
 		private func open(_ root: URL, device: DeviceID) throws -> SwiftDataRecordLog {
 			SwiftDataRecordLog(
 				deviceId: device,
-				synced: try ModelContainerHandle.withoutCloudKit(
+				synced: try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "synced.store")),
-				local: try ModelContainerHandle.withoutCloudKit(
+				local: try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")))
 		}
 	}

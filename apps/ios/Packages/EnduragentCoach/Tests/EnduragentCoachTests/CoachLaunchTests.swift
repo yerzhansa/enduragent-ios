@@ -21,7 +21,7 @@ import Testing
 			[.text("Recovered answer"), .finish(reason: .stop)], otherwise: transport.respond)
 		let coach = await makeCoach(transport: transport, store: faults)
 		faults.failFetches = true
-		let observed = ImportSnapshots(await coach.observe(.main))
+		let observed = ObservedSnapshots(await coach.observe(.main))
 		try await waitUntil { observed.latest != nil }
 		#expect(observed.latest?.turns.isEmpty == true)
 		faults.failFetches = false

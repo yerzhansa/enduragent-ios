@@ -132,19 +132,23 @@ import Testing
 
 	@Test func attemptFreezesBeforeAccessSuspendsAndNextAttemptResolvesAgain() async throws {
 		let phone = DisplayPhone()
-		let store = ImportingRecordLog()
+		let store = InMemoryRecordLog()
+		let consent = HeldReadLog(
+			inner: store,
+			holding: .fetch(
+				RecordQuery(scope: .deviceLocal([.providerConsent]), writtenBy: store.deviceId)),
+			.afterReading, armed: false)
 		let transport = FakeModelTransport()
 		transport.respond = ScriptedReply.sequence(
 			[.text("Reply"), .finish(reason: .stop)], otherwise: transport.respond)
 		let coach = await makeCoach(
-			transport: transport, store: store, displayLocale: phone.resolve)
-		let gate = store.holdRead(scope: .deviceLocal([.providerConsent]))
-		defer { gate.release() }
+			transport: transport, store: consent, displayLocale: phone.resolve)
+		consent.arm()
+		defer { consent.release() }
 		let sending = Task { try await coach.sendAndSettle("First") }
-		try #require(
-			try await beforeDeadline(within: .hangGuard) { await gate.waitUntilParked() } != nil)
+		try await consent.waitUntilReached()
 		phone.change(languages: ["en"], region: "fr_FR")
-		gate.release()
+		consent.release()
 		_ = try await sending.value
 		let first = try #require(sent(.chatAttempt, by: transport).last?.messages.first?.content)
 		#expect(first.contains("month and weekday words follow French"))

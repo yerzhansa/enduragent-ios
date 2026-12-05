@@ -5,13 +5,13 @@ import Testing
 @testable import EnduragentCoach
 
 @Suite struct ConversationTrimBatchTests {
-	let store = ImportingRecordLog()
+	let store = InMemoryRecordLog()
 	let transport = FakeModelTransport()
 	let clock = FixedClock(now: "1998-06-13T08:00:00+02:00", timeZone: "Europe/Amsterdam")
 	let remote = DeviceID(rawValue: "remote-phone")
 
 	@Test(arguments: [512, 513])
-	func trimCoverageIsBoundedWithoutResummarizingOrHidingImports(turnCount: Int) async throws {
+	func trimCoverageIsBoundedWithoutResummarizing(turnCount: Int) async throws {
 		let dropped = try await seedDroppedTurns(count: turnCount)
 		transport.respond = ScriptedReply.sequence(
 			Array(
@@ -21,7 +21,6 @@ import Testing
 			[
 				.text("Thursday is on."), .finish(reason: .stop),
 				.text("Saturday too."), .finish(reason: .stop),
-				.text("Sunday off."), .finish(reason: .stop),
 			], otherwise: transport.respond)
 		let coach = await makeCoach(transport: transport, store: store, clock: clock)
 		_ = try await coach.sendAndSettle("Is Thursday on?")
@@ -48,19 +47,6 @@ import Testing
 		#expect(!second.messages.contains { $0.content.contains("Dropped") })
 		#expect(second.messages.contains { $0.unstampedContent == "Kept question" })
 		#expect(second.messages.contains { $0.content == "Kept answer" })
-		let observed = ImportSnapshots(await coach.observe(.main))
-		try await seed(
-			store,
-			turnRecords(at: 1, question: "Late remote question", answer: "Late remote answer"))
-		store.notifyImport()
-		try await waitUntil {
-			observed.latest?.turns.contains { $0.athleteText == "Late remote question" } == true
-		}
-		_ = try await coach.sendAndSettle("And Sunday?")
-		let last = try #require(sent(.chatAttempt, by: transport).last)
-		#expect(last.messages.contains { $0.unstampedContent == "Late remote question" })
-		#expect(last.messages.contains { $0.content == "Late remote answer" })
-		#expect(!last.messages.contains { $0.content.contains("Dropped") })
 		#expect(sent(.droppedSummary, by: transport).count == 1)
 	}
 

@@ -10,9 +10,9 @@ struct RecordReadFixture {
 
 	init(settled: Bool) async throws {
 		let root = try TestTemporaryFolders.make()
-		let local = try ModelContainerHandle.withoutCloudKit(
+		let local = try ModelContainerHandle.uncached(
 			storeURL: root.appending(path: "local.store"))
-		let synced = try ModelContainerHandle.withoutCloudKit(
+		let synced = try ModelContainerHandle.uncached(
 			storeURL: root.appending(path: "synced.store"))
 		let device = DeviceID(rawValue: "phone-a")
 		let log = BatchRecordingLog(

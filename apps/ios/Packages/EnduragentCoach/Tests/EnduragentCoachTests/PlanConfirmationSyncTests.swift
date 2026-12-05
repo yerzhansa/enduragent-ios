@@ -8,7 +8,7 @@ extension SwiftDataSuites {
 	@Suite struct PlanConfirmationSyncTests {
 		@Test func aSecondDeviceSeesTheSavedPlanInItsPromptAndPlanLoadButNoCard() async throws {
 			let directory = try TestTemporaryFolders.make()
-			let synced = try ModelContainerHandle.withoutCloudKit(
+			let synced = try ModelContainerHandle.uncached(
 				storeURL: directory.appending(path: ModelContainerHandle.syncedStoreFileName))
 			let device = { (name: String) in
 				SwiftDataRecordLog(

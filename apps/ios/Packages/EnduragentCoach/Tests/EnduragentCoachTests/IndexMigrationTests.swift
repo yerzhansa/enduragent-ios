@@ -22,8 +22,8 @@ extension SwiftDataSuites {
 			#expect(try indexColumns(at: url).isDisjoint(with: expected))
 			let log = SwiftDataRecordLog(
 				deviceId: device,
-				synced: try ModelContainerHandle.withoutCloudKit(storeURL: url),
-				local: try ModelContainerHandle.withoutCloudKit(
+				synced: try ModelContainerHandle.uncached(storeURL: url),
+				local: try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")))
 			let records = try await log.fetch(RecordQuery(scope: .everySynced)).records
 			let record = try #require(records.first)

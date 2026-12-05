@@ -27,14 +27,14 @@ struct UpgradeStore {
 		self.root = root
 		log = SwiftDataRecordLog(
 			deviceId: DeviceID(rawValue: device),
-			synced: try ModelContainerHandle.withoutCloudKit(
+			synced: try ModelContainerHandle.uncached(
 				storeURL: root.appending(path: "synced-records.store")),
-			local: try ModelContainerHandle.withoutCloudKit(
+			local: try ModelContainerHandle.uncached(
 				storeURL: root.appending(path: "local-records.store")))
 	}
 
 	func sync(_ record: AthleteRecord, as unreadable: UnreadableRow) throws {
-		let handle = try ModelContainerHandle.withoutCloudKit(
+		let handle = try ModelContainerHandle.uncached(
 			storeURL: root.appending(path: "synced-records.store"))
 		let context = ModelContext(handle.container)
 		let row = try StoredAthleteRecord(record: record)

@@ -12,7 +12,7 @@ public final class RecordFaults: Sendable {
 			FaultInjectingRecordLog(
 				wrapping: SwiftDataRecordLog(
 					deviceId: deviceId,
-					synced: try ModelContainerHandle.withoutCloudKit(
+					synced: try ModelContainerHandle.uncached(
 						storeURL: directory.appending(
 							path: ModelContainerHandle.syncedStoreFileName)),
 					local: try ModelContainerHandle.deviceLocal(directory: directory)),

@@ -60,7 +60,7 @@ extension SwiftDataSuites {
 
 			let rows = try ["synced.store", "local.store"].flatMap { file in
 				try ModelContext(
-					try ModelContainerHandle.withoutCloudKit(
+					try ModelContainerHandle.uncached(
 						storeURL: directory.appending(path: file)
 					)
 					.container

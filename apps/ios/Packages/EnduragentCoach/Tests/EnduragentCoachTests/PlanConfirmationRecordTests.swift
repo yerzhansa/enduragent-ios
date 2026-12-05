@@ -75,7 +75,7 @@ extension SwiftDataSuites {
 				body: try PlanStepRows(confirmation: 2, turn: 30)
 					.prepared(PlanDocumentTests.base, expiresAt: expiresAt))
 			let context = ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")
 				)
 				.container)
@@ -101,7 +101,7 @@ extension SwiftDataSuites {
 			let root = try TestTemporaryFolders.make()
 			let log = try makeSwiftDataLog(deviceId: phone, directory: root)
 			let context = ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")
 				)
 				.container)
@@ -132,7 +132,7 @@ extension SwiftDataSuites {
 
 		private func storedRows(in root: URL) throws -> [StoredAthleteRecord] {
 			try ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")
 				)
 				.container

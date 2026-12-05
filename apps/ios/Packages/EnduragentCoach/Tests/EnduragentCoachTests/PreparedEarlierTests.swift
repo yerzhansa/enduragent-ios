@@ -52,7 +52,7 @@ import Testing
 		}
 
 		#expect(calendar.writes == review.work.remaining.map(DeskRig.request))
-		try await coach.mailbox(for: .main).refreshImports()
+		#expect(try await coach.mailbox(for: .main).reviewChanged() == .presentationRecorded)
 		let current = try #require(await coach.currentSnapshot(.main))
 		#expect(
 			current.notes[nil]?.map { $0.sentence(in: english) } == [

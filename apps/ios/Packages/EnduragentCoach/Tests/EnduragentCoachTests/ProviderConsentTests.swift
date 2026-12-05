@@ -166,7 +166,7 @@ extension SwiftDataSuites {
 	@Test static func malformedConsentDoesNotPreventLaterAcceptance() async throws {
 		let directory = try TestTemporaryFolders.make()
 		try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-		let local = try ModelContainerHandle.withoutCloudKit(
+		let local = try ModelContainerHandle.uncached(
 			storeURL: directory.appending(path: "local.store"))
 		let device = DeviceID(rawValue: "consent-test-device")
 		let record = try StoredAthleteRecord(
@@ -182,7 +182,7 @@ extension SwiftDataSuites {
 		try context.save()
 		let log = SwiftDataRecordLog(
 			deviceId: device,
-			synced: try ModelContainerHandle.withoutCloudKit(
+			synced: try ModelContainerHandle.uncached(
 				storeURL: directory.appending(path: "synced.store")), local: local)
 		let transport = FakeModelTransport()
 		let coach = await makeCoach(transport: transport, store: log, consent: false)
@@ -232,7 +232,6 @@ private struct UnreadableConsentLog: ChainForwardingLog {
 	var chainStore: any ReviewChainLog { inner }
 	let inner: InMemoryRecordLog
 	var deviceId: DeviceID { inner.deviceId }
-	var imports: AsyncStream<Void> { inner.imports }
 
 	func append(_ batch: [AthleteRecord], locality: RecordLocality) async throws {
 		try await inner.append(batch, locality: locality)

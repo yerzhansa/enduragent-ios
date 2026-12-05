@@ -31,7 +31,7 @@ extension SwiftDataSuites {
 			let root = try TestTemporaryFolders.make()
 			try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
 			let context = ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")
 				).container)
 			var expected: Set<SkippedRow> = []
@@ -100,7 +100,7 @@ extension SwiftDataSuites {
 			let stamp = RecordCause.operation(
 				.turn(TurnID(ulid: fixedUlid(870))), AttemptID(ulid: fixedUlid(871)))
 			let context = ModelContext(
-				try ModelContainerHandle.withoutCloudKit(
+				try ModelContainerHandle.uncached(
 					storeURL: root.appending(path: "local.store")
 				).container)
 			var expected: Set<SkippedRow> = []

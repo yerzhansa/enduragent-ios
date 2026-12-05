@@ -153,10 +153,6 @@ package actor Ledger {
 		}
 	}
 
-	package nonisolated var imports: AsyncStream<Void> {
-		log.imports
-	}
-
 	private func append(_ bodies: [RecordBody], locality: RecordLocality, stamp: OperationStamp)
 		async throws(LedgerFailure) -> [AthleteRecord]
 	{
