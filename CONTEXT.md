@@ -159,7 +159,7 @@ A training plan the coach built in the conversation that the athlete has not sav
 _Avoid_: Skeleton, proposal, preview
 
 **Saved plan**:
-The one training plan the athlete saved with a plan-save confirmation, exactly as the athlete confirmed it. The coach sees its name, goal and length in every turn and can read the whole plan when it needs it. It follows the athlete to their other iPhones. A newer save replaces it, and History search shows each replacement.
+The one training plan the athlete saved with a plan-save confirmation, exactly as the athlete confirmed it. The coach sees its name, goal and length in every turn and can read the whole plan when it needs it. A newer save replaces it, and History search shows each replacement.
 _Avoid_: Active plan, current plan, stored plan
 
 **Phase**:
