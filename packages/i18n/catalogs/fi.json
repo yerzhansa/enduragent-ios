@@ -3206,22 +3206,22 @@
     "deleteEverything": "Poista kaikki",
     "confirm": {
       "title": "Poistetaanko kaikki?",
-      "body": "Tätä ei voi perua. Tämä poistaa keskustelusi, muistin, tallennetun suunnitelman, asetukset ja avaimet tästä iPhonesta ja iCloudistasi sekä krediittitietosi. Käyttämättömät krediitit menetetään, myös ostetut, ja aloituskrediitit annetaan vain kerran iPhonea kohden. Vain Apple voi hyvittää ostoksen."
+      "body": "Tätä ei voi perua. Tämä poistaa keskustelusi, muistin, tallennetun suunnitelman ja asetukset tästä iPhonesta, avaimesi iCloud-avainnipusta sekä krediittitietosi. Käyttämättömät krediitit menetetään, myös ostetut, ja aloituskrediitit annetaan vain kerran iPhonea kohden. Vain Apple voi hyvittää ostoksen."
     },
+    "stored": "Keskustelusi, muisti, tallennettu suunnitelma ja asetukset tallennetaan vain tähän iPhoneen. Avaimesi tallennetaan iCloud-avainnippuun.",
     "keeps": "intervals.icu-tilisi ja harjoituksesi jäävät intervals.icuun.",
+    "iCloudCopy": "Jos käytit Enduragentin versiota 1.0 ollessasi kirjautuneena iCloudiin, iCloudissasi on yhä kopio. Tämä versio ei enää käytä sitä. Voit poistaa sen iOS:n Asetuksista kohdasta iCloud-tallennustila.",
     "progress": "Poistetaan…",
-    "done": "Kaikki on poistettu tästä iPhonesta, iCloudistasi ja krediittipalvelusta.",
+    "done": "Kaikki on poistettu tästä iPhonesta, iCloud-avainnipusta ja krediittipalvelusta.",
     "notStarted": "Mitään ei poistettu. Yhdistä internetiin ja yritä uudelleen.",
-    "iCloudLater": "Poistettu tästä iPhonesta ja krediittipalvelusta. iCloud-kopiosi poistetaan, kun avaat Enduragentin seuraavan kerran tämän iPhonen ollessa verkossa ja kirjautuneena iCloudiin. Jos poistat sovelluksen sitä ennen, poista sen tiedot iOS:n Asetuksista kohdasta iCloud-tallennustila.",
     "busy": "Odota, että valmentaja on valmis, ja yritä sitten uudelleen.",
     "notFinished": "Kaikkea ei poistettu tästä iPhonesta. Yritä uudelleen.",
     "progressTime": "Tämä voi kestää enintään minuutin.",
-    "tryLater": "Tästä iPhonesta tai iCloudistasi ei poistettu mitään. Krediittipalvelu on juuri nyt ruuhkautunut. Yritä myöhemmin uudelleen.",
-    "creditsUnconfirmed": "Mitään ei poistettu. Krediittipalvelu ei voinut vahvistaa, että krediittitietosi kuuluvat tälle iPhonelle, joten tiedot jäävät palveluun. Voit silti poistaa kaiken tästä iPhonesta ja iCloudistasi.",
-    "deleteHere": "Poista iPhonesta ja iCloudista",
+    "tryLater": "Mitään ei poistettu. Krediittipalvelu on juuri nyt ruuhkautunut. Yritä myöhemmin uudelleen.",
+    "creditsUnconfirmed": "Mitään ei poistettu. Krediittipalvelu ei voinut vahvistaa, että krediittitietosi kuuluvat tälle iPhonelle, joten tiedot jäävät palveluun. Voit silti poistaa kaiken muun tästä iPhonesta ja iCloud-avainnipusta.",
+    "deleteHere": "Poista kaikki muu",
     "creditsKept": {
-      "done": "Kaikki on poistettu tästä iPhonesta ja iCloudistasi. Krediittitietosi jäävät krediittipalveluun. Kenelläkään ei ole niiden avainta, joten kukaan ei voi käyttää niitä.",
-      "iCloudLater": "Poistettu tästä iPhonesta. iCloud-kopiosi poistetaan, kun avaat Enduragentin seuraavan kerran tämän iPhonen ollessa verkossa ja kirjautuneena iCloudiin. Jos poistat sovelluksen sitä ennen, poista sen tiedot iOS:n Asetuksista kohdasta iCloud-tallennustila. Krediittitietosi jäävät krediittipalveluun. Kenelläkään ei ole niiden avainta, joten kukaan ei voi käyttää niitä."
+      "done": "Kaikki muu on poistettu tästä iPhonesta ja iCloud-avainnipusta. Krediittitietosi jäävät krediittipalveluun. Kenelläkään ei ole niiden avainta, joten kukaan ei voi käyttää niitä."
     }
   }
 }

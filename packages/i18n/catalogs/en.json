@@ -3206,22 +3206,22 @@
     "deleteEverything": "Delete everything",
     "confirm": {
       "title": "Delete everything?",
-      "body": "This can't be undone. It deletes your conversation, memory, saved plan, settings and keys from this iPhone and your iCloud, and your Credits record. Unused Credits are lost, bought ones included, and starter Credits are given only once per iPhone. Only Apple can refund a purchase."
+      "body": "This can't be undone. It deletes your conversation, memory, saved plan and settings from this iPhone, your keys from iCloud Keychain, and your Credits record. Unused Credits are lost, bought ones included, and starter Credits are given only once per iPhone. Only Apple can refund a purchase."
     },
+    "stored": "Your conversation, memory, saved plan and settings are saved only on this iPhone. Your keys are saved in iCloud Keychain.",
     "keeps": "Your intervals.icu account and workouts stay on intervals.icu.",
+    "iCloudCopy": "If you used Enduragent 1.0 while signed in to iCloud, a copy is still in your iCloud. This version no longer uses it. You can delete it in iOS Settings under iCloud storage.",
     "progress": "Deleting…",
-    "done": "Everything is deleted from this iPhone, your iCloud and the Credits service.",
+    "done": "Everything is deleted from this iPhone, iCloud Keychain and the Credits service.",
     "notStarted": "Nothing was deleted. Connect to the internet and try again.",
-    "iCloudLater": "Deleted from this iPhone and the Credits service. Your iCloud copy is deleted the next time you open Enduragent while this iPhone is online and signed in to iCloud. If you delete the app before then, delete its data in iOS Settings under iCloud storage.",
     "busy": "Wait for the coach to finish, then try again.",
     "notFinished": "Not everything was deleted from this iPhone. Try again.",
     "progressTime": "This can take up to a minute.",
-    "tryLater": "Nothing was deleted from this iPhone or your iCloud. The Credits service is busy right now. Try again later.",
-    "creditsUnconfirmed": "Nothing was deleted. The Credits service couldn't confirm that this iPhone owns your Credits record, so the record stays there. You can still delete everything on this iPhone and in your iCloud.",
-    "deleteHere": "Delete from iPhone and iCloud",
+    "tryLater": "Nothing was deleted. The Credits service is busy right now. Try again later.",
+    "creditsUnconfirmed": "Nothing was deleted. The Credits service couldn't confirm that this iPhone owns your Credits record, so the record stays there. You can still delete everything else from this iPhone and iCloud Keychain.",
+    "deleteHere": "Delete everything else",
     "creditsKept": {
-      "done": "Everything is deleted from this iPhone and your iCloud. Your Credits record stays on the Credits service. No one holds its key, so no one can use it.",
-      "iCloudLater": "Deleted from this iPhone. Your iCloud copy is deleted the next time you open Enduragent while this iPhone is online and signed in to iCloud. If you delete the app before then, delete its data in iOS Settings under iCloud storage. Your Credits record stays on the Credits service. No one holds its key, so no one can use it."
+      "done": "Everything else is deleted from this iPhone and iCloud Keychain. Your Credits record stays on the Credits service. No one holds its key, so no one can use it."
     }
   }
 }

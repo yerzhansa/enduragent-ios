@@ -8,8 +8,12 @@ struct YourDataView: View {
 	var body: some View {
 		Form {
 			Section {
+				Text(say(Catalog.yourDataStored))
+					.accessibilityIdentifier("yourData.stored")
 				Text(say(Catalog.yourDataKeeps))
 					.accessibilityIdentifier("yourData.keeps")
+				Text(say(Catalog.yourDataICloudCopy))
+					.accessibilityIdentifier("yourData.iCloudCopy")
 			}
 			Section {
 				Button(role: .destructive) {
