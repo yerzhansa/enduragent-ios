@@ -10,6 +10,10 @@ extension SourceChecker {
 	static let testSource =
 		#"^apps\/ios\/(?:Packages\/[^/]+\/Tests\/|Enduragent(?:UI|Phone)?Tests\/).*\.swift$"#
 	static let appTestSource = #"^apps\/ios\/EnduragentTests\/.*\.swift$"#
+	static let iosSource = #"^apps\/ios\/.*\.swift$"#
+	static let cloudKitUse =
+		#"\bimport\s+CloudKit\b|\bCKContainer\b|\bNSPersistentCloudKitContainer\b"#
+		+ #"|\bcloudKitDatabase\s*:(?!\s*\.none\b)"#
 	static let waitSource =
 		#"^apps\/ios\/(?:Packages\/EnduragentCoach\/Tests\/|EnduragentTests\/).*\.swift$"#
 	static let hangGuardSource =
@@ -202,6 +206,11 @@ extension SourceChecker {
 		if try file.hasUnitSuffix(".swift") && patterns.test(#"swiftlint:(?:disable|enable)"#, text)
 		{
 			try findings.report(file, "lint-disable")
+		}
+		if try patterns.test(Self.iosSource, file) && !patterns.test(Self.testSource, file)
+			&& patterns.test(Self.cloudKitUse, text)
+		{
+			try findings.report(file, "records-without-cloudkit")
 		}
 		if try patterns.test(Self.recordSource, file)
 			&& patterns.test(#"\b(?:public|open)\b|@_spi\b"#, text)

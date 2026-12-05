@@ -254,17 +254,18 @@ extension SourceCases {
 						of: "v1-upgrade/history", with: "build-d6f89d9b/\(scenario)"): sqliteStore
 				])
 		}
-		+ [
+		+ ["build-0f943324", "ios-1.0.1"].map { folder in
 			.accepts(
-				"accepts committed build-0f943324 SQLite stores in filled",
+				"accepts committed \(folder) SQLite stores in filled",
 				binaries: [
 					upgradeStore.replacingOccurrences(
-						of: "v1-upgrade/history", with: "build-0f943324/filled"): sqliteStore
+						of: "v1-upgrade/history", with: "\(folder)/filled"): sqliteStore
 				])
-		]
+		}
 		+ [
 			"build-6833d90f", "build-6833d90f/other", "build-d6f89d9b", "build-d6f89d9b/other",
-			"build-0f943324", "build-0f943324/other",
+			"build-0f943324", "build-0f943324/other", "ios-1.0.1", "ios-1.0.1/other",
+			"ios-1x0x1/filled",
 		].map { folder in
 			.rejects(
 				"rejects SQLite stores in \(folder)",

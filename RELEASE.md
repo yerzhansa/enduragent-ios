@@ -19,16 +19,6 @@ Display name is `Enduragent`.
 Uploads are from the operator Mac with Xcode automatic signing.
 Do not merge a GitHub Actions upload workflow until the operator approves that specific workflow PR.
 
-## CloudKit schema to Production
-
-Do this before every archive whose build changes the record types, and before the first TestFlight upload.
-
-1. Open the CloudKit Console with the developer-only Apple ID and pick the container `iCloud.icu.enduragent.ios`.
-2. Open the Development schema and choose Deploy Schema Changes.
-3. Check that the listed record types and fields are the ones the build reads and writes, then deploy them to Production.
-
-If the Production deploy fails, stop and report. Never upload a build against a Development-only schema.
-
 ## Closeout gate
 
 Run this from the repository root, on the commit the build is archived from:
@@ -99,7 +89,7 @@ An App Store build is a TestFlight build whose tag passes the closeout gate. Ste
 
 1. Set `MARKETING_VERSION` to the App Store Connect version name, and set `CURRENT_PROJECT_VERSION` above every uploaded build. Commit the change.
 2. Check that `CREDITS_WORKER_BASE` in `apps/ios/project.yml` is `https://credits.enduragent.icu`. If it is not, stop.
-3. Do "CloudKit schema to Production", "Closeout gate", "Archive on the operator Mac" and the upload in "App Store Connect", in that order.
+3. Do "Closeout gate", "Archive on the operator Mac" and the upload in "App Store Connect", in that order.
 4. Install the build from TestFlight on the operator iPhone. Reach a coach reply.
 5. Prove the production starter grant on an iPhone whose Keychain holds no Enduragent Credits key: Enduragent was never installed on it, and it is signed in to an Apple ID other than the operator's or has iCloud Keychain off. Install the build from TestFlight, check that the Credits screen in onboarding says the starter Credits were added, tap Start chatting, and reach a coach reply. A reply on the operator iPhone does not prove the grant. Its Credits key syncs through iCloud Keychain, and the app asks the worker for a grant only when it has no key. The worker marks each iPhone in Apple DeviceCheck when it grants, so each iPhone can prove the grant only once.
 6. Prove one Sandbox purchase on the operator iPhone. The three packs must already exist in App Store Connect, as step 9 of "Fill the version page" describes. A TestFlight build pays with Apple's test money, and the production Credits service adds real Credits for it. Open Settings, then Credits, and write down the balance. Buy the 401 credits pack. Check that the notice says `Added 401 credits` and that the balance rose by exactly 401.

@@ -107,12 +107,12 @@ extension SourceCases {
 				"accepts isolated proof entitlements and inherited phone-test settings",
 				phoneProjectFiles())
 		]
-		+ [ordinaryKeychain, cloudEntitlements].map { entitlements in
+		+ [
 			.rejects(
-				"rejects proof access to ordinary storage: \(entitlements)",
-				phoneProjectFiles(entitlements: entitlements),
+				"rejects proof access to the ordinary Keychain",
+				phoneProjectFiles(entitlements: ordinaryKeychain),
 				finding: "keychain-proof-storage-isolation")
-		}
+		]
 		+ ["DEVELOPMENT_TEAM", "CODE_SIGN_STYLE", "SWIFT_VERSION"].map { setting in
 			.rejects(
 				"rejects dropped shared phone-test settings: \(setting)",
@@ -124,6 +124,57 @@ extension SourceCases {
 				"rejects dropped shared settings in a generated project that is not tracked",
 				phoneProjectFiles(settings: [:]), tracked: .only([proofEntitlements]),
 				finding: "xcode-shared-build-settings")
+		]
+
+	static let appEntitlements = "apps/ios/Enduragent/Enduragent.entitlements"
+	static let shippedEntitlements =
+		#"{"com.apple.developer.associated-domains":["webcredentials:enduragent.icu"],"#
+		+ #""keychain-access-groups":["$(AppIdentifierPrefix)icu.enduragent.app"]}"#
+
+	static func appProjectFiles(entitlements: String) -> [String: String] {
+		let appSettings = sharedBuildSettings.merging([
+			"CODE_SIGN_ENTITLEMENTS": "Enduragent/Enduragent.entitlements"
+		]) { $1 }
+		let project = """
+			{"rootObject":"project","objects":{
+			"project":{"buildConfigurationList":"projectConfigs","targets":["app"]},
+			"projectConfigs":{"buildConfigurations":["projectDebug","projectRelease"]},
+			"projectDebug":{"name":"Debug","buildSettings":\(object(sharedBuildSettings))},
+			"projectRelease":{"name":"Release","buildSettings":\(object(sharedBuildSettings))},
+			"app":{"productType":"com.apple.product-type.application",
+			"buildConfigurationList":"appConfigs"},
+			"appConfigs":{"buildConfigurations":["appDebug","appRelease"]},
+			"appDebug":{"name":"Debug","buildSettings":\(object(appSettings))},
+			"appRelease":{"name":"Release","buildSettings":\(object(appSettings))}}}
+			"""
+		return [xcodeProject: project, appEntitlements: entitlements]
+	}
+
+	static let withoutICloud = "app-entitlements-without-icloud"
+
+	static let appEntitlementsWithoutICloud: [SourceCase] =
+		[
+			.accepts(
+				"accepts app entitlements with only Keychain groups and associated domains",
+				appProjectFiles(entitlements: shippedEntitlements))
+		]
+		+ [
+			"com.apple.developer.icloud-container-identifiers",
+			"com.apple.developer.icloud-services",
+			"com.apple.developer.ubiquity-kvstore-identifier",
+		].map { key in
+			let entitlements = #"{"keychain-access-groups":["x"],"\#(key)":["y"]}"#
+			return .rejects(
+				"rejects \(key) in the app entitlements, once per file",
+				appProjectFiles(entitlements: entitlements), finding: withoutICloud,
+				findingLines: [
+					#""\#(xcodeProject)" [\#(withoutICloud)] "Enduragent/Enduragent.entitlements""#
+				])
+		}
+		+ [
+			.rejects(
+				"rejects iCloud in the Keychain proof's entitlements",
+				phoneProjectFiles(entitlements: cloudEntitlements), finding: withoutICloud)
 		]
 
 	static let navigationRoot = "apps/ios/Enduragent/Chat/ChatView.swift"

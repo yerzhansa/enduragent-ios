@@ -114,8 +114,6 @@ struct PhoneSessionTests {
 			[installed, runner, debug, debugRunner].map(\.build) == [
 				.testFlight, .testFlight, .debug, .debug,
 			])
-		#expect(PhoneBuild.testFlight.cloudKitEnvironment == "Production")
-		#expect(PhoneBuild.debug.cloudKitEnvironment == "Development")
 	}
 
 	@Test(arguments: [
