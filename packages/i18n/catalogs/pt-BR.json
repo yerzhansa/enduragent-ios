@@ -3210,7 +3210,7 @@
     },
     "stored": "Sua conversa, memória, plano salvo e ajustes ficam salvos só neste iPhone. Suas chaves ficam salvas nas Chaves do iCloud.",
     "keeps": "Sua conta do intervals.icu e seus treinos continuam no intervals.icu.",
-    "iCloudCopy": "Se você usou o Enduragent 1.0 com sessão iniciada no iCloud, ainda há uma cópia no seu iCloud. Esta versão não a usa mais. Você pode apagá-la em Ajustes do iOS, em Armazenamento do iCloud.",
+    "iCloudCopy": "Se você usou o Enduragent 1.0 ou 1.0.1 com sessão iniciada no iCloud, ainda há uma cópia no seu iCloud. Esta versão não a usa mais. Você pode apagá-la em Ajustes do iOS, em Armazenamento do iCloud.",
     "progress": "Apagando…",
     "done": "Tudo foi apagado deste iPhone, das Chaves do iCloud e do serviço de Créditos.",
     "notStarted": "Nada foi apagado. Conecte-se à internet e tente de novo.",

@@ -3165,7 +3165,7 @@
     },
     "stored": "你的對話、記憶、已儲存的計畫和設定只會儲存在此 iPhone 上。你的金鑰儲存在 iCloud 鑰匙圈中。",
     "keeps": "你的 intervals.icu 帳戶和訓練會保留在 intervals.icu 上。",
-    "iCloudCopy": "如果你曾在登入 iCloud 的情況下使用 Enduragent 1.0，你的 iCloud 中仍有一份副本。此版本不再使用它。你可以在 iOS 的「設定」中的「iCloud 儲存空間」刪除它。",
+    "iCloudCopy": "如果你曾在登入 iCloud 的情況下使用 Enduragent 1.0 或 1.0.1，你的 iCloud 中仍有一份副本。此版本不再使用它。你可以在 iOS 的「設定」中的「iCloud 儲存空間」刪除它。",
     "progress": "正在刪除…",
     "done": "所有內容已從此 iPhone、iCloud 鑰匙圈和點數服務中刪除。",
     "notStarted": "沒有刪除任何內容。請連線到網際網路後再試一次。",

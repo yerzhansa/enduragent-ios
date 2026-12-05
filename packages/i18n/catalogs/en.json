@@ -3210,7 +3210,7 @@
     },
     "stored": "Your conversation, memory, saved plan and settings are saved only on this iPhone. Your keys are saved in iCloud Keychain.",
     "keeps": "Your intervals.icu account and workouts stay on intervals.icu.",
-    "iCloudCopy": "If you used Enduragent 1.0 while signed in to iCloud, a copy is still in your iCloud. This version no longer uses it. You can delete it in iOS Settings under iCloud storage.",
+    "iCloudCopy": "If you used Enduragent 1.0 or 1.0.1 while signed in to iCloud, a copy is still in your iCloud. This version no longer uses it. You can delete it in iOS Settings under iCloud storage.",
     "progress": "Deleting…",
     "done": "Everything is deleted from this iPhone, iCloud Keychain and the Credits service.",
     "notStarted": "Nothing was deleted. Connect to the internet and try again.",

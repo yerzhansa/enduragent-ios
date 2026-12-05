@@ -3210,7 +3210,7 @@
     },
     "stored": "La conversazione, la memoria, il piano salvato e le impostazioni sono salvati solo su questo iPhone. Le tue chiavi sono salvate nel Portachiavi iCloud.",
     "keeps": "Il tuo account intervals.icu e i tuoi allenamenti restano su intervals.icu.",
-    "iCloudCopy": "Se hai usato Enduragent 1.0 mentre avevi effettuato l’accesso a iCloud, una copia è ancora nel tuo iCloud. Questa versione non la usa più. Puoi eliminarla in Impostazioni di iOS, alla voce Spazio iCloud.",
+    "iCloudCopy": "Se hai usato Enduragent 1.0 o 1.0.1 mentre avevi effettuato l’accesso a iCloud, una copia è ancora nel tuo iCloud. Questa versione non la usa più. Puoi eliminarla in Impostazioni di iOS, alla voce Spazio iCloud.",
     "progress": "Eliminazione…",
     "done": "Tutto è stato eliminato da questo iPhone, dal Portachiavi iCloud e dal servizio Crediti.",
     "notStarted": "Non è stato eliminato nulla. Connettiti a internet e riprova.",

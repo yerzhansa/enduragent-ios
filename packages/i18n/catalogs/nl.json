@@ -3210,7 +3210,7 @@
     },
     "stored": "Je gesprek, geheugen, opgeslagen plan en instellingen worden alleen op deze iPhone bewaard. Je sleutels worden bewaard in de iCloud-sleutelhanger.",
     "keeps": "Je intervals.icu-account en trainingen blijven op intervals.icu.",
-    "iCloudCopy": "Als je Enduragent 1.0 gebruikte terwijl je bij iCloud was ingelogd, staat er nog een kopie in je iCloud. Deze versie gebruikt die niet meer. Je kunt die verwijderen in Instellingen van iOS bij iCloud-opslag.",
+    "iCloudCopy": "Als je Enduragent 1.0 of 1.0.1 gebruikte terwijl je bij iCloud was ingelogd, staat er nog een kopie in je iCloud. Deze versie gebruikt die niet meer. Je kunt die verwijderen in Instellingen van iOS bij iCloud-opslag.",
     "progress": "Verwijderen…",
     "done": "Alles is verwijderd van deze iPhone, uit de iCloud-sleutelhanger en uit de tegoedpuntendienst.",
     "notStarted": "Er is niets verwijderd. Maak verbinding met internet en probeer het opnieuw.",

@@ -3210,7 +3210,7 @@
     },
     "stored": "Keskustelusi, muisti, tallennettu suunnitelma ja asetukset tallennetaan vain tähän iPhoneen. Avaimesi tallennetaan iCloud-avainnippuun.",
     "keeps": "intervals.icu-tilisi ja harjoituksesi jäävät intervals.icuun.",
-    "iCloudCopy": "Jos käytit Enduragentin versiota 1.0 ollessasi kirjautuneena iCloudiin, iCloudissasi on yhä kopio. Tämä versio ei enää käytä sitä. Voit poistaa sen iOS:n Asetuksista kohdasta iCloud-tallennustila.",
+    "iCloudCopy": "Jos käytit Enduragentin versiota 1.0 tai 1.0.1 ollessasi kirjautuneena iCloudiin, iCloudissasi on yhä kopio. Tämä versio ei enää käytä sitä. Voit poistaa sen iOS:n Asetuksista kohdasta iCloud-tallennustila.",
     "progress": "Poistetaan…",
     "done": "Kaikki on poistettu tästä iPhonesta, iCloud-avainnipusta ja krediittipalvelusta.",
     "notStarted": "Mitään ei poistettu. Yhdistä internetiin ja yritä uudelleen.",

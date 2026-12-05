@@ -3210,7 +3210,7 @@
     },
     "stored": "Ta conversation, ta mémoire, ton plan enregistré et tes réglages sont enregistrés uniquement sur cet iPhone. Tes clés sont enregistrées dans le trousseau iCloud.",
     "keeps": "Ton compte intervals.icu et tes entraînements restent sur intervals.icu.",
-    "iCloudCopy": "Si tu as utilisé Enduragent 1.0 avec une session iCloud ouverte, une copie se trouve encore dans ton iCloud. Cette version ne l’utilise plus. Tu peux la supprimer dans les Réglages d’iOS, sous Stockage iCloud.",
+    "iCloudCopy": "Si tu as utilisé Enduragent 1.0 ou 1.0.1 avec une session iCloud ouverte, une copie se trouve encore dans ton iCloud. Cette version ne l’utilise plus. Tu peux la supprimer dans les Réglages d’iOS, sous Stockage iCloud.",
     "progress": "Suppression…",
     "done": "Tout a été supprimé de cet iPhone, du trousseau iCloud et du service de Crédits.",
     "notStarted": "Rien n’a été supprimé. Connecte-toi à internet et réessaie.",
