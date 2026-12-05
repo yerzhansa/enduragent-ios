@@ -30,20 +30,26 @@ import Testing
 		#expect(try secrets.intervalsConnection()?.resolvedAthlete == nil)
 	}
 
-	@Test func launchDropsTheICloudSweepMarkerThat101Left() async throws {
+	@Test func launchFinishesTheICloudDeleteThat101LeftBeforeTheShellOpens() async throws {
 		let fixture = AppTestFixture.active
-		fixture.defaults.set(
-			["step": "iCloudPending", "began": Date(timeIntervalSince1970: 1)],
-			forKey: "enduragent.erasure")
+		var launch = fixture.launch
+		launch.store = try #require(FixtureStorePolicy(rawValue: "ios-1.0.1-filled"))
+		let defaults = try launch.prepare()
+		defaults.set(["step": "iCloudPending", "began": Date()], forKey: "enduragent.erasure")
+		let services = try fixtureServices(launch, defaults: defaults)
+
 		let launched = await AppLaunch.open(displayLocale: testLocaleResolver(languages: ["en"])) {
-			_ in (try fixtureServices(fixture.launch, defaults: fixture.defaults), fixture.defaults)
+			_ in (services, defaults)
 		}
+
 		guard case .ready(let opened) = launched else {
-			Issue.record("the launch with a 1.0.1 iCloud sweep marker did not open")
+			Issue.record("the launch with a 1.0.1 iCloud delete marker did not open")
 			return
 		}
 		let model = fixture.own(opened)
-		#expect(fixture.defaults.object(forKey: "enduragent.erasure") == nil)
+		var snapshots = await services.coach.observe(.main).makeAsyncIterator()
+		#expect(await snapshots.next()?.turns.isEmpty == true)
+		#expect(defaults.object(forKey: "enduragent.erasure") == nil)
 		#expect(model.yourData.phase == .idle)
 	}
 }

@@ -1001,6 +1001,7 @@ AccessConsent.required
 AccessConsent.accepted
 AccessConsent.unavailable
 Coach.beginErasure(_:_:)
+Coach.finishUnconfirmedErasure(_:)
 ConsentTarget
 ConsentTarget.method
 ConsentTarget.entry
@@ -1014,7 +1015,6 @@ CreditsFailure.unauthorized
 CreditsRecordFate
 CreditsRecordFate.erased
 CreditsRecordFate.kept
-DeviceDefaults.dropUnresumableErasure()
 DeviceDefaults.erasureRun
 ErasureOutcome.creditsUnconfirmed
 ErasureOutcome.tryLater

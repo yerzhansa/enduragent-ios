@@ -57,9 +57,17 @@ package final class InMemoryRecordLog: ReviewChainLog, @unchecked Sendable {
 	}
 
 	package func erase(_ locality: RecordLocality) async throws -> Int {
+		remove { $0.locality == locality }
+	}
+
+	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		remove { $0.locality == locality && $0.hlc.wallMs < wallMs(cutoff) }
+	}
+
+	private func remove(_ matches: (AthleteRecord) -> Bool) -> Int {
 		records.withLock { records in
 			let before = records.count
-			records.removeAll { $0.locality == locality }
+			records.removeAll(where: matches)
 			return before - records.count
 		}
 	}

@@ -41,6 +41,10 @@ package actor Ledger {
 		try await log.erase(locality)
 	}
 
+	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		try await log.erase(locality, writtenBefore: cutoff)
+	}
+
 	package nonisolated func report(_ unsaved: DiagnosticsEvent) {
 		diagnostics.record(unsaved)
 	}

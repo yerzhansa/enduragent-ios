@@ -250,6 +250,8 @@ private struct UnreadableLog: RecordLog {
 	}
 
 	func erase(_ locality: RecordLocality) async throws -> Int { 0 }
+
+	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int { 0 }
 }
 
 extension Array {

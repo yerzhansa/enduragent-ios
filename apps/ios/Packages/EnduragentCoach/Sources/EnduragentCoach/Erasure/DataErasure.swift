@@ -38,6 +38,20 @@ extension Coach {
 		return .begun(run)
 	}
 
+	public func finishUnconfirmedErasure(_ device: DeviceDefaults) async {
+		guard let cutoff = device.unsweptRecordCutoff else {
+			device.dropUnresumableErasure()
+			return
+		}
+		do {
+			_ = try await ledger.erase(.synced, writtenBefore: cutoff)
+		} catch {
+			diagnostics.record(.erasureNotFinished(.deviceRecords, FailureCode(error)))
+			return
+		}
+		device.unmark()
+	}
+
 	public func continueErasure(_ run: ErasureRun) async -> ErasureOutcome {
 		let local: LocalErasure
 		switch run.progress {

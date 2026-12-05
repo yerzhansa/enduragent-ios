@@ -98,13 +98,22 @@ package final class FaultInjectingRecordLog: ReviewChainLog, Sendable {
 	}
 
 	package func erase(_ locality: RecordLocality) async throws -> Int {
+		try await holdOrFail(locality)
+		return try await wrapped.erase(locality)
+	}
+
+	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		try await holdOrFail(locality)
+		return try await wrapped.erase(locality, writtenBefore: cutoff)
+	}
+
+	private func holdOrFail(_ locality: RecordLocality) async throws {
 		if failErasures.contains(locality) {
 			throw RecordStorageFault(operation: .erase)
 		}
 		if holdErasures.contains(locality) {
 			try await holdUntilCancelled()
 		}
-		return try await wrapped.erase(locality)
 	}
 
 	package func failNextFetch(in scope: RecordQuery.Scope, skipping: Int = 0) {

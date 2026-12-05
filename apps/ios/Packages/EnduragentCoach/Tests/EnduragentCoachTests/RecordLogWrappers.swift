@@ -27,6 +27,10 @@ extension ChainForwardingLog {
 	func erase(_ locality: RecordLocality) async throws -> Int {
 		try await chainStore.erase(locality)
 	}
+
+	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		try await chainStore.erase(locality, writtenBefore: cutoff)
+	}
 }
 
 final class BatchRecordingLog: ChainForwardingLog, @unchecked Sendable {

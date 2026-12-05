@@ -30,7 +30,7 @@ enum AppLaunch {
 	) async -> AppLaunch {
 		do {
 			let (built, defaults) = try services(displayLocale)
-			built.device.dropUnresumableErasure()
+			await built.coach.finishUnconfirmedErasure(built.device)
 			let statuses = await built.coach.observeStatus()
 			let model = await ShellModel.open(
 				environment: AppEnvironment(services: built, defaults: defaults), statuses: statuses

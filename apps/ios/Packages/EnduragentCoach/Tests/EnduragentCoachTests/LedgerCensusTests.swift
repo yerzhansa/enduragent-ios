@@ -98,4 +98,8 @@ struct SkippingLog: RecordLog {
 	func erase(_ locality: RecordLocality) async throws -> Int {
 		try await base.erase(locality)
 	}
+
+	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date) async throws -> Int {
+		try await base.erase(locality, writtenBefore: cutoff)
+	}
 }

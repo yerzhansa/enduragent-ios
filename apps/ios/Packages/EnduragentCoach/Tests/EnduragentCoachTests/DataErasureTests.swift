@@ -95,14 +95,21 @@ import Testing
 		#expect(rig.credits.calls == [.erase])
 	}
 
-	@Test func anICloudSweepLeftBy101DecodesToNoRunAndIsDroppedWithoutErasingAnything()
+	@Test(arguments: [
+		DeadMarker(["step": "iCloudPending"], dated: false),
+		DeadMarker(["step": "iCloudConfirmed"], dated: true),
+		DeadMarker(["step": "erasingLocally"], dated: true),
+	])
+	func aMarkerThatDecodesToNothingIsDroppedAtLaunchWithoutErasingAnything(_ dead: DeadMarker)
 		async throws
 	{
 		let rig = try await ErasureRig()
-		rig.storeMarker(["step": "iCloudPending", "began": ErasureRig.began])
+		var marker: [String: Any] = dead.fields
+		if dead.dated { marker["began"] = ErasureRig.began }
+		rig.storeMarker(marker)
 		#expect(rig.device.erasureRun == nil)
 
-		rig.device.dropUnresumableErasure()
+		await rig.launch().finishUnconfirmedErasure(rig.device)
 
 		#expect(rig.storedMarker == nil)
 		try await rig.expectNothingErased()
@@ -122,7 +129,7 @@ import Testing
 		var marker: [String: Any] = legacy.fields
 		marker["began"] = ErasureRig.began
 		rig.storeMarker(marker)
-		rig.device.dropUnresumableErasure()
+		await rig.launch().finishUnconfirmedErasure(rig.device)
 
 		let resumed = try #require(rig.device.erasureRun)
 		#expect(resumed.progress == legacy.resumes)
@@ -181,6 +188,16 @@ import Testing
 
 private enum ErasureRigFailure: Error {
 	case busy
+}
+
+struct DeadMarker: Sendable {
+	let fields: [String: String]
+	let dated: Bool
+
+	init(_ fields: [String: String], dated: Bool) {
+		self.fields = fields
+		self.dated = dated
+	}
 }
 
 struct LegacyRun: Sendable {
