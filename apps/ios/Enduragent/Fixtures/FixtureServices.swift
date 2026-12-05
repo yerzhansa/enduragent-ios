@@ -71,7 +71,7 @@
 			credits.eraseResult = launch.erasure.result
 			let store = FakeCreditsStore(prices: FirstWeekFixture.prices)
 			FirstWeekFixture.install(launch.purchase, on: credits, store: store)
-			records.export = launch.erasure.export
+			if launch.erasure == .deviceRecordsHeld { records.holdDeviceRecordErasure() }
 			let response = FirstWeekFixture.responses(intervals: intervals, credits: credits)
 			let transport = FakeModelTransport(respond: response)
 			let host: any ExecutionHost

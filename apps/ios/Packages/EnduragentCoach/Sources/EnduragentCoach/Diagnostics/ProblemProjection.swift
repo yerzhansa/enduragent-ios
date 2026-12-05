@@ -24,7 +24,6 @@ package enum ProblemKind: String, Sendable, Codable, CaseIterable {
 	case diagnosticsFileFailed
 	case erasureNotStarted
 	case erasureNotFinished
-	case erasureUnconfirmed
 	case purchaseNotFinished
 }
 
@@ -93,8 +92,6 @@ extension DiagnosticsEvent {
 			ProblemLine(.erasureNotStarted, cause: failure.code)
 		case .erasureNotFinished(let step, let failure):
 			ProblemLine(.erasureNotFinished, cause: failure.code, detail: ProblemCode(caseOf: step))
-		case .erasureUnconfirmed(let failure):
-			ProblemLine(.erasureUnconfirmed, cause: failure.code)
 		case .purchaseNotFinished(let step, let failure):
 			ProblemLine(
 				.purchaseNotFinished, cause: failure.code, detail: ProblemCode(caseOf: step))

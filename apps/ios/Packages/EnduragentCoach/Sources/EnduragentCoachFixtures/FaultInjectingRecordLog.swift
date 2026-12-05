@@ -20,16 +20,10 @@ package struct RecordStorageFault: Error, Sendable, Equatable {
 	}
 }
 
-public enum FixtureExport: String, Sendable, CaseIterable {
-	case confirmed
-	case noAccount = "no-account"
-	case held
-}
-
 package final class FaultInjectingRecordLog: ReviewChainLog, Sendable {
 	private struct Faults: Sendable {
 		var erasures: Set<RecordLocality> = []
-		var export = FixtureExport.confirmed
+		var heldErasures: Set<RecordLocality> = []
 		var nextAppend = false
 		var syncedAppends = false
 		var syncedAcknowledgments = false
@@ -98,28 +92,19 @@ package final class FaultInjectingRecordLog: ReviewChainLog, Sendable {
 		set { faults.withLock { $0.erasures = newValue } }
 	}
 
-	package var export: FixtureExport {
-		get { faults.withLock { $0.export } }
-		set { faults.withLock { $0.export = newValue } }
+	package var holdErasures: Set<RecordLocality> {
+		get { faults.withLock { $0.heldErasures } }
+		set { faults.withLock { $0.heldErasures = newValue } }
 	}
 
-	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws
-		-> Int
-	{
+	package func erase(_ locality: RecordLocality) async throws -> Int {
 		if failErasures.contains(locality) {
 			throw RecordStorageFault(operation: .erase)
 		}
-		return try await wrapped.erase(locality, writtenBefore: cutoff)
-	}
-
-	package func confirmSyncedExport(after saved: Date) async throws -> Bool {
-		switch export {
-		case .confirmed: return true
-		case .noAccount: return false
-		case .held:
-			try await Task.sleep(for: .milliseconds(20))
-			return try await confirmSyncedExport(after: saved)
+		if holdErasures.contains(locality) {
+			try await holdUntilCancelled()
 		}
+		return try await wrapped.erase(locality)
 	}
 
 	package func failNextFetch(in scope: RecordQuery.Scope, skipping: Int = 0) {
@@ -163,6 +148,10 @@ package final class FaultInjectingRecordLog: ReviewChainLog, Sendable {
 	private func holdIfAsked(appending kinds: [String]) async throws {
 		let held = faults.withLock { current in kinds.contains { current.heldKinds.contains($0) } }
 		guard held else { return }
+		try await holdUntilCancelled()
+	}
+
+	private func holdUntilCancelled() async throws {
 		repeat {
 			try await Task.sleep(for: .seconds(60))
 		} while true

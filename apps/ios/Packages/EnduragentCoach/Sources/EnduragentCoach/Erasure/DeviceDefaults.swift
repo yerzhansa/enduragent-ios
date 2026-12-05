@@ -5,15 +5,8 @@ public enum CreditsRecordFate: String, Sendable, Equatable {
 	case kept
 }
 
-package enum ICloudErasure: String, Sendable, Equatable {
-	case notErased
-	case erasedUnconfirmed
-	case confirmed
-}
-
 package struct LocalErasure: Sendable, Equatable {
 	var credits: CreditsRecordFate
-	var iCloud: ICloudErasure
 }
 
 package enum ErasureProgress: Sendable, Equatable {
@@ -25,11 +18,6 @@ public struct ErasureRun: Sendable, Equatable {
 	let progress: ErasureProgress
 	let began: Date
 	let device: DeviceDefaults
-}
-
-package enum ErasureMarker: Sendable, Equatable {
-	case running(ErasureProgress, began: Date)
-	case iCloudPending(began: Date)
 }
 
 public struct DeviceDefaults: Sendable, Equatable {
@@ -49,77 +37,68 @@ public struct DeviceDefaults: Sendable, Equatable {
 	}
 
 	public var erasureRun: ErasureRun? {
-		guard case .running(let progress, let began)? = erasure else { return nil }
-		return ErasureRun(progress: progress, began: began, device: self)
+		defaults.dictionary(forKey: Self.erasureKey).flatMap { ErasureRun(stored: $0, on: self) }
 	}
 
-	package var erasure: ErasureMarker? {
-		defaults.dictionary(forKey: Self.erasureKey).flatMap(ErasureMarker.init(stored:))
+	public func dropUnresumableErasure() {
+		guard defaults.object(forKey: Self.erasureKey) != nil, erasureRun == nil else { return }
+		defaults.removeObject(forKey: Self.erasureKey)
 	}
 
-	func mark(_ marker: ErasureMarker?) {
-		if let marker {
-			defaults.set(marker.stored, forKey: Self.erasureKey)
-		} else {
-			defaults.removeObject(forKey: Self.erasureKey)
-		}
+	func mark(_ run: ErasureRun) {
+		defaults.set(run.stored, forKey: Self.erasureKey)
 	}
 
-	func erase(keeping marker: ErasureMarker?) {
-		for key in defaults.dictionaryRepresentation().keys
-		where key.hasPrefix(Self.namespace) && key != Self.erasureKey {
+	func unmark() {
+		defaults.removeObject(forKey: Self.erasureKey)
+	}
+
+	func erase() {
+		for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(Self.namespace) {
 			defaults.removeObject(forKey: key)
 		}
-		mark(marker)
 	}
 }
 
-extension ErasureMarker {
+extension ErasureRun {
 	private enum Field {
 		static let step = "step"
 		static let credits = "credits"
-		static let iCloud = "iCloud"
 		static let began = "began"
 	}
 
 	private enum Step: String {
 		case askingCredits
 		case erasingLocally
-		case iCloudPending
 	}
 
-	init?(stored: [String: Any]) {
+	init?(stored: [String: Any], on device: DeviceDefaults) {
 		guard let began = stored[Field.began] as? Date,
 			let step = (stored[Field.step] as? String).flatMap(Step.init(rawValue:))
 		else { return nil }
 		switch step {
 		case .askingCredits:
-			self = .running(.askingCredits, began: began)
-		case .iCloudPending:
-			self = .iCloudPending(began: began)
+			self.init(progress: .askingCredits, began: began, device: device)
 		case .erasingLocally:
 			guard
 				let credits = (stored[Field.credits] as? String).flatMap(
-					CreditsRecordFate.init(rawValue:)),
-				let iCloud = (stored[Field.iCloud] as? String).flatMap(
-					ICloudErasure.init(rawValue:))
+					CreditsRecordFate.init(rawValue:))
 			else { return nil }
-			self = .running(
-				.erasingLocally(LocalErasure(credits: credits, iCloud: iCloud)), began: began)
+			self.init(
+				progress: .erasingLocally(LocalErasure(credits: credits)), began: began,
+				device: device)
 		}
 	}
 
 	var stored: [String: Any] {
-		switch self {
-		case .running(.askingCredits, let began):
+		switch progress {
+		case .askingCredits:
 			[Field.step: Step.askingCredits.rawValue, Field.began: began]
-		case .running(.erasingLocally(let local), let began):
+		case .erasingLocally(let local):
 			[
 				Field.step: Step.erasingLocally.rawValue, Field.began: began,
-				Field.credits: local.credits.rawValue, Field.iCloud: local.iCloud.rawValue,
+				Field.credits: local.credits.rawValue,
 			]
-		case .iCloudPending(let began):
-			[Field.step: Step.iCloudPending.rawValue, Field.began: began]
 		}
 	}
 }

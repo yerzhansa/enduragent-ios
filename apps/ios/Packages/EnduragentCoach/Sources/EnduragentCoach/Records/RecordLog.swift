@@ -102,8 +102,7 @@ package protocol RecordLog: Sendable {
 	func append(_ batch: [AthleteRecord], locality: RecordLocality) async throws
 	func fetch(_ query: RecordQuery) async throws -> RecordPage
 	func latest(locality: RecordLocality, writtenBy: DeviceID) async throws -> RecordCursor?
-	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws -> Int
-	func confirmSyncedExport(after saved: Date) async throws -> Bool
+	func erase(_ locality: RecordLocality) async throws -> Int
 }
 
 package struct RecordCursor: Sendable, Equatable {
@@ -243,15 +242,10 @@ package struct SwiftDataRecordLog: RecordLog {
 		return RecordPage(records: records.sorted { $0.hlc < $1.hlc }, skipped: skipped)
 	}
 
-	package func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws
-		-> Int
-	{
+	package func erase(_ locality: RecordLocality) async throws -> Int {
 		let context = ModelContext(container(for: locality))
 		context.autosaveEnabled = false
-		let bounded = cutoff != nil
-		let cutoffMs = cutoff.map(wallMs) ?? 0
-		var descriptor = FetchDescriptor<StoredAthleteRecord>(
-			predicate: #Predicate { !bounded || $0.hlcWallMs < cutoffMs })
+		var descriptor = FetchDescriptor<StoredAthleteRecord>()
 		descriptor.fetchLimit = Self.erasePage
 		var erased = 0
 		while true {
@@ -261,10 +255,6 @@ package struct SwiftDataRecordLog: RecordLog {
 			try context.save()
 			erased += page.count
 		}
-	}
-
-	package func confirmSyncedExport(after saved: Date) async throws -> Bool {
-		true
 	}
 
 	private func container(for locality: RecordLocality) -> ModelContainer {

@@ -29,4 +29,21 @@ import Testing
 		#expect(try secrets.intervalsConnection()?.selection == .keyOwner)
 		#expect(try secrets.intervalsConnection()?.resolvedAthlete == nil)
 	}
+
+	@Test func launchDropsTheICloudSweepMarkerThat101Left() async throws {
+		let fixture = AppTestFixture.active
+		fixture.defaults.set(
+			["step": "iCloudPending", "began": Date(timeIntervalSince1970: 1)],
+			forKey: "enduragent.erasure")
+		let launched = await AppLaunch.open(displayLocale: testLocaleResolver(languages: ["en"])) {
+			_ in (try fixtureServices(fixture.launch, defaults: fixture.defaults), fixture.defaults)
+		}
+		guard case .ready(let opened) = launched else {
+			Issue.record("the launch with a 1.0.1 iCloud sweep marker did not open")
+			return
+		}
+		let model = fixture.own(opened)
+		#expect(fixture.defaults.object(forKey: "enduragent.erasure") == nil)
+		#expect(model.yourData.phase == .idle)
+	}
 }

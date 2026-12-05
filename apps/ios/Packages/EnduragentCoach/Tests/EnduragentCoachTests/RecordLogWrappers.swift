@@ -24,12 +24,8 @@ extension ChainForwardingLog {
 		try await chainStore.chats(holding: scope)
 	}
 
-	func erase(_ locality: RecordLocality, writtenBefore cutoff: Date?) async throws -> Int {
-		try await chainStore.erase(locality, writtenBefore: cutoff)
-	}
-
-	func confirmSyncedExport(after saved: Date) async throws -> Bool {
-		try await chainStore.confirmSyncedExport(after: saved)
+	func erase(_ locality: RecordLocality) async throws -> Int {
+		try await chainStore.erase(locality)
 	}
 }
 

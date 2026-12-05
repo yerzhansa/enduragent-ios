@@ -85,7 +85,6 @@ package enum DiagnosticsEvent: Sendable, Equatable {
 	case diagnosticsFileFailed(DiagnosticsFileFailure, FailureCode)
 	case erasureNotStarted(FailureCode)
 	case erasureNotFinished(ErasureStep, FailureCode)
-	case erasureUnconfirmed(FailureCode)
 	case purchaseNotFinished(PurchaseStep, FailureCode)
 }
 

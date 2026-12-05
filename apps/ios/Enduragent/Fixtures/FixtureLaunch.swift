@@ -45,18 +45,10 @@
 	extension FixtureErasure {
 		var result: Result<Void, any Error> {
 			switch self {
-			case .erased, .iCloudLater, .exportHeld: .success(())
+			case .erased, .deviceRecordsHeld: .success(())
 			case .unreachable: .failure(URLError(.notConnectedToInternet))
-			case .refused, .refusedICloudLater: .failure(CreditsFailure.unauthorized)
+			case .refused: .failure(CreditsFailure.unauthorized)
 			case .rateLimited: .failure(CreditsFailure.rateLimited)
-			}
-		}
-
-		var export: FixtureExport {
-			switch self {
-			case .erased, .unreachable, .refused, .rateLimited: .confirmed
-			case .iCloudLater, .refusedICloudLater: .noAccount
-			case .exportHeld: .held
 			}
 		}
 	}

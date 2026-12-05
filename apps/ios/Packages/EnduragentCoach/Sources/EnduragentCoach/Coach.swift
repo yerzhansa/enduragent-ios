@@ -36,7 +36,6 @@ public actor Coach {
 	var accessObservation: Task<Void, Never>?
 	var reviewObservation: Task<Void, Never>?
 	var planObservation: Task<Void, Never>?
-	package var pendingErasure: Task<Void, Never>?
 	private let process: ProcessID
 
 	deinit {
@@ -44,7 +43,6 @@ public actor Coach {
 		catalogObservation?.cancel()
 		reviewObservation?.cancel()
 		planObservation?.cancel()
-		pendingErasure?.cancel()
 	}
 
 	public init(
@@ -146,8 +144,6 @@ public actor Coach {
 			reviewObservation = nil
 			planObservation?.cancel()
 			planObservation = nil
-			pendingErasure?.cancel()
-			pendingErasure = nil
 			await access?.value
 			await reviewing?.value
 			await planning?.value

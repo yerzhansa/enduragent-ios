@@ -164,10 +164,8 @@
 	enum FixtureErasure: String, CaseIterable {
 		case erased
 		case unreachable
-		case iCloudLater = "icloud-later"
-		case exportHeld = "export-held"
+		case deviceRecordsHeld = "device-records-held"
 		case refused
-		case refusedICloudLater = "refused-icloud-later"
 		case rateLimited = "rate-limited"
 	}
 

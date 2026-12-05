@@ -40,9 +40,8 @@ public final class RecordFaults: Sendable {
 		set { log.failErasures = newValue }
 	}
 
-	public var export: FixtureExport {
-		get { log.export }
-		set { log.export = newValue }
+	public func holdDeviceRecordErasure() {
+		log.holdErasures = [.deviceLocal]
 	}
 
 	public var failSyncedAppends: Bool {
