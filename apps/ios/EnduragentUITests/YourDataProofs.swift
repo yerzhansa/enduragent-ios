@@ -150,8 +150,7 @@ enum YourDataScreen {
 		let next = TutorialHarness.named(app, "yourData.continue")
 		XCTAssertEqual(next.label, SupportScreen.say(Catalog.commonContinue))
 		next.tap()
-		TutorialHarness.waitForLabel(app, TutorialHarness.notice)
-		TutorialHarness.wait(TutorialHarness.named(app, "notice.continue"), until: .hittable)
+		TutorialHarness.wait(TutorialHarness.named(app, "connect.skip"), until: .hittable)
 	}
 
 	static func assertEmptyChatAfterOnboarding(_ app: XCUIApplication) {

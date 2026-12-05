@@ -3126,12 +3126,10 @@
       "added_few": "Dodano {{formattedCount}} kredyty",
       "added_many": "Dodano {{formattedCount}} kredytów"
     },
-    "notice": {
-      "health": "To sugestie treningowe, nie porady medyczne. Przed dużymi zmianami skonsultuj się z lekarzem."
-    },
     "consent": {
       "title": "Twój trener korzysta z AI",
-      "body": "Aby odpowiedzieć, Enduragent wysyła Twoje wiadomości, pamięć trenerską i dane treningowe połączone z intervals.icu do OpenRouter, który przekazuje je do {{provider}}, aby uruchomić {{model}}. Dane te służą wyłącznie do generowania odpowiedzi trenera. Nic nie jest wysyłane bez Twojej zgody.",
+      "body": "Aby model {{model}} mógł pisać odpowiedzi trenera, Enduragent wysyła Twoje wiadomości, pamięć trenerską i połączone dane treningowe do OpenRouter i {{provider}}. Nic nie jest wysyłane bez Twojej zgody.",
+      "health": "To sugestie treningowe, nie porady medyczne.",
       "accept": "Wyraź zgodę i kontynuuj",
       "decline": "Nie teraz",
       "saveFailed": "Nie udało się zapisać Twojej zgody. Spróbuj ponownie."

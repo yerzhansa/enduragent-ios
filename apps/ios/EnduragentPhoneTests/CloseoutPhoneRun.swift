@@ -322,7 +322,7 @@ final class CloseoutPhoneRun: XCTestCase {
 		guard app.state == .runningForeground, !app.alerts.firstMatch.exists,
 			!springboard.alerts.firstMatch.exists,
 			TutorialHarness.wait(element("chat.composer"), required: false),
-			!["consent.accept", "consent.resume", "notice.continue", "connect.signIn"]
+			!["consent.accept", "consent.resume", "connect.skip", "connect.signIn"]
 				.contains(where: { element($0).exists })
 		else {
 			shot("operator-required")

@@ -85,7 +85,7 @@ final class LockedKeychainProof: XCTestCase {
 			app, "chat.composer.notice", reading: TutorialHarness.locked)
 		XCTAssertTrue(app.staticTexts[TutorialHarness.weekQuestion].exists)
 		TutorialHarness.waitForLabel(app, TutorialHarness.weekReply)
-		XCTAssertFalse(app.staticTexts[TutorialHarness.notice].exists)
+		XCTAssertFalse(TutorialHarness.isOnConnectStep(app))
 		TutorialHarness.attach(self, name: "locked-keychain", app: app)
 		TrainingStorageProofScreen.openTraining(app)
 		TutorialHarness.waitForIdentifier(

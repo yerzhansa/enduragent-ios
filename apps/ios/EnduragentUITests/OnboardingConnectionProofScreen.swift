@@ -118,8 +118,6 @@ enum OnboardingConnectionProofScreen {
 
 	private static func enterConnect(_ app: XCUIApplication, language: LanguageTag = .en) {
 		let phrasebook = CatalogPhrasebook(tag: language)
-		TutorialHarness.waitForLabel(app, phrasebook.say(Catalog.onboardingNoticeHealth))
-		TutorialHarness.named(app, "notice.continue").tap()
 		let signIn = TutorialHarness.named(app, "connect.signIn")
 		TutorialHarness.wait(signIn)
 		XCTAssertEqual(signIn.label, phrasebook.say(Catalog.connectSignIn))

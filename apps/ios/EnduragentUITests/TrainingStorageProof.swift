@@ -108,7 +108,7 @@ enum TrainingStorageProofScreen {
 	private static func assertConversation(_ app: XCUIApplication) {
 		TutorialHarness.waitForLabel(app, TutorialHarness.remember)
 		TutorialHarness.waitForLabel(app, TutorialHarness.rememberReply)
-		XCTAssertFalse(TutorialHarness.named(app, "notice.continue").exists)
+		XCTAssertFalse(TutorialHarness.isOnConnectStep(app))
 		assertNoSecrets(app)
 	}
 

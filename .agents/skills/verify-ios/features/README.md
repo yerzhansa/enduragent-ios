@@ -10,7 +10,7 @@ A task that forbids simulators permits only the source and proof inventory check
 
 ## Driving conventions
 
-- `sim launch <run id>` starts a fresh fixture store at the health notice. `sim launch <run id> --keep` keeps the conversation, drafts, settings, and connection.
+- `sim launch <run id>` starts a fresh fixture store at the Connect step. `sim launch <run id> --keep` keeps the conversation, drafts, settings, and connection.
 - `sim test <run id> ClassName` runs an existing XCUITest class. `ClassName/testMethod` selects one method. Use the commands in each feature file; keep their `Passed` summary and named attachments.
 - Prefer accessibility identifiers to visible labels. Labels in this map are English catalog values unless another language is explicit. Product chrome follows the language preference; Debug-only labels can remain English.
 - Type `fixture` as the intervals.icu key. In fixture mode `other-athlete` resolves to Bo Lind, and other non-empty keys resolve to Ada Kovač. No real account is needed.
@@ -44,7 +44,7 @@ The Debug-only `chat.turnProgress` element exposes `turns <count> settled <settl
 
 | Feature | Coverage |
 | --- | --- |
-| [Onboarding](./onboarding.md) | Health notice, intervals.icu connection, starter Credits, and storage availability. |
+| [Onboarding](./onboarding.md) | intervals.icu connection, starter Credits, AI-provider consent with its health note, and storage availability. |
 | [Conversation](./chat.md) | Send, working and notice states, Try again, Stop, relaunch, memory work, New conversation, overnight continuity, and Debug settings. |
 | [Language](./language.md) | All language rows, fixed language, Automatic on a French phone, saved-language first frame, notice language, regional formats, and the 17-language screen matrix. |
 | [Workout review](./workout-review.md) | One card per change, kept workouts, totals and the approval bar, reviews of 8, 20 and 40 changes, reading order, review languages, approve or cancel, durable outcomes, account changes and upgraded reviews. |

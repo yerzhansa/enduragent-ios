@@ -2,8 +2,6 @@ import EnduragentCoach
 import XCTest
 
 enum TutorialHarness {
-	static let notice =
-		"Training suggestions, not medical advice. Check with a doctor before big changes."
 	static let weekQuestion = "What did my training look like this week?"
 	static let remember = "Remember that I ride with a group on Saturdays"
 	static let workout =

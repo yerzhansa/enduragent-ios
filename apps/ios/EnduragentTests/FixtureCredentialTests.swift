@@ -9,7 +9,6 @@ extension FixtureLaunchTests {
 	@Test func profileLoadFailureShowsItsCatalogNotice() async throws {
 		let services = try services()
 		let onboarding = await model(services)
-		onboarding.continueNotice()
 		await onboarding.trainingSettings.signIn()
 		await onboarding.agreeAndStartChatting()
 		#expect(onboarding.didConnect)
@@ -74,7 +73,6 @@ extension FixtureLaunchTests {
 		defer { Task { await wellness.release() } }
 		let model = await model(services)
 		await model.appear()
-		model.continueNotice()
 		await model.trainingSettings.signIn()
 		try await wellness.waitForRead()
 		try await model.waitForStatus {
@@ -181,7 +179,6 @@ extension FixtureLaunchTests {
 		let services = try services()
 		let fixture = try #require(services.fixture)
 		let model = await model(services)
-		model.continueNotice()
 		model.skipConnect()
 		#expect(model.trainingSettings.state == .viewing)
 		#expect(model.trainingSettings.receipt == nil)
