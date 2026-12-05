@@ -12,7 +12,8 @@ extension SwiftDataSuites {
 
 			await rig.coach().finishUnconfirmedErasure(rig.device)
 
-			#expect(try await rig.syncedTexts() == [SweepRig.sinceTheWipe])
+			#expect(
+				try await rig.syncedTexts() == [SweepRig.whenTheRunBegan, SweepRig.sinceTheWipe])
 			#expect(try await rig.deviceLocalCount() == 1)
 			#expect(rig.storedMarker == nil)
 		}
@@ -42,8 +43,11 @@ private final class SweepRig: Sendable {
 	static let began = Date(timeIntervalSince1970: 1_000)
 	static let promisedDeleted = "promised deleted"
 	static let reimportedAfterTheSweep = "re-imported after the last sweep"
+	static let whenTheRunBegan = "written as the run began"
 	static let sinceTheWipe = "written since the wipe"
-	static let everySyncedText = [reimportedAfterTheSweep, promisedDeleted, sinceTheWipe]
+	static let everySyncedText = [
+		reimportedAfterTheSweep, promisedDeleted, whenTheRunBegan, sinceTheWipe,
+	]
 	let suite: String
 	let device: DeviceDefaults
 	let records: FaultInjectingRecordLog
@@ -72,6 +76,9 @@ private final class SweepRig: Sendable {
 				storedRecord(
 					device: Self.reimported, wall: cutoff - 2,
 					body: .synced(sampleUser(chatId: .main, text: Self.reimportedAfterTheSweep))),
+				storedRecord(
+					device: Self.phone, wall: cutoff,
+					body: .synced(sampleUser(chatId: .main, text: Self.whenTheRunBegan))),
 				storedRecord(
 					device: Self.phone, wall: cutoff + 1,
 					body: .synced(sampleUser(chatId: .main, text: Self.sinceTheWipe))),
