@@ -116,7 +116,8 @@ private enum SettingsNavigationScreen {
 			XCTAssertFalse(TutorialHarness.named(app, "settings.credits").isHittable)
 		}
 		app.navigationBars.buttons.element(boundBy: 0).tap()
-		TutorialHarness.wait(TutorialHarness.named(app, "settings.credits"), until: .hittable)
+		TutorialHarness.wait(
+			TutorialHarness.debugRow(app, "settings.credits", direction: .down), until: .hittable)
 		TutorialHarness.returnToChat(app)
 		TutorialHarness.wait(TutorialHarness.named(app, "chat.composer"), until: .hittable)
 	}
