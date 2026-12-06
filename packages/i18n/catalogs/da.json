@@ -3208,7 +3208,7 @@
     },
     "stored": "Din samtale, hukommelse, gemte plan og indstillinger gemmes på denne iPhone og i dens backupper. De synkroniseres ikke til dine andre enheder. Dine nøgler gemmes i iCloud-nøglering.",
     "keeps": "Din intervals.icu-konto og dine træninger bliver på intervals.icu.",
-    "iCloudCopy": "Hvis du brugte Enduragent 1.0 eller 1.0.1, mens du var logget ind på iCloud, ligger der stadig en kopi i din iCloud. Denne version bruger den ikke længere. Du kan slette den i Indstillinger i iOS under iCloud-lagringsplads.",
+    "iCloudCopy": "Hvis du brugte Enduragent 1.0, mens du var logget ind på iCloud, ligger der stadig en kopi i din iCloud. Denne version bruger den ikke længere. Du kan slette den i Indstillinger i iOS under iCloud-lagringsplads.",
     "progress": "Sletter…",
     "done": "Alt er slettet fra denne iPhone, iCloud-nøglering og kredittjenesten.",
     "notStarted": "Intet blev slettet. Opret forbindelse til internettet, og prøv igen.",
