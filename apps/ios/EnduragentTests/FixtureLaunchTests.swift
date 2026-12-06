@@ -93,7 +93,7 @@ final class FixtureLaunchTests {
 		#expect(services.fixture != nil)
 		#expect(try await services.coach.observedStatus().training == .unconnected)
 		let model = await model(services)
-		#expect(model.route == .onboarding(.notice))
+		#expect(model.route == .onboarding(.connect))
 		#expect(model.chat == nil)
 		let fakes = try #require(services.fixture)
 		await model.loadStarter()
@@ -155,7 +155,6 @@ final class FixtureLaunchTests {
 
 	@Test func skippingConnectMovesToStarterWithoutAthlete() async throws {
 		let model = await model(try services())
-		model.continueNotice()
 		model.skipConnect()
 		#expect(model.route == .onboarding(.starter))
 		#expect(model.connected == nil)

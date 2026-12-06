@@ -20,7 +20,6 @@ struct OnboardingConnectionTests {
 		let fixture = try #require(services.fixture)
 		let model = await harness.model(services)
 		await model.appear()
-		model.continueNotice()
 		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			guard case .connected(let summary, _) = $0.training else { return false }
@@ -100,7 +99,6 @@ struct OnboardingConnectionTests {
 		let fixture = try #require(services.fixture)
 		let model = await harness.model(services)
 		await model.appear()
-		model.continueNotice()
 		await model.trainingSettings.signIn()
 		try await model.waitForStatus {
 			guard case .connected(let summary, _) = $0.training else { return false }
@@ -135,7 +133,6 @@ struct OnboardingConnectionTests {
 		let services = try fixtureServices(launch, defaults: harness.defaults)
 		let model = await harness.model(services)
 		await model.appear()
-		model.continueNotice()
 		await model.trainingSettings.signIn()
 		let notice = try #require(model.trainingSettings.receipt?.saveNotice)
 		#expect(

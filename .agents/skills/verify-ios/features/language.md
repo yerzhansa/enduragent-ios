@@ -88,7 +88,7 @@ Workout review cards, stage notices and outcome notes in every language are prov
 
 | Test method | Screens it captures, in order |
 | --- | --- |
-| `testOnboarding` | Launches with `-AppleLanguages (<tag>)` and Automatic. `onboarding-notice`, `onboarding-connect`, `onboarding-connected`, `onboarding-credits` for the Credits screen, `onboarding-consent`, `conversation-welcome`. |
+| `testOnboarding` | Launches with `-AppleLanguages (<tag>)` and Automatic. `onboarding-connect`, `onboarding-connected`, `onboarding-credits` for the Credits screen, `onboarding-consent`, `conversation-welcome`. |
 | `testConversation` | `command-choices`, `command-language-picker`, `review`, `review-approved`, `working-stop-send` with the Stop and Send icon buttons, `stopped-reply`, `new-conversation`. |
 | `testSettings` | `settings`, `settings-credits`, `settings-session`, `settings-training`, `settings-disconnect`, `language-choice-not-saved`. |
 | `testFailureNotices` | `out-of-credits` with Buy Credits, `blocked-message` with no button, `failed-reply`, `locked-iphone`, `secure-storage-unavailable`, `training-storage-unavailable`, `draft-not-sent`. |

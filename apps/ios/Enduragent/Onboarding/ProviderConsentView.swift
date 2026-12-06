@@ -6,14 +6,11 @@ struct ProviderConsentView: View {
 
 	var body: some View {
 		NavigationStack {
-			ScrollView {
-				VStack(alignment: .leading, spacing: 24) {
-					Text(model.phrasebook.say(Catalog.onboardingConsentTitle, [:]))
-						.font(.title.bold())
-						.accessibilityAddTraits(.isHeader)
+			Form {
+				Section {
 					if let challenge = model.consentChallenge {
 						Text(
-							model.phrasebook.say(
+							say(
 								Catalog.onboardingConsentBody,
 								[
 									"model": challenge.target.entry.details.displayName,
@@ -22,35 +19,74 @@ struct ProviderConsentView: View {
 						)
 						.accessibilityIdentifier("consent.body")
 					}
-					if model.consentNotSaved {
-						Text(model.phrasebook.say(Catalog.onboardingConsentSaveFailed))
-							.foregroundStyle(.red)
-							.accessibilityIdentifier("consent.error")
-					}
-					if case .onboarding(.consentDeferred) = model.route {
-						Button(model.phrasebook.say(Catalog.onboardingConsentAccept, [:])) {
-							Task { await model.acceptConsent() }
-						}
-						.accessibilityIdentifier("consent.resume")
-					} else {
-						Button(model.phrasebook.say(Catalog.onboardingConsentAccept, [:])) {
-							Task { await model.acceptConsent() }
-						}
-						.buttonStyle(.borderedProminent)
-						.accessibilityIdentifier("consent.accept")
-						Button(model.phrasebook.say(Catalog.onboardingConsentDecline, [:])) {
-							Task { await model.declineConsent() }
-						}
-						.accessibilityIdentifier("consent.decline")
-					}
-					#if DEBUG
-						FixtureConsentDebugView(model: model)
-					#endif
+					Text(say(Catalog.onboardingConsentHealth))
+						.font(.footnote)
+						.accessibilityIdentifier("consent.health")
+					Link(say(Catalog.aboutPrivacyPolicy), destination: About.privacyPolicy)
+						.accessibilityIdentifier("consent.privacy")
+				} header: {
+					Text(say(Catalog.onboardingConsentTitle))
+						.font(.title.bold())
+						.foregroundStyle(Color.primary)
+						.textCase(nil)
+						.accessibilityAddTraits(.isHeader)
 				}
-				.disabled(model.isRecordingConsent)
-				.padding(24)
-				.frame(maxWidth: .infinity, alignment: .leading)
+				if model.consentNotSaved {
+					Section {
+						Label {
+							Text(say(Catalog.onboardingConsentSaveFailed))
+						} icon: {
+							Image(systemName: "exclamationmark.circle")
+								.foregroundStyle(.red)
+						}
+						.accessibilityIdentifier("consent.error")
+					}
+				}
+				#if DEBUG
+					FixtureConsentDebugView(model: model)
+				#endif
+			}
+			.safeAreaBar(edge: .bottom) {
+				ProviderConsentActions(model: model)
+			}
+			.disabled(model.isRecordingConsent)
+		}
+	}
+
+	private func say(_ key: CatalogKey, _ variables: [String: String] = [:]) -> String {
+		model.phrasebook.say(key, variables)
+	}
+}
+
+private struct ProviderConsentActions: View {
+	var model: ShellModel
+
+	var body: some View {
+		VStack(spacing: 4) {
+			if case .onboarding(.consentDeferred) = model.route {
+				accept(identifier: "consent.resume")
+			} else {
+				accept(identifier: "consent.accept")
+				Button(model.phrasebook.say(Catalog.onboardingConsentDecline)) {
+					Task { await model.declineConsent() }
+				}
+				.controlSize(.large)
+				.accessibilityIdentifier("consent.decline")
 			}
 		}
+		.padding(.horizontal, 20)
+		.padding(.vertical, 12)
+	}
+
+	private func accept(identifier: String) -> some View {
+		Button {
+			Task { await model.acceptConsent() }
+		} label: {
+			Text(model.phrasebook.say(Catalog.onboardingConsentAccept))
+				.frame(maxWidth: .infinity)
+		}
+		.buttonStyle(.borderedProminent)
+		.controlSize(.large)
+		.accessibilityIdentifier(identifier)
 	}
 }

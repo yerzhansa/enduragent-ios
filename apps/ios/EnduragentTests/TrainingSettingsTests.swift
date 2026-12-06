@@ -20,7 +20,6 @@ struct TrainingSettingsTests {
 		do {
 			let services = try harness.services()
 			let model = await harness.model(services)
-			model.continueNotice()
 			await model.trainingSettings.signIn()
 			try #require(model.didConnect)
 			model.continueConnect()

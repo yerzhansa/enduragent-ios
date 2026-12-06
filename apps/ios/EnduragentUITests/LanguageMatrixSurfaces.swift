@@ -8,10 +8,6 @@ enum LanguageMatrix {
 		let app = XCUIApplication()
 		TutorialHarness.launch(app, language: language.rawValue)
 		let run = MatrixRun(test: test, app: app, language: language)
-		run.expectText(Catalog.onboardingNoticeHealth)
-		run.expect("notice.continue", Catalog.commonContinue)
-		run.screen("onboarding-notice")
-		run.tap("notice.continue")
 		run.expect("connect.disclosure.data", Catalog.connectDisclosureData)
 		run.expect("connect.disclosure.ai", Catalog.connectDisclosureAi)
 		run.expect("connect.disclosure.revoke", Catalog.connectDisclosureRevoke)
@@ -35,6 +31,8 @@ enum LanguageMatrix {
 		run.expect(
 			"consent.body", Catalog.onboardingConsentBody,
 			["model": "DeepSeek V4.1 Flash", "provider": "DeepInfra"])
+		run.expect("consent.health", Catalog.onboardingConsentHealth)
+		run.expect("consent.privacy", Catalog.aboutPrivacyPolicy)
 		run.expect("consent.accept", Catalog.onboardingConsentAccept)
 		run.expect("consent.decline", Catalog.onboardingConsentDecline)
 		run.screen("onboarding-consent")
