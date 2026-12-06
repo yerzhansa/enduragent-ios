@@ -37,4 +37,35 @@ final class ProviderConsentProof: XCTestCase {
 		TutorialHarness.waitForRecordCount(app, "providerConsent", "providerConsent 1")
 		TutorialHarness.returnToChat(app)
 	}
+
+	func testConsentCardIsReadableTappableAndPassesTheContrastAudit() throws {
+		let app = XCUIApplication()
+		TutorialHarness.launch(app)
+		TutorialHarness.wait(TutorialHarness.named(app, "connect.skip"))
+		TutorialHarness.named(app, "connect.skip").tap()
+		TutorialHarness.wait(TutorialHarness.named(app, "starter.start"))
+		TutorialHarness.named(app, "starter.start").tap()
+		TutorialHarness.wait(TutorialHarness.named(app, "consent.accept"))
+		let title = app.staticTexts["Your coach uses AI"]
+		XCTAssertTrue(title.isHittable, "the card title is not on screen")
+		XCTAssertEqual(
+			TutorialHarness.named(app, "consent.health").label,
+			"Training suggestions, not medical advice.")
+		for identifier in [
+			"consent.body", "consent.health", "consent.privacy", "consent.accept",
+			"consent.decline",
+		] {
+			XCTAssertTrue(
+				TutorialHarness.named(app, identifier).isHittable, "\(identifier) is not on screen")
+		}
+		try app.performAccessibilityAudit(for: [.contrast, .textClipped, .hitRegion])
+		TutorialHarness.attach(self, name: "provider-consent-card-audited", app: app)
+		TutorialHarness.named(app, "consent.privacy").tap()
+		let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+		TutorialHarness.wait(safari, until: .foreground)
+		app.activate()
+		TutorialHarness.wait(TutorialHarness.named(app, "consent.accept"))
+		TutorialHarness.named(app, "consent.accept").tap()
+		TutorialHarness.wait(TutorialHarness.named(app, "chat.composer"))
+	}
 }
