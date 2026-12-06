@@ -3208,7 +3208,7 @@
     },
     "stored": "Tu conversación, memoria, plan guardado y ajustes se guardan en este iPhone y en sus copias de seguridad. No se sincronizan con tus otros dispositivos. Tus claves se guardan en el Llavero de iCloud.",
     "keeps": "Tu cuenta de intervals.icu y tus entrenamientos se quedan en intervals.icu.",
-    "iCloudCopy": "Si usaste Enduragent 1.0 o 1.0.1 con la sesión iniciada en iCloud, todavía hay una copia en tu iCloud. Esta versión ya no la usa. Puedes eliminarla en Ajustes de iOS, en Almacenamiento de iCloud.",
+    "iCloudCopy": "Si usaste Enduragent 1.0 con la sesión iniciada en iCloud, todavía hay una copia en tu iCloud. Esta versión ya no la usa. Puedes eliminarla en Ajustes de iOS, en Almacenamiento de iCloud.",
     "progress": "Eliminando…",
     "done": "Todo se ha eliminado de este iPhone, del Llavero de iCloud y del servicio de Créditos.",
     "notStarted": "No se eliminó nada. Conéctate a internet y vuelve a intentarlo.",

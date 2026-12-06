@@ -3208,7 +3208,7 @@
     },
     "stored": "Din konversation, ditt minne, din sparade plan och dina inställningar sparas på den här iPhonen och i säkerhetskopiorna av den. De synkroniseras inte till dina andra enheter. Dina nycklar sparas i iCloud-nyckelring.",
     "keeps": "Ditt intervals.icu-konto och dina pass finns kvar på intervals.icu.",
-    "iCloudCopy": "Om du använde Enduragent 1.0 eller 1.0.1 medan du var inloggad på iCloud finns en kopia kvar i din iCloud. Den här versionen använder den inte längre. Du kan radera den i Inställningar i iOS under iCloud-lagring.",
+    "iCloudCopy": "Om du använde Enduragent 1.0 medan du var inloggad på iCloud finns en kopia kvar i din iCloud. Den här versionen använder den inte längre. Du kan radera den i Inställningar i iOS under iCloud-lagring.",
     "progress": "Raderar…",
     "done": "Allt är raderat från den här iPhonen, iCloud-nyckelring och kredittjänsten.",
     "notStarted": "Inget raderades. Anslut till internet och försök igen.",
