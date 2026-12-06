@@ -64,8 +64,10 @@ final class ProviderConsentProof: XCTestCase {
 		let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
 		TutorialHarness.wait(safari, until: .foreground)
 		app.activate()
-		TutorialHarness.wait(TutorialHarness.named(app, "consent.accept"))
-		TutorialHarness.named(app, "consent.accept").tap()
+		TutorialHarness.wait(app, until: .foreground)
+		let accept = TutorialHarness.named(app, "consent.accept")
+		TutorialHarness.wait(accept, until: .hittable)
+		accept.tap()
 		TutorialHarness.wait(TutorialHarness.named(app, "chat.composer"))
 	}
 }
