@@ -64,7 +64,8 @@ import Testing
 		let presented = await desk.decide(.presented(shown.ref))
 		#expect(presented == .presentationRecorded)
 		guard
-			case .armed(.cancelOnly, _) = try #require(try await desk.snapshot(chat: .main)).controls
+			case .armed(.cancelOnly, _) = try #require(try await desk.snapshot(chat: .main))
+				.controls
 		else {
 			Issue.record("the blocked review did not offer Cancel alone")
 			return
