@@ -27,7 +27,9 @@ extension FixtureLaunchTests {
 		async throws
 	{
 		await model.decide(.approve(token))
-		try await until { model.chat?.review.map { $0.ref != token.ref } == true }
+		try await until {
+			model.chat?.review.map { $0.ref != token.ref && $0.notice?.kind != .progress } == true
+		}
 		let blocked = try #require(model.chat?.review)
 		#expect(blocked.notice?.key == Catalog.reviewAccountChanged)
 		#expect(model.reviewNotice == nil)

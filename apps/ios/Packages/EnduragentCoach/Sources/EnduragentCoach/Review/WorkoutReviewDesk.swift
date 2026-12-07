@@ -163,21 +163,25 @@ package actor WorkoutReviewDesk {
 	}
 
 	package func snapshot(chat: ChatID) async throws(LedgerFailure) -> ReviewSnapshot? {
-		guard case .readable(let ulid, let review) = try await ledger.newestReview(chat: chat)
-		else { return nil }
-		if try await isPublished(review) { return nil }
-		let delivery =
-			deliveries[chat].flatMap { $0.head == ulid ? $0 : nil }
-			?? Delivery.fresh(for: review, at: ulid)
-		deliveries[chat] = delivery
-		let shown = ReviewProjection.snapshot(
-			of: review, delivery: delivery,
-			placement: ReviewProjection.placement(
-				of: review, in: try await ledger.conversation(chat)),
-			attribution: AthleteAttribution(
-				accounts: [review.account], using: try await ledger.informationOwnership(),
-				device: ledger.deviceId))
-		return stalled.contains(chat) ? shown.withoutControls() : shown
+		while true {
+			let deliveredBeforeReading = deliveries[chat]
+			guard case .readable(let ulid, let review) = try await ledger.newestReview(chat: chat)
+			else { return nil }
+			if try await isPublished(review) { return nil }
+			let placement = ReviewProjection.placement(
+				of: review, in: try await ledger.conversation(chat))
+			let ownership = try await ledger.informationOwnership()
+			guard deliveries[chat] == deliveredBeforeReading else { continue }
+			let delivery =
+				deliveries[chat].flatMap { $0.head == ulid ? $0 : nil }
+				?? Delivery.fresh(for: review, at: ulid)
+			deliveries[chat] = delivery
+			let shown = ReviewProjection.snapshot(
+				of: review, delivery: delivery, placement: placement,
+				attribution: AthleteAttribution(
+					accounts: [review.account], using: ownership, device: ledger.deviceId))
+			return stalled.contains(chat) ? shown.withoutControls() : shown
+		}
 	}
 
 	package func holdsBoundWork() async throws(LedgerFailure) -> Bool {

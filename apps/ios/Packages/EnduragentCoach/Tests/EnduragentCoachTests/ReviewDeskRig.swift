@@ -150,6 +150,36 @@ final class BarrierChainLog: ChainForwardingLog {
 	}
 }
 
+final class HeldNewestLog: ChainForwardingLog {
+	let inner: InMemoryRecordLog
+	let hold = ReviewGate()
+
+	init(_ inner: InMemoryRecordLog) {
+		self.inner = inner
+	}
+
+	var chainStore: any ReviewChainLog { inner }
+	var deviceId: DeviceID { inner.deviceId }
+
+	func latest(locality: RecordLocality, writtenBy: DeviceID) async throws -> RecordCursor? {
+		try await inner.latest(locality: locality, writtenBy: writtenBy)
+	}
+
+	func fetch(_ query: RecordQuery) async throws -> RecordPage {
+		try await inner.fetch(query)
+	}
+
+	func append(_ batch: [AthleteRecord], locality: RecordLocality) async throws {
+		try await inner.append(batch, locality: locality)
+	}
+
+	func newest(_ query: RecordQuery) async throws -> NewestRecord {
+		let newest = try await inner.newest(query)
+		try await hold.pass()
+		return newest
+	}
+}
+
 struct DeskRig {
 	static let today: CivilDate = "1998-09-08"
 	static let kept = EventID(rawValue: 203)
